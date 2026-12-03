@@ -1,0 +1,10 @@
+luot,kieu,t_T_jetson_s,led_on_ms_bo,ket_qua,ghi_chu
+1,tha_tai_200g,275.025,284019,giu,1 lan bao truot 4.0->4.5 N
+2,tha_tai_200g,418.146,427206,giu,1 lan bao truot 4.0->4.5 N
+3,tha_tai_200g,540.892,550009,giu,1 lan bao truot 4.0->4.5 N
+4,keo_day,969.583,978922,giu,3 lan bao truot 4.0->5.5 N (lan 2: 971.925/981265; lan 3: 973.854/983194); do tre tinh o lan dau
+5,keo_day,1063.854,1073240,giu,2 lan bao truot 4.0->5.0 N (lan 2: 1069.854/1079239); do tre tinh o lan dau
+6,keo_day,1152.988,1162415,giu,1 lan bao truot 4.0->4.5 N
+7,van,1346.036,1355557,giu,3 lan bao truot 4.0->5.5 N (lan 2: 1347.723/1357245; lan 3: 1349.827/1359354); do tre tinh o lan dau
+8,van,1474.675,1484269,giu,4 lan bao truot 4.0->6.0 N (lan 2: 1476.686/1486282; lan 3: 1483.180/1492779; lan 4: 1484.855/1494456); do tre tinh o lan dau
+9,van,1609.501,1619163,giu,2 lan bao truot 4.0->5.0 N (lan 2: 1613.527/1623193); do tre tinh o lan dau
