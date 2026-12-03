@@ -1,0 +1,1 @@
+Ngón D 23,2 mm, bảng lần 5, bù biến dạng khi ép dạng đường gãy (điểm gãy PWM 210). Bề rộng thực 20,2 mm. Y (lực theo thời gian) 5/10/14 N cũng ghi trong thư mục này.

@@ -1,0 +1,19 @@
+# video
+*.mp4
+*.avi
+*.mkv
+*.mov
+*.h264
+*.webm
+# tạo lại được
+bao_cao_overleaf.zip
+bao_cao/main.pdf
+bao_cao/build/
+*.aux
+*.out
+*.toc
+*.lof
+*.lot
+*.synctex.gz
+__pycache__/
+*.pyc

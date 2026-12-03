@@ -1,0 +1,18 @@
+[Unit]
+Description=Hai camera IMX219 (hai ngon tactile) -> JPEG over TCP 127.0.0.1:5000 (CSI0) va 127.0.0.1:5001 (CSI1)
+
+[Service]
+# Dung thay imx219-stream.service khi da gan camera thu hai (cau hinh hai ngon tactile).
+# Ca hai camera chay trong MOT tien trinh gst-launch: L4T 35.6.4 voi IMX219 chi chay duoc phien Argus dau tien
+# sau moi lan khoi dong, nen khong chay hai service rieng. Chi mot camera duoc gan thi pipeline nay loi ->
+# dung lai imx219-stream.service. Loi -> reboot Jetson.
+# Cai: cp imx219-stream-2cam.service ~/.config/systemd/user/ && systemctl --user disable imx219-stream
+#      && systemctl --user enable imx219-stream-2cam && reboot
+UnsetEnvironment=DISPLAY
+ExecStart=/usr/bin/gst-launch-1.0 -q \
+  nvarguscamerasrc sensor-id=0 tnr-mode=2 tnr-strength=1 ee-mode=0 ! video/x-raw(memory:NVMM),width=1640,height=1232 ! nvjpegenc quality=90 ! tcpserversink host=127.0.0.1 port=5000 sync=false \
+  nvarguscamerasrc sensor-id=1 tnr-mode=2 tnr-strength=1 ee-mode=0 ! video/x-raw(memory:NVMM),width=1640,height=1232 ! nvjpegenc quality=90 ! tcpserversink host=127.0.0.1 port=5001 sync=false
+Restart=no
+
+[Install]
+WantedBy=default.target

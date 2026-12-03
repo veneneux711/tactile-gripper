@@ -1,0 +1,344 @@
+0.550	# GRIPPER GRIP (luc vong ho theo bang calib) - OpenRB-150 + XL430
+0.550	# Che do: W=do be rong vat | G <N>=kep vat chua biet kich co | F <N> <mm>=kep vat biet kich co | C <N> <mm>=kep + sua sai bang cam bien xuc giac
+0.550	# Lenh:   H=home | D <mm> [mm/s]=toi khe ho (tuy chon van toc) | R=nha | O=mo het
+0.550	#         K 0|1=tat/bat siet lai | T=gia lap truot | S=trang thai | L=dai luc
+0.550	#         M1 | M2 [mm]=chon bo ngon (M1 = 2 ngon cung, M2 = 2 ngon tactile) | Z=dong ve diem 0 encoder de do offset ngon
+0.551	#         B=reboot motor | X=dung khan | ?=tro giup
+0.551	# [FIRMWARE DO KIEM CHUNG - chi dung tren ban thu co loadcell] V <be rong> [n]=kiem chung luc | Y <N> <be rong> [s]=luc theo thoi gian | N=doc loadcell | U=tare
+0.551	# Bo ngon 1, offset 5.00 mm
+0.751	RANGE,khe_ho=18.2mm: luc kep duoc 1.26 - 14.38 N (moi ngon)
+0.751	# CHON BO NGON: gui M1 = 2 ngon cung | M2 = 2 ngon tactile (? = danh sach lenh)
+5.951	>> M2 15 0.152
+5.959	OK,BO_NGON=2 (2 ngon tactile),offset=15.00mm,khe_ho_max=75.0mm
+5.959	# Tu dong HOME sau 3 s (gui x de bo qua)...
+9.165	# HOME: dong toi khi 2 ngon cham nhau (KHONG de vat giua 2 ngon)...
+20.383	# HOME: ket tai khe ho = -8.0 mm (da bu bien dang; diem cham that = khe ho 0)
+27.796	OK,khe ho = 74.8 mm
+27.796	OK,HOME xong
+142.724	>> U
+144.791	OK,tare
+145.727	>> N
+146.394	LUC,-0.003
+158.155	>> V 32.1 5
+158.213	# KIEM CHUNG LUC: be rong 32.1 mm, 5 luot x 6 muc luc (gui x de dung)
+158.213	VFHDR,luot,F_dat_N,be_rong_mm,D_mm,pwm,vin_V,F_bang_N,F_ep_N,F_giu_N,so_mau_ep,nhiet_do_C
+162.220	OK,khe ho = 37.3 mm
+163.422	# KEP: luc 2.00 N, tien vao o PWM 71
+171.636	# Da tien vao o PWM 71
+172.638	OK,GRIP: be rong vat = 32.2 mm, PWM = 73, Vin = 12.0 V, luc giu ~ 2.01 N
+174.040	VF,1,2.00,32.22,47.22,73,12.10,2.010,2.199,2.167,5,43
+178.450	OK,khe ho = 36.9 mm
+179.652	# KEP: luc 5.00 N, tien vao o PWM 124
+184.660	# Da tien vao o PWM 124
+185.662	OK,GRIP: be rong vat = 31.9 mm, PWM = 123, Vin = 12.0 V, luc giu ~ 4.97 N
+187.065	VF,1,5.00,31.87,46.87,123,12.10,4.969,5.257,5.212,5,43
+191.873	OK,khe ho = 36.9 mm
+193.075	# KEP: luc 8.00 N, tien vao o PWM 150
+198.083	# Da tien vao o PWM 150
+199.285	OK,GRIP: be rong vat = 30.8 mm, PWM = 152, Vin = 12.0 V, luc giu ~ 7.86 N
+200.688	VF,1,8.00,30.83,45.83,152,12.10,7.856,7.733,7.887,5,44
+205.496	OK,khe ho = 36.9 mm
+206.698	# KEP: luc 10.00 N, tien vao o PWM 174
+212.107	# Da tien vao o PWM 174
+213.108	OK,GRIP: be rong vat = 31.2 mm, PWM = 176, Vin = 12.0 V, luc giu ~ 10.00 N
+214.711	VF,1,10.00,31.19,46.19,176,12.10,9.999,9.695,9.511,5,44
+219.719	OK,khe ho = 36.8 mm
+220.922	# KEP: luc 12.00 N, tien vao o PWM 200
+225.730	# Da tien vao o PWM 200
+226.932	OK,GRIP: be rong vat = 31.6 mm, PWM = 201, Vin = 12.1 V, luc giu ~ 11.98 N
+228.334	VF,1,12.00,31.63,46.63,201,12.10,11.985,11.395,11.165,5,44
+233.342	OK,khe ho = 36.9 mm
+234.745	# KEP: luc 15.00 N, tien vao o PWM 250
+238.752	# Da tien vao o PWM 250
+239.753	OK,GRIP: be rong vat = 30.5 mm, PWM = 263, Vin = 12.0 V, luc giu ~ 14.91 N
+241.156	VF,1,15.00,30.51,45.51,263,12.10,14.907,15.742,15.591,5,44
+246.565	OK,khe ho = 36.9 mm
+247.967	# KEP: luc 2.00 N, tien vao o PWM 71
+254.979	# Da tien vao o PWM 71
+255.981	OK,GRIP: be rong vat = 32.1 mm, PWM = 73, Vin = 12.0 V, luc giu ~ 2.01 N
+257.383	VF,2,2.00,32.11,47.11,73,12.10,2.009,1.998,1.971,5,44
+261.791	OK,khe ho = 36.8 mm
+262.993	# KEP: luc 5.00 N, tien vao o PWM 124
+268.001	# Da tien vao o PWM 124
+269.003	OK,GRIP: be rong vat = 31.9 mm, PWM = 123, Vin = 12.0 V, luc giu ~ 4.97 N
+270.405	VF,2,5.00,31.86,46.86,123,12.10,4.968,5.031,5.018,6,44
+275.013	OK,khe ho = 36.9 mm
+276.215	# KEP: luc 8.00 N, tien vao o PWM 150
+282.225	# Da tien vao o PWM 150
+283.427	OK,GRIP: be rong vat = 30.6 mm, PWM = 154, Vin = 12.0 V, luc giu ~ 8.00 N
+284.829	VF,2,8.00,30.57,45.57,154,12.10,7.997,8.227,8.257,6,44
+289.637	OK,khe ho = 36.9 mm
+290.839	# KEP: luc 10.00 N, tien vao o PWM 174
+296.248	# Da tien vao o PWM 174
+297.249	OK,GRIP: be rong vat = 31.2 mm, PWM = 176, Vin = 12.0 V, luc giu ~ 10.00 N
+298.852	VF,2,10.00,31.19,46.19,176,12.10,9.999,9.513,9.347,6,44
+303.861	OK,khe ho = 36.8 mm
+304.862	# KEP: luc 12.00 N, tien vao o PWM 200
+309.670	# Da tien vao o PWM 200
+310.872	OK,GRIP: be rong vat = 31.8 mm, PWM = 203, Vin = 12.0 V, luc giu ~ 12.03 N
+312.275	VF,2,12.00,31.77,46.77,203,12.10,12.035,11.287,11.074,5,44
+317.484	OK,khe ho = 36.9 mm
+318.686	# KEP: luc 15.00 N, tien vao o PWM 250
+322.693	# Da tien vao o PWM 250
+323.694	OK,GRIP: be rong vat = 30.8 mm, PWM = 260, Vin = 12.1 V, luc giu ~ 14.94 N
+325.297	VF,2,15.00,30.80,45.80,260,12.10,14.941,15.285,14.975,5,44
+330.506	OK,khe ho = 36.8 mm
+331.708	# KEP: luc 2.00 N, tien vao o PWM 71
+338.920	# Da tien vao o PWM 71
+340.122	OK,GRIP: be rong vat = 32.0 mm, PWM = 72, Vin = 12.1 V, luc giu ~ 1.99 N
+341.525	VF,3,2.00,32.04,47.04,72,12.10,1.991,1.943,1.928,5,45
+345.933	OK,khe ho = 36.8 mm
+346.934	# KEP: luc 5.00 N, tien vao o PWM 124
+351.943	# Da tien vao o PWM 124
+352.944	OK,GRIP: be rong vat = 31.9 mm, PWM = 123, Vin = 12.0 V, luc giu ~ 4.97 N
+354.547	VF,3,5.00,31.86,46.86,123,12.10,4.968,4.982,4.962,5,45
+359.155	OK,khe ho = 36.9 mm
+360.357	# KEP: luc 8.00 N, tien vao o PWM 150
+365.565	# Da tien vao o PWM 150
+366.567	OK,GRIP: be rong vat = 30.8 mm, PWM = 152, Vin = 12.0 V, luc giu ~ 7.85 N
+367.969	VF,3,8.00,30.81,45.81,152,12.10,7.851,7.551,7.733,6,45
+372.978	OK,khe ho = 36.9 mm
+373.979	# KEP: luc 10.00 N, tien vao o PWM 174
+379.388	# Da tien vao o PWM 174
+380.390	OK,GRIP: be rong vat = 31.2 mm, PWM = 176, Vin = 12.0 V, luc giu ~ 10.00 N
+381.992	VF,3,10.00,31.19,46.19,176,12.10,9.999,9.519,9.330,5,45
+387.001	OK,khe ho = 36.8 mm
+388.002	# KEP: luc 12.00 N, tien vao o PWM 200
+393.011	# Da tien vao o PWM 200
+394.012	OK,GRIP: be rong vat = 31.6 mm, PWM = 201, Vin = 12.1 V, luc giu ~ 11.98 N
+395.415	VF,3,12.00,31.63,46.63,201,12.10,11.985,11.234,11.036,5,45
+400.623	OK,khe ho = 36.9 mm
+401.825	# KEP: luc 15.00 N, tien vao o PWM 250
+405.832	# Da tien vao o PWM 250
+407.035	OK,GRIP: be rong vat = 30.5 mm, PWM = 263, Vin = 12.0 V, luc giu ~ 14.91 N
+408.437	VF,3,15.00,30.51,45.51,263,12.10,14.907,15.637,15.492,5,45
+413.846	OK,khe ho = 36.8 mm
+415.048	# KEP: luc 2.00 N, tien vao o PWM 71
+421.859	# Da tien vao o PWM 71
+422.861	OK,GRIP: be rong vat = 32.1 mm, PWM = 73, Vin = 12.0 V, luc giu ~ 2.01 N
+424.464	VF,4,2.00,32.11,47.11,73,12.10,2.009,1.921,1.896,5,45
+428.671	OK,khe ho = 36.8 mm
+429.876	# KEP: luc 5.00 N, tien vao o PWM 124
+434.684	# Da tien vao o PWM 124
+435.686	OK,GRIP: be rong vat = 31.8 mm, PWM = 122, Vin = 12.1 V, luc giu ~ 4.97 N
+437.288	VF,4,5.00,31.81,46.81,122,12.10,4.965,4.897,4.878,5,45
+441.896	OK,khe ho = 36.9 mm
+443.098	# KEP: luc 8.00 N, tien vao o PWM 150
+449.108	# Da tien vao o PWM 150
+450.110	OK,GRIP: be rong vat = 30.8 mm, PWM = 152, Vin = 12.1 V, luc giu ~ 7.97 N
+451.713	VF,4,8.00,30.81,45.81,152,12.10,7.974,7.726,7.615,5,45
+456.522	OK,khe ho = 36.9 mm
+457.724	# KEP: luc 10.00 N, tien vao o PWM 174
+463.133	# Da tien vao o PWM 174
+464.135	OK,GRIP: be rong vat = 31.1 mm, PWM = 175, Vin = 12.1 V, luc giu ~ 10.02 N
+465.537	VF,4,10.00,31.12,46.12,175,12.10,10.023,9.433,9.286,5,45
+470.545	OK,khe ho = 36.8 mm
+471.747	# KEP: luc 12.00 N, tien vao o PWM 200
+476.555	# Da tien vao o PWM 200
+477.557	OK,GRIP: be rong vat = 31.8 mm, PWM = 203, Vin = 12.0 V, luc giu ~ 12.03 N
+479.160	VF,4,12.00,31.77,46.77,203,12.10,12.035,11.189,10.996,5,45
+484.168	OK,khe ho = 36.9 mm
+485.571	# KEP: luc 15.00 N, tien vao o PWM 250
+489.578	# Da tien vao o PWM 250
+490.582	OK,GRIP: be rong vat = 30.8 mm, PWM = 260, Vin = 12.1 V, luc giu ~ 14.94 N
+491.985	VF,4,15.00,30.80,45.80,260,12.10,14.941,15.185,14.909,5,45
+497.393	OK,khe ho = 36.9 mm
+498.595	# KEP: luc 2.00 N, tien vao o PWM 71
+505.807	# Da tien vao o PWM 71
+506.809	OK,GRIP: be rong vat = 32.1 mm, PWM = 73, Vin = 12.0 V, luc giu ~ 2.01 N
+508.211	VF,5,2.00,32.10,47.10,73,12.10,2.009,1.887,1.878,5,45
+512.619	OK,khe ho = 36.9 mm
+513.821	# KEP: luc 5.00 N, tien vao o PWM 124
+518.629	# Da tien vao o PWM 124
+519.630	OK,GRIP: be rong vat = 31.8 mm, PWM = 122, Vin = 12.1 V, luc giu ~ 4.97 N
+521.033	VF,5,5.00,31.81,46.81,122,12.10,4.965,4.883,4.874,5,45
+525.841	OK,khe ho = 36.9 mm
+527.043	# KEP: luc 8.00 N, tien vao o PWM 150
+533.053	# Da tien vao o PWM 150
+534.054	OK,GRIP: be rong vat = 30.6 mm, PWM = 154, Vin = 12.0 V, luc giu ~ 8.00 N
+535.457	VF,5,8.00,30.59,45.59,154,12.10,8.002,8.164,8.130,5,45
+540.465	OK,khe ho = 36.9 mm
+541.667	# KEP: luc 10.00 N, tien vao o PWM 174
+547.076	# Da tien vao o PWM 174
+548.078	OK,GRIP: be rong vat = 31.2 mm, PWM = 176, Vin = 12.0 V, luc giu ~ 10.00 N
+549.681	VF,5,10.00,31.19,46.19,176,12.10,9.999,9.413,9.274,5,45
+554.689	OK,khe ho = 36.8 mm
+555.690	# KEP: luc 12.00 N, tien vao o PWM 200
+560.499	# Da tien vao o PWM 200
+561.701	OK,GRIP: be rong vat = 31.8 mm, PWM = 203, Vin = 12.0 V, luc giu ~ 12.03 N
+563.104	VF,5,12.00,31.77,46.77,203,12.10,12.035,11.182,10.999,5,45
+568.312	OK,khe ho = 36.8 mm
+569.515	# KEP: luc 15.00 N, tien vao o PWM 250
+573.521	# Da tien vao o PWM 250
+574.526	OK,GRIP: be rong vat = 30.5 mm, PWM = 263, Vin = 12.0 V, luc giu ~ 14.91 N
+576.128	VF,5,15.00,30.52,45.52,263,12.10,14.909,15.542,15.427,5,45
+581.538	OK,khe ho = 36.8 mm
+581.538	VFEND
+588.674	>> D 42 10
+589.751	OK,khe ho = 41.8 mm
+619.374	>> D 52 10
+621.001	OK,khe ho = 51.7 mm
+897.303	>> U
+899.454	OK,tare
+900.305	>> V 42.1 5
+900.456	# KIEM CHUNG LUC: be rong 42.1 mm, 5 luot x 6 muc luc (gui x de dung)
+900.456	VFHDR,luot,F_dat_N,be_rong_mm,D_mm,pwm,vin_V,F_bang_N,F_ep_N,F_giu_N,so_mau_ep,nhiet_do_C
+901.257	OK,khe ho = 47.3 mm
+902.459	# KEP: luc 2.00 N, tien vao o PWM 68
+911.474	# Da tien vao o PWM 68
+912.476	OK,GRIP: be rong vat = 41.4 mm, PWM = 70, Vin = 12.0 V, luc giu ~ 1.99 N
+914.078	VF,1,2.00,41.44,56.44,70,12.10,1.987,1.964,1.937,5,44
+918.486	OK,khe ho = 46.9 mm
+919.688	# KEP: luc 5.00 N, tien vao o PWM 124
+925.498	# Da tien vao o PWM 124
+926.499	OK,GRIP: be rong vat = 41.1 mm, PWM = 125, Vin = 12.1 V, luc giu ~ 5.05 N
+928.102	VF,1,5.00,41.05,56.05,125,12.10,5.052,5.353,5.293,5,44
+932.710	OK,khe ho = 46.9 mm
+933.912	# KEP: luc 8.00 N, tien vao o PWM 147
+939.921	# Da tien vao o PWM 147
+940.923	OK,GRIP: be rong vat = 40.4 mm, PWM = 151, Vin = 12.0 V, luc giu ~ 8.00 N
+942.326	VF,1,8.00,40.37,55.37,151,12.10,7.995,8.369,8.318,6,44
+947.334	OK,khe ho = 46.9 mm
+948.536	# KEP: luc 10.00 N, tien vao o PWM 170
+953.945	# Da tien vao o PWM 170
+954.947	OK,GRIP: be rong vat = 41.1 mm, PWM = 176, Vin = 12.0 V, luc giu ~ 10.01 N
+956.349	VF,1,10.00,41.15,56.15,176,12.10,10.010,9.632,9.534,5,45
+961.558	OK,khe ho = 46.9 mm
+962.760	# KEP: luc 12.00 N, tien vao o PWM 195
+967.568	# Da tien vao o PWM 195
+968.770	OK,GRIP: be rong vat = 41.2 mm, PWM = 201, Vin = 12.0 V, luc giu ~ 12.00 N
+970.172	VF,1,12.00,41.23,56.23,201,12.10,11.995,11.827,11.688,5,45
+975.381	OK,khe ho = 46.9 mm
+976.583	# KEP: luc 15.00 N, tien vao o PWM 250
+980.190	# Da tien vao o PWM 250
+981.191	OK,GRIP: be rong vat = 41.7 mm, PWM = 280, Vin = 12.0 V, luc giu ~ 14.88 N
+981.191	# Luu y: luc yeu cau ngoai dai calib. O be rong nay kep duoc 1.62 - 14.88 N
+982.594	VF,1,15.00,41.69,56.69,280,12.10,14.880,14.659,14.462,5,45
+988.002	OK,khe ho = 46.9 mm
+989.205	# KEP: luc 2.00 N, tien vao o PWM 68
+997.218	# Da tien vao o PWM 68
+998.220	OK,GRIP: be rong vat = 41.1 mm, PWM = 70, Vin = 12.0 V, luc giu ~ 1.98 N
+999.622	VF,2,2.00,41.06,56.06,70,12.10,1.982,1.948,1.919,6,45
+1004.029	OK,khe ho = 46.9 mm
+1005.432	# KEP: luc 5.00 N, tien vao o PWM 124
+1010.840	# Da tien vao o PWM 124
+1011.842	OK,GRIP: be rong vat = 40.3 mm, PWM = 126, Vin = 12.0 V, luc giu ~ 5.07 N
+1013.445	VF,2,5.00,40.29,55.29,126,12.10,5.068,5.739,6.107,5,45
+1018.253	OK,khe ho = 46.9 mm
+1019.255	# KEP: luc 8.00 N, tien vao o PWM 147
+1024.864	# Da tien vao o PWM 147
+1026.066	OK,GRIP: be rong vat = 40.4 mm, PWM = 151, Vin = 12.0 V, luc giu ~ 8.00 N
+1027.468	VF,2,8.00,40.36,55.36,151,12.10,7.995,8.217,8.161,5,45
+1032.477	OK,khe ho = 46.8 mm
+1033.679	# KEP: luc 10.00 N, tien vao o PWM 170
+1038.888	# Da tien vao o PWM 170
+1039.890	OK,GRIP: be rong vat = 41.0 mm, PWM = 174, Vin = 12.1 V, luc giu ~ 9.97 N
+1041.292	VF,2,10.00,41.01,56.01,174,12.10,9.974,9.488,9.406,5,45
+1046.501	OK,khe ho = 46.9 mm
+1047.703	# KEP: luc 12.00 N, tien vao o PWM 195
+1052.511	# Da tien vao o PWM 195
+1053.513	OK,GRIP: be rong vat = 41.2 mm, PWM = 201, Vin = 12.0 V, luc giu ~ 11.99 N
+1054.915	VF,2,12.00,41.22,56.22,201,12.10,11.995,11.723,11.601,5,45
+1060.124	OK,khe ho = 46.9 mm
+1061.326	# KEP: luc 15.00 N, tien vao o PWM 250
+1064.932	# Da tien vao o PWM 250
+1066.137	OK,GRIP: be rong vat = 41.6 mm, PWM = 278, Vin = 12.1 V, luc giu ~ 14.89 N
+1066.137	# Luu y: luc yeu cau ngoai dai calib. O be rong nay kep duoc 1.62 - 14.89 N
+1067.540	VF,2,15.00,41.64,56.64,278,12.10,14.890,14.508,14.308,5,45
+1072.949	OK,khe ho = 46.9 mm
+1074.151	# KEP: luc 2.00 N, tien vao o PWM 68
+1083.165	# Da tien vao o PWM 68
+1084.167	OK,GRIP: be rong vat = 41.1 mm, PWM = 71, Vin = 12.0 V, luc giu ~ 2.02 N
+1085.569	VF,3,2.00,41.10,56.10,71,12.10,2.020,1.916,1.897,5,45
+1089.979	OK,khe ho = 46.9 mm
+1091.181	# KEP: luc 5.00 N, tien vao o PWM 124
+1096.793	# Da tien vao o PWM 124
+1097.797	OK,GRIP: be rong vat = 40.3 mm, PWM = 125, Vin = 12.1 V, luc giu ~ 5.07 N
+1099.200	VF,3,5.00,40.26,55.26,125,12.10,5.075,5.628,6.011,5,45
+1104.007	OK,khe ho = 46.9 mm
+1105.410	# KEP: luc 8.00 N, tien vao o PWM 147
+1111.019	# Da tien vao o PWM 147
+1112.221	OK,GRIP: be rong vat = 40.3 mm, PWM = 150, Vin = 12.1 V, luc giu ~ 8.02 N
+1113.624	VF,3,8.00,40.31,55.31,150,12.10,8.020,8.115,8.076,6,45
+1118.632	OK,khe ho = 46.9 mm
+1119.634	# KEP: luc 10.00 N, tien vao o PWM 170
+1125.043	# Da tien vao o PWM 170
+1126.045	OK,GRIP: be rong vat = 41.1 mm, PWM = 176, Vin = 12.0 V, luc giu ~ 10.01 N
+1127.648	VF,3,10.00,41.15,56.15,176,12.10,10.010,9.413,9.331,5,45
+1132.657	OK,khe ho = 46.9 mm
+1133.859	# KEP: luc 12.00 N, tien vao o PWM 195
+1138.667	# Da tien vao o PWM 195
+1139.669	OK,GRIP: be rong vat = 41.2 mm, PWM = 201, Vin = 12.0 V, luc giu ~ 11.99 N
+1141.271	VF,3,12.00,41.22,56.22,201,12.10,11.995,11.659,11.537,5,45
+1146.483	OK,khe ho = 46.9 mm
+1147.687	# KEP: luc 15.00 N, tien vao o PWM 250
+1151.293	# Da tien vao o PWM 250
+1152.298	OK,GRIP: be rong vat = 41.7 mm, PWM = 280, Vin = 12.0 V, luc giu ~ 14.88 N
+1152.298	# Luu y: luc yeu cau ngoai dai calib. O be rong nay kep duoc 1.62 - 14.88 N
+1153.901	VF,3,15.00,41.68,56.68,280,12.10,14.881,14.446,14.248,5,45
+1159.309	OK,khe ho = 46.9 mm
+1160.311	# KEP: luc 2.00 N, tien vao o PWM 68
+1169.126	# Da tien vao o PWM 68
+1170.127	OK,GRIP: be rong vat = 40.8 mm, PWM = 71, Vin = 12.0 V, luc giu ~ 2.02 N
+1171.730	VF,4,2.00,40.79,55.79,71,12.10,2.016,1.972,2.072,5,45
+1176.138	OK,khe ho = 46.8 mm
+1177.340	# KEP: luc 5.00 N, tien vao o PWM 124
+1182.949	# Da tien vao o PWM 124
+1183.951	OK,GRIP: be rong vat = 40.2 mm, PWM = 125, Vin = 12.1 V, luc giu ~ 5.08 N
+1185.353	VF,4,5.00,40.25,55.25,125,12.10,5.075,5.615,6.004,5,45
+1190.163	OK,khe ho = 46.9 mm
+1191.365	# KEP: luc 8.00 N, tien vao o PWM 147
+1197.175	# Da tien vao o PWM 147
+1198.177	OK,GRIP: be rong vat = 40.3 mm, PWM = 150, Vin = 12.1 V, luc giu ~ 8.02 N
+1199.579	VF,4,8.00,40.31,55.31,150,12.10,8.020,8.049,8.005,5,45
+1204.588	OK,khe ho = 46.9 mm
+1205.790	# KEP: luc 10.00 N, tien vao o PWM 170
+1211.199	# Da tien vao o PWM 170
+1212.200	OK,GRIP: be rong vat = 41.1 mm, PWM = 176, Vin = 12.0 V, luc giu ~ 10.01 N
+1213.603	VF,4,10.00,41.15,56.15,176,12.10,10.010,9.361,9.271,5,45
+1218.811	OK,khe ho = 46.9 mm
+1220.014	# KEP: luc 12.00 N, tien vao o PWM 195
+1224.822	# Da tien vao o PWM 195
+1225.824	OK,GRIP: be rong vat = 41.1 mm, PWM = 199, Vin = 12.1 V, luc giu ~ 11.97 N
+1227.226	VF,4,12.00,41.10,56.10,199,12.10,11.973,11.596,11.466,5,46
+1232.435	OK,khe ho = 46.9 mm
+1233.637	# KEP: luc 15.00 N, tien vao o PWM 250
+1237.243	# Da tien vao o PWM 250
+1238.445	OK,GRIP: be rong vat = 41.7 mm, PWM = 280, Vin = 12.0 V, luc giu ~ 14.88 N
+1238.445	# Luu y: luc yeu cau ngoai dai calib. O be rong nay kep duoc 1.62 - 14.88 N
+1239.847	VF,4,15.00,41.68,56.68,280,12.10,14.881,14.416,14.203,5,46
+1245.256	OK,khe ho = 46.9 mm
+1246.458	# KEP: luc 2.00 N, tien vao o PWM 68
+1255.273	# Da tien vao o PWM 68
+1256.275	OK,GRIP: be rong vat = 41.1 mm, PWM = 71, Vin = 12.0 V, luc giu ~ 2.02 N
+1257.677	VF,5,2.00,41.10,56.10,71,12.10,2.020,1.898,1.873,5,46
+1262.087	OK,khe ho = 46.9 mm
+1263.289	# KEP: luc 5.00 N, tien vao o PWM 124
+1269.098	# Da tien vao o PWM 124
+1270.103	OK,GRIP: be rong vat = 40.2 mm, PWM = 125, Vin = 12.1 V, luc giu ~ 5.08 N
+1271.505	VF,5,5.00,40.25,55.25,125,12.10,5.075,5.594,5.964,5,46
+1276.513	OK,khe ho = 46.9 mm
+1277.715	# KEP: luc 8.00 N, tien vao o PWM 147
+1283.324	# Da tien vao o PWM 147
+1284.526	OK,GRIP: be rong vat = 40.4 mm, PWM = 151, Vin = 12.0 V, luc giu ~ 8.00 N
+1285.929	VF,5,8.00,40.37,55.37,151,12.10,7.995,8.034,7.991,6,46
+1290.737	OK,khe ho = 46.9 mm
+1291.939	# KEP: luc 10.00 N, tien vao o PWM 170
+1297.347	# Da tien vao o PWM 170
+1298.349	OK,GRIP: be rong vat = 41.1 mm, PWM = 176, Vin = 12.0 V, luc giu ~ 10.01 N
+1299.751	VF,5,10.00,41.15,56.15,176,12.10,10.010,9.348,9.263,5,46
+1304.764	OK,khe ho = 46.9 mm
+1305.966	# KEP: luc 12.00 N, tien vao o PWM 195
+1310.974	# Da tien vao o PWM 195
+1311.975	OK,GRIP: be rong vat = 41.2 mm, PWM = 201, Vin = 12.0 V, luc giu ~ 11.99 N
+1313.582	VF,5,12.00,41.22,56.22,201,12.10,11.995,11.568,11.468,6,46
+1318.590	OK,khe ho = 46.9 mm
+1319.792	# KEP: luc 15.00 N, tien vao o PWM 250
+1323.599	# Da tien vao o PWM 250
+1324.603	OK,GRIP: be rong vat = 41.7 mm, PWM = 280, Vin = 12.0 V, luc giu ~ 14.88 N
+1324.603	# Luu y: luc yeu cau ngoai dai calib. O be rong nay kep duoc 1.62 - 14.88 N
+1326.006	VF,5,15.00,41.69,56.69,280,12.10,14.880,14.386,14.191,5,46
+1331.414	OK,khe ho = 46.9 mm
+1331.414	VFEND
+1340.802	>> D 52 10
+1342.031	OK,khe ho = 51.8 mm

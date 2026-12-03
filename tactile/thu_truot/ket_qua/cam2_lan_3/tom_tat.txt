@@ -1,0 +1,18 @@
+Thu muc: /home/jetson/do_an/tactile/thu_truot/cam2_lan_3
+Thoi gian ghi 81.8 s, 2282 frame, 27.9 frame/s
+Marker theo doi (sau khi chot tham chieu): it nhat 149, trung vi 149 / 149
+So lan bao truot: 7
+
+pha         bat dau  dai (s)  so lan bao  diem max  bao sau (s)
+chưa chọn pha      0.5     12.6           0      0.22            -
+giữ yên        13.2     10.6           1      0.98         6.54
+vặn            23.8      5.4           2      1.00         1.20
+giữ yên        29.3      9.3           1      0.94         7.21
+vặn            38.6      6.0           2      1.00         0.96
+giữ yên        44.6     20.0           0      0.35            -
+vặn            64.6      5.4           1      1.00         1.59
+giữ yên        70.1      7.2           0      0.39            -
+thả tay        77.4      4.9           0      0.00            -
+
+Giu yen: tong 47.1 s, 2 lan bao nham, diem truot lon nhat 0.98 (nguong bat 0.6)
+Van/keo: phat hien 3/3 pha; vặn 1.20, 0.96, 1.59 s

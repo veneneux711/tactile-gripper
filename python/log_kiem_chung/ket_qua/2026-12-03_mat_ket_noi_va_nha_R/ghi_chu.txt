@@ -1,0 +1,5 @@
+Firmware gripper_kiem_chung (ban co realGap, giu luc o gioi han, LED D6). Cau hinh: ngon cung 3 mm + loadcell + dem 5 mm (tong 27,1 mm) va 1 ngon xuc giac; M2 15 0.152; home khi khe trong.
+1) Kiem tra R sau khi kep luc cao: F 14 27.1 -> loadcell 13,83-13,91 N (tare o vi tri mo het); R -> 0,46 N = muc nen 0,48 N o vung lam viec (30-60 mm doc 0,48 N on dinh; chi o vi tri mo het 74,8 mm doc -0,18 N) -> nha het.
+   Tare lai o D 36 cho cac phep sau.
+2) Mat Serial, che do F: F 10 27.1 -> 9,08-9,58 N (siet lai dinh ky 5 s, keep=1). Dong cong 60 s, mo lai: van DANG_GIU, khong khoi dong lai (banner chi 1 lan). Luc 11,6 N, on dinh 30 s sau do: cac lan siet lai dinh ky van chay khi mat ket noi va day luc tu ~9,1 len 11,6 N. Lo cac lenh dau tien sau khi mo lai cong (khong phan hoi), lenh S gui lai sau do co phan hoi.
+3) Mat Serial, che do C: C 10 27.1 -> 8,96-8,99 N. Dong cong 60 s, mo lai: van DANG_GIU, khong khoi dong lai; luc 8,86-8,87 N (-1 %). R -> -0,01 N.

@@ -1,0 +1,1 @@
+Y ngón xúc giác, độ mở thực ≈37 mm (cứng 3 mm + loadcell, không đệm, cảm biến 2), Y 26, Q 0.3. yt_1 5 N, yt_2 10 N, yt_3 14 N (14 N chạy sau khi dừng/nhả giữa chừng, không về gốc lại).

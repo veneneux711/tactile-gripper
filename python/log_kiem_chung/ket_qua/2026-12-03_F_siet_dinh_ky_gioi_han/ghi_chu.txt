@@ -1,0 +1,5 @@
+Kiem chung sieu lai dinh ky co gioi han (F/G: moi 2 phut, toi da 3 lan; van giu sieu khi ngon lui > 0,02 vong).
+Firmware gripper_kiem_chung 73416 B. Bo ngon do: cung 3 mm + loadcell + dem 5 mm (27,1 mm), 1 ngon tactile; M2 15 0.152.
+Home khong loadcell -> gan loadcell -> D 36 -> U (-0.001 N) -> F 10 27.1 -> N moi 10 s trong 620 s -> R (-0.016 N).
+GRIP 27.9 mm, PWM 184. Luc: 10 s 8.328 | 121 s 7.854 | siet 1 (126 s) -> 8.858 | 241 s 8.637 | siet 2 (246 s) -> 9.272 | 361 s 9.103 | siet 3 (366 s) -> 9.327 | 600 s 9.139 | 621 s 9.128.
+Ket luan: buoc tang giam dan (+1.00/+0.64/+0.22 N); luc cuoi 110 % luc ban dau, 91 % luc dat (bang thap o D~42 mm).

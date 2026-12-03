@@ -1,0 +1,12 @@
+[Unit]
+Description=IMX219 CSI camera -> JPEG over TCP 127.0.0.1:5000 (tactile sensor)
+
+[Service]
+# Chi phien Argus DAU TIEN sau moi lan khoi dong chay duoc (loi L4T 35.6.4 voi IMX219), nen khong tu
+# khoi dong lai khi loi: phien thu hai luon bao NvBufSurfaceFromFd Failed. Loi -> reboot Jetson.
+UnsetEnvironment=DISPLAY
+ExecStart=/usr/bin/gst-launch-1.0 -q nvarguscamerasrc sensor-id=0 tnr-mode=2 tnr-strength=1 ee-mode=0 ! video/x-raw(memory:NVMM),width=1640,height=1232 ! nvjpegenc quality=90 ! tcpserversink host=127.0.0.1 port=5000 sync=false
+Restart=no
+
+[Install]
+WantedBy=default.target

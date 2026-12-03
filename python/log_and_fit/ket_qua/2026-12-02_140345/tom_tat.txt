@@ -1,0 +1,64 @@
+Thư mục kết quả: /home/jetson/do_an/python/calib_results/2026-12-02_140345
+Chỉ dùng vùng tin cậy PWM <= 300: 39/39 điểm
+
+ PWM raw   PWM %   Load %   Lực ép TB (N)   Lệch lượt (N)   Lực giữ PWM=0 (N)   Lực tiến vào (N)   số điểm
+      60    6.8%     6.7%          1.333           0.181               1.324              1.350        3
+      80    9.0%     8.9%          2.188           0.058               2.210              2.135        3
+     100   11.3%    11.2%          2.964           0.075               2.943              2.975        3
+     120   13.6%    13.2%          4.029           0.109               3.984              3.847        3
+     140   15.8%    14.6%          5.431           0.122               5.491              4.999        3
+     160   18.1%    17.9%          6.803           0.192               6.746              6.345        3
+     180   20.3%    20.1%          8.652           0.332               8.820              8.000        3
+     200   22.6%    22.5%         10.748           0.110              10.675             10.679        3
+     220   24.9%    24.8%         11.434           0.107              11.331             11.372        3
+     240   27.1%    27.0%         12.129           0.067              12.005             11.923        3
+     260   29.4%    28.9%         12.921           0.204              12.951             12.437        3
+     280   31.6%    29.2%         13.459           0.019              13.489             12.551        3
+     300   33.9%    33.2%         13.606           0.089              13.438             12.477        3
+
+Lực worm giữ / lực lúc ép: TB 99.8 %  (min 98.3 %, max 105.1 %)
+
+Hiệu suất truyền động ước lượng: η = 15.0 % (từng điểm 6.3–17.3 %)
+Lực tối đa theo mô hình ở PWM 100 % (nếu không nhảy răng): 41.6 N
+
+Lực = f(PWM%):  F = -0.006475x² + 0.7741x - 4.473   (x = PWM %)
+                RMSE = 0.624 N, R² = 0.9797
+Lực = f(Load):  RMSE = 0.636 N, R² = 0.9808   (26 điểm motor đứng yên)
+Load ~ PWM%:    hệ số bậc 1 = 1.051 (1.0 = Load bằng đúng PWM%)
+Dải hợp lệ: PWM 60–300, lực 1.20–13.69 N, Vin ≈ 12.0 V, 3 lượt, 39 điểm
+
+// ===== Dán vào gripper_grip.ino: CAL_F_HOLD thành một hàng của CAL_F, độ mở vào CAL_D =====
+// Calib loadcell tại D = 37 mm, Vin ~ 12.0 V, 3 lượt, 2026-12-02 14:13
+const float CAL_D_MM = 37.1;
+const int   CAL_N = 13;
+const int   CAL_PWM[CAL_N]  = {60, 80, 100, 120, 140, 160, 180, 200, 220, 240, 260, 280, 300};
+const float CAL_LOAD[CAL_N] = {6.7, 8.95, 11.2, 13.2, 14.63, 17.9, 20.1, 22.5, 24.8, 26.97, 28.9, 29.2, 33.17};
+const float CAL_F[CAL_N]    = {1.333, 2.188, 2.964, 4.029, 5.431, 6.803, 8.652, 10.75, 11.43, 12.13, 12.92, 13.46, 13.61};
+// Lực worm CÒN GIỮ sau khi tắt PWM (lực thật trên vật khi ST_HOLDING)
+const float CAL_F_HOLD[CAL_N] = {1.324, 2.21, 2.943, 3.984, 5.491, 6.746, 8.82, 10.68, 11.33, 12.01, 12.95, 13.49, 13.49};
+
+Đã lưu vào /home/jetson/do_an/python/calib_results/2026-12-02_140345:
+  raw_data.csv
+  bang_ket_qua.csv
+  results.json
+  firmware_table.txt
+  tom_tat.txt
+  hinh1_luc_theo_pwm.png
+  hinh1_luc_theo_pwm.pdf
+  hinh1_luc_theo_pwm.svg
+  hinh2_luc_ep_va_luc_giu.png
+  hinh2_luc_ep_va_luc_giu.pdf
+  hinh2_luc_ep_va_luc_giu.svg
+  hinh3_luc_theo_load.png
+  hinh3_luc_theo_load.pdf
+  hinh3_luc_theo_load.svg
+  hinh4_load_theo_pwm.png
+  hinh4_load_theo_pwm.pdf
+  hinh4_load_theo_pwm.svg
+  hinh5_luc_va_van_toc_toan_dai.png
+  hinh5_luc_va_van_toc_toan_dai.pdf
+  hinh5_luc_va_van_toc_toan_dai.svg
+  hinh6_mo_hinh_va_thuc_nghiem.png
+  hinh6_mo_hinh_va_thuc_nghiem.pdf
+  hinh6_mo_hinh_va_thuc_nghiem.svg
+  tong_quan.png

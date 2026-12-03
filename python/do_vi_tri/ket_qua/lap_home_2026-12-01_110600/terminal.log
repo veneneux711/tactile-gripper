@@ -1,0 +1,49 @@
+1796097961.08 << # GRIPPER GRIP (luc vong ho theo bang calib) - OpenRB-150 + XL430
+1796097961.09 << # Che do: W=do be rong vat | G <N>=kep vat chua biet kich co | F <N> <mm>=kep vat biet kich co | C <N> <mm>=kep + sua sai bang cam bien xuc giac
+1796097961.09 << # Lenh:   H=home | D <mm> [mm/s]=toi khe ho (tuy chon van toc) | R=nha | O=mo het
+1796097961.09 << #         K 0|1=tat/bat siet lai | T=gia lap truot | S=trang thai | L=dai luc
+1796097961.09 << #         M1 | M2 [mm]=chon bo ngon (M1 = 2 ngon cung, M2 = 2 ngon tactile) | Z=dong ve diem 0 encoder de do offset ngon
+1796097961.09 << #         B=reboot motor | X=dung khan | ?=tro giup
+1796097961.09 << # Bo ngon 1, offset 5.00 mm
+1796097961.09 << RANGE,khe_ho=18.2mm: luc kep duoc 1.60 - 14.28 N (moi ngon)
+1796097961.10 << # CHON BO NGON: gui M1 = 2 ngon cung | M2 = 2 ngon tactile (? = danh sach lenh)
+1796097964.51 >> M1
+1796097964.51 << OK,BO_NGON=1 (2 ngon cung),offset=5.00mm,khe_ho_max=85.0mm
+1796097964.51 << # Tu dong HOME sau 3 s (gui x de bo qua)...
+1796097965.51 >> x
+1796097965.51 << # Bo qua home. Gui H khi san sang.
+1796097966.51 >> H
+1796097966.53 << # HOME: dong toi khi 2 ngon cham nhau (KHONG de vat giua 2 ngon)...
+1796097985.73 << # HOME: ket tai khe ho = -10.2 mm (da bu bien dang; diem cham that = khe ho 0)
+1796097994.06 << OK,khe ho = 84.8 mm
+1796097994.06 << OK,HOME xong
+1796097994.63 >> D 30
+1796098000.08 << OK,khe ho = 30.3 mm
+1796098042.55 >> H
+1796098042.56 << # HOME: dong toi khi 2 ngon cham nhau (KHONG de vat giua 2 ngon)...
+1796098054.45 << # HOME: ket tai khe ho = -10.2 mm (da bu bien dang; diem cham that = khe ho 0)
+1796098062.81 << OK,khe ho = 84.8 mm
+1796098062.81 << OK,HOME xong
+1796098063.63 >> D 30
+1796098069.10 << OK,khe ho = 30.3 mm
+1796098163.88 >> H
+1796098163.90 << # HOME: dong toi khi 2 ngon cham nhau (KHONG de vat giua 2 ngon)...
+1796098175.99 << # HOME: ket tai khe ho = -10.2 mm (da bu bien dang; diem cham that = khe ho 0)
+1796098184.34 << OK,khe ho = 84.8 mm
+1796098184.35 << OK,HOME xong
+1796098184.98 >> D 30
+1796098190.45 << OK,khe ho = 30.3 mm
+1796098240.51 >> H
+1796098240.53 << # HOME: dong toi khi 2 ngon cham nhau (KHONG de vat giua 2 ngon)...
+1796098252.65 << # HOME: ket tai khe ho = -10.2 mm (da bu bien dang; diem cham that = khe ho 0)
+1796098261.01 << OK,khe ho = 84.8 mm
+1796098261.01 << OK,HOME xong
+1796098261.61 >> D 30
+1796098267.08 << OK,khe ho = 30.3 mm
+1796098325.81 >> H
+1796098325.83 << # HOME: dong toi khi 2 ngon cham nhau (KHONG de vat giua 2 ngon)...
+1796098337.99 << # HOME: ket tai khe ho = -10.2 mm (da bu bien dang; diem cham that = khe ho 0)
+1796098346.35 << OK,khe ho = 84.8 mm
+1796098346.35 << OK,HOME xong
+1796098346.91 >> D 30
+1796098352.37 << OK,khe ho = 30.3 mm

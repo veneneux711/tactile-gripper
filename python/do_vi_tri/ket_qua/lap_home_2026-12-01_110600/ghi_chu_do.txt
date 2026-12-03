@@ -1,0 +1,1 @@
+Độ lặp vị trí má kẹp sau mỗi lần home (gripper_grip có bù, bộ ngón cứng, không tải). Mỗi lần: H (về gốc rồi mở tới 85) -> D 30 (luôn tiếp cận từ phía mở) -> đo bằng thước cặp.

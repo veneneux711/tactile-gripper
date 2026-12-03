@@ -1,0 +1,6 @@
+luot,phuong_an,lenh,ket_qua
+3,C,C 1.2 40,firmware da sua holdTarget; F that ban dau 1.73 N; bao truot 148.6 / 158.5 / 175.1 s -> 2.23 / 2.73 / 3.23 N; truot roi ROI o 350 g
+4,A,C 1.2 40 1.2,F co dinh 1.73 N (day bang); bao truot 705.5 s (UNSAFE_HOLD, khong tang) + 712.1 s; ROI o 350 g
+5,B,C 6.2 40 6.2,be rong doc 37.3 mm; F 6.25 N; TUT NHIEU o 350 g (bao truot 853.8 / 859.8 / 863.3 s, UNSAFE_HOLD); +3 bao truot khi nhac tai (893.4 / 902.2 / 904.5 s); khong roi
+6,C,C 1.2 40,F that ban dau 1.72 N; 7 lan bao truot: 1035.8 / 1056.7 / 1129.3 / 1138.4 / 1142.9 / 1163.8 / 1187.5 s -> 2.22 / 2.72 / 3.22 / 3.72 / 4.22 / 4.72 / 5.22 N; nguoi thu: truot 1 lan o 150 g, co the 2 lan o 350 g, +1 khi nhac tai; KHONG ROI (giu duoc 350 g)
+7,A,C 1.2 40 1.2,F co dinh 1.73 N; bao truot 1364.9 s (UNSAFE_HOLD); ROI o 350 g; chuong trinh nhan ra mat vat va gui O (1367.4 s) -> mo het

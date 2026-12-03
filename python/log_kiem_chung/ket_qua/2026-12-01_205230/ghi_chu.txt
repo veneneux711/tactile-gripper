@@ -1,0 +1,5 @@
+V với ngón xúc giác (cảm biến 2) + ngón cứng bộ 3 mm gắn loadcell, M2 offset 13,5 mm, Q 0.3 (ngưỡng kẹp hụt), bảng lần 5.
+- vf_D37_xucgiac.csv: chồng loadcell+gá 22,1 mm -> D thực ≈ 37 mm, V 26 5.
+- vf_D57_xucgiac.csv: thêm đệm 20 mm (chồng 42,1 mm) -> D thực ≈ 57 mm, V 46 5.
+Lần chạy hỏng đầu tiên (ngưỡng 0,5, dừng ở 15 N): ../2026-12-01_204132.
+- vf_D47_xucgiac.csv: đệm 10 mm (chồng 32,1 mm) -> D thực ≈ 47 mm, V 36 5.

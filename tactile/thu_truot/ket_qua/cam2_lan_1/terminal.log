@@ -1,0 +1,31 @@
+0.323	Ngon 1: calibration calib_gel2.json: sua meo ong kinh + nan ve mat gel, 13.33 px/mm, anh 779x588 (sai so luc calib 0.064 mm)
+0.341	Ngon 1: Da phat hien 151 marker trong vung da nan thang (khoang cach 39.6 px, ban kinh ghep 15.8 px).
+0.341	========================================
+0.341	
+0.341	=== HUONG DAN SU DUNG (cua so anh) ===
+0.341	  [r] - Reset: Tim lai marker
+0.341	  [s] - Set Reference: Chot frame tham chieu bang tay (khi khong dung Serial)
+0.341	  [q] - Thoat
+0.341	========================
+0.341	
+0.493	Man hinh 1368x768: hien thi thu nho 0.84 lan (xu ly van o do phan giai day du).
+29.615	[HYBRID] Chốt tham chiếu: 151 marker, ngưỡng tích luỹ 2.0 px
+46.610	[  46.58 s] PHA: VAN_XOAY
+62.735	[  62.70 s] PHA: KEO_CHAM
+70.235	[  70.20 s] PHA: GIU_YEN
+84.422	[  84.39 s] PHA: THA_TAY
+99.514	[HYBRID] Chốt tham chiếu: 151 marker, ngưỡng tích luỹ 2.0 px
+104.349	[ 104.31 s] PHA: GIU_YEN
+117.406	[ 117.37 s] PHA: VAN_XOAY
+122.580	[ 122.55 s] PHA: GIU_YEN
+132.293	[ 132.26 s] PHA: KEO_CHAM
+138.234	[ 138.20 s] PHA: GIU_YEN
+146.398	[ 146.36 s] PHA: THA_TAY
+156.015	[HYBRID] Chốt tham chiếu: 150 marker, ngưỡng tích luỹ 2.0 px
+157.705	[ 157.67 s] PHA: GIU_YEN
+170.649	[ 170.61 s] PHA: VAN_XOAY
+176.440	[ 176.41 s] PHA: GIU_YEN
+184.690	[ 184.66 s] PHA: KEO_CHAM
+189.121	[ 189.09 s] PHA: GIU_YEN
+194.872	[ 194.83 s] PHA: THA_TAY
+197.324	Da thoat chuong trinh.

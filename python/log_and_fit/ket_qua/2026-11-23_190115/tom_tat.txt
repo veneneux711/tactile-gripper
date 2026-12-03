@@ -1,0 +1,63 @@
+Thư mục kết quả: C:\Users\venen\OneDrive\Desktop\đồ án\python\calib_results\2026-11-23_190115
+
+ PWM raw   PWM %   Load %   Lực ép TB (N)   Lệch lượt (N)   Lực giữ PWM=0 (N)   Lực tiến vào (N)   số điểm
+      60    6.8%     6.7%          1.623           0.113               1.600              1.613        3
+      80    9.0%     9.0%          2.822           0.228               2.865              2.682        3
+     100   11.3%    11.2%          3.571           0.426               3.540              3.624        3
+     120   13.6%    13.5%          4.407           0.064               4.503              4.364        3
+     140   15.8%    15.4%          6.661           0.143               6.709              6.175        3
+     160   18.1%    17.9%          9.631           0.379               9.775              9.169        3
+     180   20.3%    20.2%         11.972           0.257              11.866             11.481        3
+     200   22.6%    22.4%         13.046           0.255              12.917             12.738        3
+     220   24.9%    24.8%         13.539           0.218              13.461             13.611        3
+     240   27.1%    27.0%         14.089           0.158              14.031             13.821        3
+     260   29.4%    29.3%         14.113           0.125              14.046             14.208        3
+     280   31.6%    30.9%         14.349           0.139              14.280             14.158        3
+     300   33.9%    29.6%         14.332           0.104              14.197             14.098        3
+
+Lực worm giữ / lực lúc ép: TB 99.9 %  (min 98.1 %, max 107.5 %)
+
+Hiệu suất truyền động ước lượng: η = 17.9 % (từng điểm 8.1–22.6 %)
+Lực tối đa theo mô hình ở PWM 100 % (nếu không nhảy răng): 48.1 N
+
+Lực = f(PWM%):  F = -0.01776x² + 1.263x - 7.519   (x = PWM %)
+                RMSE = 0.988 N, R² = 0.9578
+Lực = f(Load):  RMSE = 1.018 N, R² = 0.9562   (27 điểm motor đứng yên)
+Load ~ PWM%:    hệ số bậc 1 = 1.022 (1.0 = Load bằng đúng PWM%)
+Dải hợp lệ: PWM 60–300, lực 1.47–14.53 N, Vin ≈ 12.0 V, 3 lượt, 39 điểm
+
+// ===== Dán vào gripper_control.ino (thay khối bảng calib cũ) =====
+// Calib loadcell tại D = 23 mm, Vin ~ 12.0 V, 3 lượt, 2026-11-23 19:31
+const float CAL_D_MM = 23.2;
+const int   CAL_N = 13;
+const int   CAL_PWM[CAL_N]  = {60, 80, 100, 120, 140, 160, 180, 200, 220, 240, 260, 280, 300};
+const float CAL_LOAD[CAL_N] = {6.7, 9.0, 11.2, 13.5, 15.4, 17.85, 20.17, 22.43, 24.8, 27.0, 29.3, 30.9, 30.95};
+const float CAL_F[CAL_N]    = {1.623, 2.822, 3.571, 4.407, 6.661, 9.631, 11.97, 13.05, 13.54, 14.09, 14.11, 14.35, 14.35};
+// Lực worm CÒN GIỮ sau khi tắt PWM (lực thật trên vật khi ST_HOLDING)
+const float CAL_F_HOLD[CAL_N] = {1.6, 2.865, 3.54, 4.503, 6.709, 9.775, 11.87, 12.92, 13.46, 14.03, 14.05, 14.28, 14.29};
+
+Đã lưu vào C:\Users\venen\OneDrive\Desktop\đồ án\python\calib_results\2026-11-23_190115:
+  raw_data.csv
+  bang_ket_qua.csv
+  results.json
+  firmware_table.txt
+  tom_tat.txt
+  hinh1_luc_theo_pwm.png
+  hinh1_luc_theo_pwm.pdf
+  hinh1_luc_theo_pwm.svg
+  hinh2_luc_ep_va_luc_giu.png
+  hinh2_luc_ep_va_luc_giu.pdf
+  hinh2_luc_ep_va_luc_giu.svg
+  hinh3_luc_theo_load.png
+  hinh3_luc_theo_load.pdf
+  hinh3_luc_theo_load.svg
+  hinh4_load_theo_pwm.png
+  hinh4_load_theo_pwm.pdf
+  hinh4_load_theo_pwm.svg
+  hinh5_luc_va_van_toc_toan_dai.png
+  hinh5_luc_va_van_toc_toan_dai.pdf
+  hinh5_luc_va_van_toc_toan_dai.svg
+  hinh6_mo_hinh_va_thuc_nghiem.png
+  hinh6_mo_hinh_va_thuc_nghiem.pdf
+  hinh6_mo_hinh_va_thuc_nghiem.svg
+  tong_quan.png

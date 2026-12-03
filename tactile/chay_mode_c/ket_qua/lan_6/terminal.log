@@ -1,0 +1,50 @@
+0.432	Ngon 1: calibration calib_gel2.json: sua meo ong kinh + nan ve mat gel, 13.33 px/mm, anh 800x606 (sai so luc calib 0.072 mm)
+0.448	Ngon 1: Da phat hien 156 marker trong vung da nan thang (khoang cach 39.4 px, ban kinh ghep 15.7 px).
+0.944	Ngon 2: calibration calib_gel.json: sua meo ong kinh + nan ve mat gel, 13.33 px/mm, anh 800x689 (sai so luc calib 0.079 mm)
+0.964	Ngon 2: Da phat hien 165 marker trong vung da nan thang (khoang cach 39.1 px, ban kinh ghep 15.6 px).
+0.964	========================================
+0.964	
+0.975	Serial /dev/ttyACM0: tu chot tham chieu khi firmware bao STATE,HOLD; bao truot -> gui T.
+0.975	Firmware moi cap nguon: gui M1/M2, firmware tu home sau 3 s. Go lenh firmware (vd: C 2 30) trong console nay.
+0.975	Hai ngon: ngon nao bao truot cung gui T; hai lan bao cach nhau duoi 0.5 s chi gui mot T.
+0.975	=== HUONG DAN SU DUNG (cua so anh) ===
+0.975	  [r] - Reset: Tim lai marker (ca hai ngon)
+0.975	  [s] - Set Reference: Chot frame tham chieu bang tay (khi khong dung Serial)
+0.975	  [q] - Thoat
+0.975	========================
+0.975	
+1.133	Man hinh 1368x768: hien thi thu nho 0.41 lan (xu ly van o do phan giai day du).
+1.520	<< # GRIPPER GRIP (luc vong ho theo bang calib) - OpenRB-150 + XL430
+1.521	<< # Che do: W=do be rong vat | G <N>=kep vat chua biet kich co | F <N> <mm>=kep vat biet kich co | C <N> <mm>=kep + sua sai bang cam bien xuc giac
+1.521	<< # Lenh:   H=home | D <mm> [mm/s]=toi khe ho (tuy chon van toc) | R=nha | O=mo het
+1.521	<< #         K 0|1=tat/bat siet lai | T=gia lap truot | S=trang thai | L=dai luc
+1.521	<< #         M1 | M2 [mm]=chon bo ngon (M1 = 2 ngon cung, M2 = 2 ngon tactile) | Z=dong ve diem 0 encoder de do offset ngon
+1.621	<< #         B=reboot motor | X=dung khan | ?=tro giup
+1.621	<< # Bo ngon 1, offset 5.00 mm
+1.621	<< RANGE,khe_ho=18.2mm: luc kep duoc 1.26 - 14.38 N (moi ngon)
+1.621	<< # CHON BO NGON: gui M1 = 2 ngon cung | M2 = 2 ngon tactile (? = danh sach lenh)
+11.635	>> M2
+11.656	<< OK,BO_NGON=2 (2 ngon tactile),offset=24.00mm,khe_ho_max=66.0mm
+11.656	<< # Tu dong HOME sau 3 s (gui x de bo qua)...
+14.668	<< # HOME: dong toi khi 2 ngon cham nhau (KHONG de vat giua 2 ngon)...
+30.011	<< # HOME: ket tai khe ho = -0.0 mm (da bu bien dang; diem cham that = khe ho 0)
+36.330	<< OK,khe ho = 65.8 mm
+36.330	<< OK,HOME xong
+267.368	>> C 1.2 42 1.2
+267.405	<< # Chay nhanh toi khe ho 47.0 mm...
+268.408	<< OK,khe ho = 47.2 mm
+268.508	<< # KEP: luc 1.20 N, tien vao o PWM 60
+270.413	<< # Da tien vao o PWM 60
+271.518	<< OK,GRIP: be rong vat = 44.7 mm, PWM = 61, Vin = 12.0 V, luc giu ~ 1.19 N
+271.518	<< STATE,HOLD
+272.115	[HYBRID] Chốt tham chiếu: 156 marker, ngưỡng tích luỹ 2.0 px
+272.123	[HYBRID] Chốt tham chiếu: 51 marker, ngưỡng tích luỹ 1.9 px
+420.024	>> T
+420.042	<< WARN,KHONG_GIU_AN_TOAN: van bao truot sau 0 lan tang luc, luc dat 1.20 N -> giu nguyen luc, khong tang them (kiem tra vat gap lech / qua nang)
+427.245	>> T
+427.785	>> T
+466.791	[HYBRID] MAT VAT: marker moi ngon ve gan moc nghi (0.23/0.89 px, 0.16/0.77 px, hien tai/luc kep) -> gui O: mo het
+466.791	>> O
+466.811	<< STATE,IDLE
+469.521	<< OK,khe ho = 65.8 mm
+477.054	Da thoat chuong trinh.

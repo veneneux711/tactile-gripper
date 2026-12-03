@@ -1,0 +1,13 @@
+Đo vị trí má kẹp SAU KHI BÙ HOME (HOME_WINDUP_TURNS = 0,285), bộ ngón cứng, thước cặp cơ du xích 0,05 mm
+Khe thực = TB(mép trên, mép dưới). Sai số = khe thực - lệnh. Độ rơ = TB(phía mở) - TB(phía đóng).
+ lenh   n  TB_thuc   sai_so       SD   max|e|     TB_mo   TB_dong
+   15   4    14.75    -0.25     0.33     0.50     15.00     14.50
+   30   4    29.93    -0.08     0.38     0.50     30.10     29.75
+   50   4    50.05    +0.05     0.17     0.30     50.15     49.95
+   70   4    69.91    -0.09     0.17     0.25     70.05     69.78
+   85   4    84.86    -0.14     0.17     0.35         -     84.86
+Toàn bộ 20 điểm: sai số TB -0.10 mm, MAE 0.20 mm, RMSE 0.27 mm, max|e| 0.50 mm
+Khe thực - số encoder báo: TB -0.05 mm, max|.| 0.50 mm
+Chênh hai phía tiếp cận sau khi trừ số encoder (độ rơ cơ khí ước lượng) ở 15/30/50/70 mm: -0.05, -0.25, -0.20, -0.13 mm
+Song song: mép trên = mép dưới ở mọi điểm trong độ phân giải đọc (người dùng ghi một số khi hai mép bằng nhau).
+Trước khi bù (thư mục vi_tri_2026-12-01_100403): lệnh 15/30/50/70/85 -> khe thực 5 / 20 / 40 / 62,8 / 79-80 mm.
