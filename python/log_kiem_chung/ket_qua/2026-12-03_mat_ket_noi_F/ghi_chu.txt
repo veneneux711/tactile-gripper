@@ -1,0 +1,5 @@
+Mat ket noi Serial o che do F, firmware gripper_kiem_chung 73416 B (siet khi lui + siet dinh ky 2 phut toi da 3 lan).
+Cau hinh: cung 3 mm + loadcell + dem 5 mm (27,1 mm), 1 ngon tactile; M2 15 0.152; tare o D 36 (0.000 N).
+F 10 27.1 -> GRIP 27.2 mm PWM 185. Luc 9.197 (t 9 s), 8.919 (25 s). Dong cong (thoat bridge) 25.7 s -> mo lai 87.9 s (~62 s).
+Sau mo lai: khong khoi dong lai (khong co banner), S -> STATUS,DANG_GIU, lenh dau co phan hoi. Luc 8.645 (95 s) ... 8.597 (119 s).
+Siet dinh ky lan 1/3 tai 126.8 s (van chay theo dong ho firmware) -> 9.184 N (135 s), 9.125 (159 s). R -> nha, 0.001 N.
