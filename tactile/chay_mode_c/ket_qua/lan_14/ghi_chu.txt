@@ -1,0 +1,13 @@
+Vat lech tam: chai nhua co nuoc 66,7 g, dai 13,5 cm, be rong cho kep ~31 mm (do mo co cau ~52 mm, trong bang CAL_F_T).
+Hai ngon xuc giac (M2), gripper_grip co bo dem lenh. Gripper nam ngang; chai nam ngang, truc chai doc theo ngon.
+Vach 2 = cach diem can bang ~5 cm ve phia nap. Lenh C 4 31 6 (4 N, +0,5 N moi lan bao truot, tran 6 N), 5 luot hop le (3-7):
+xoay 5 / 18 / 7 / 3 / 15 do roi dung, bao truot 1/3/1/3/2, luc cuoi 4,5/5,5/4,5/5,5/5,0 N, khong roi.
+Luot 1-2: kep gan diem can bang, C 1.5 ... 6 (luc ~1,6 N, day bang): chai xoay ~90 do chuc xuong, khong roi; bao truot 2 / 0
+(luot 2: dich chuyen marker <= 0,89 px, goc xoay <= 0,08 do - chai truot tren gel ma gel khong bien dang).
+Luot 3a khong hop le (tay nguoi thu cham chai luc buong). Chi tiet: chai_lech_tam.csv.
+
+THU MAT CAMERA (cuoi terminal.log lan_14): coc dan giay nham kep bang C 4 41 8 (be rong 40.1 mm, 4.00 N, STATE,HOLD 1826.0 s).
+Tam dung tien trinh phat anh (gst-launch, ca hai camera) bang SIGSTOP luc 21:38:25. Chuong trinh phat hien truot thoat sau ~2-3 s
+("Da thoat chuong trinh." 1854.9 s), cong Serial dong. Mo lai cong Serial (sp.py) ~15 s sau: S -> STATUS,DANG_GIU, khe ho 40.1 mm,
+F_dat 4.00 N (khong khoi dong lai, van giu vat). Gui R -> nha. Tien trinh phat anh sau SIGCONT bi loi va thoat; can khoi dong lai Jetson
+de camera chay lai (loi Argus chi chay phien dau tien sau moi lan khoi dong).

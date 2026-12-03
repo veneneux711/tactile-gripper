@@ -1,0 +1,9 @@
+luot,vi_tri,lenh,ket_qua
+1,vach 1 (trong tam),C 1.5 27.5 6,be rong firmware 31.4 mm (khai bao 27.5 nham; that ~31 mm); thuoc cap 31.3 mm; F ban dau ~1.61 N (PWM 60; day bang 1.60 N); 2 lan bao truot: 96.7 / 107.7 s -> 2.11 / 2.61 N; nguoi thu: chai xoay chuc thang xuong dat (~90 do) nhung KHONG ROI
+2,vach 1 (danh dau lai),C 1.5 31 6,be rong firmware 31.4 mm; F ~1.59 N (PWM 60; day bang); 0 lan bao truot (log: translation <= 0.89 px, rotation <= 0.08 deg tren ca hai ngon); nguoi thu: chai xoay nhe roi nhanh dan, cam mat xuong dat (~90 do); KHONG ROI
+3a,vach 2 (lech ~5 cm),C 4 31 6,KHONG HOP LE (tay nguoi thu cham/giu chai luc buong -> bao truot): be rong 28.2 mm; thuoc cap 28.1 mm; 4 lan bao truot 521.5-527.5 s -> 6.00 N (tran) + 557.2 s UNSAFE_HOLD; chai khong xoay; do lai
+3,vach 2 (lech ~5 cm),C 4 31 6,be rong firmware 28.6 mm; thuoc cap 28.5 mm; F ban dau ~4.03 N (PWM 113); 1 lan bao truot 726.8 s (4.6 s sau khi kep) -> 4.50 N; nguoi thu: chai xoay ~5 do roi dung; KHONG ROI
+4,vach 2 (lech ~5 cm),C 4 31 6,be rong firmware 28.0 mm; thuoc cap 28.0 mm; F ban dau ~3.99 N (PWM 112); 3 lan bao truot: 859.6 / 866.5 / 870.1 s -> 4.50 / 5.00 / 5.50 N; nguoi thu: chai xoay ~18 do roi dung; KHONG ROI
+5,vach 2 (lech ~5 cm),C 4 31 6,be rong firmware 28.0 mm; thuoc cap 28.1 mm; F ban dau ~3.99 N (PWM 112); 1 lan bao truot 1019.8 s -> 4.50 N; nguoi thu: chai xoay ~7 do roi dung; KHONG ROI
+6,vach 2 (lech ~5 cm),C 4 31 6,be rong firmware 28.5 mm; thuoc cap 28.2 mm; F ban dau ~4.03 N (PWM 113); 3 lan bao truot: 1190.4 / 1195.7 / 1206.1 s -> 4.50 / 5.00 / 5.50 N; nguoi thu: chai xoay ~3 do roi dung; KHONG ROI
+7,vach 2 (lech ~5 cm),C 4 31 6,be rong firmware 28.1 mm; thuoc cap 28.0 mm; F ban dau ~3.99 N (PWM 112); 2 lan bao truot: 1334.0 / 1339.2 s -> 4.50 / 5.00 N (nguoi thu xac nhan da bo tay truoc lan bao dau); nguoi thu: chai xoay ~15 do roi dung; KHONG ROI

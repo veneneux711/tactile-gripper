@@ -194,3 +194,17 @@
 2188.312	>> R
 2188.328	<< STATE,IDLE
 2190.436	<< OK,khe ho = 49.7 mm
+2558.207	>> L
+2558.288	<< RANGE,khe_ho=49.7mm: luc kep duoc 1.85 - 16.81 N (moi ngon)
+2574.258	>> D 60
+2575.844	<< OK,khe ho = 59.8 mm
+2578.261	>> L
+2578.351	<< RANGE,khe_ho=59.9mm: luc kep duoc 2.08 - 18.91 N (moi ngon)
+2580.261	>> O
+2581.460	<< OK,khe ho = 65.8 mm
+3694.730	>> D 27.5
+3698.786	<< OK,khe ho = 27.8 mm
+3699.732	>> L
+3699.789	<< RANGE,khe_ho=27.7mm: luc kep duoc 1.53 - 15.49 N (moi ngon)
+3701.733	>> O
+3705.822	<< OK,khe ho = 65.8 mm
