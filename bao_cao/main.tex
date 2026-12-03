@@ -2878,7 +2878,18 @@ Bề rộng đọc lúc kẹp & 43,7--44,8~mm & 34,5--36,3~mm & 43,7--44,8~mm \\
 \end{table}
 Với lực cố định thấp (A), xốp tụt ở cả năm lượt và rơi khỏi tay gắp ở hai lượt; khi rơi, chương trình nhận ra mất vật và mở hết ngón. Với phản hồi trượt (C), xốp tụt một lần khi tải lên 350~g ở cả năm lượt, phần mềm nhúng siết lên 1,7~N (một lượt 2,2~N) và sau đó xốp được giữ đến hết thời gian chờ mà không báo trượt thêm. Với lực cố định cao (B), xốp vẫn tụt ở 350~g trong ba lượt và không tụt ở hai lượt; nguyên nhân khác biệt giữa các lượt (vị trí đặt xốp, hoặc lực thực của ngón xúc giác thấp hơn lực đặt, Mục~\ref{sec:kiemchungluc}) chưa được tách. Như vậy trên vật và thao tác này, phản hồi trượt giữ được vật với lực đặt khoảng 1,7~N, bằng khoảng một phần tư lực của phương án B, trong khi lực thấp cố định không giữ chắc được vật. Bề rộng phần mềm nhúng đọc lúc kẹp ở B nhỏ hơn A và C khoảng 9~mm, nhưng lúc thử, phần bù biến dạng khi ép chưa được áp dụng cho bộ ngón xúc giác (Mục~\ref{sec:kiemchungluc}), nên phần lớn chênh lệch này có thể là biến dạng của bộ truyền chứ không phải độ nén của xốp; độ nén thực của vật chưa được đo. Phép thử chỉ dùng một vật, năm lượt mỗi phương án, tải đặt bằng tay và thời điểm tụt do người thử quan sát; lực thực trên vật chưa được đo.
 
-\paragraph{Đối chứng trên cốc nhựa.} Phép đối chứng được lặp lại với một vật cứng, trơn và nặng hơn: một cốc in 3D bằng PETG, đường kính 40~mm, cao 42~mm, nặng 8,2~g, thành mỏng (bóp bằng tay thấy méo). Phần mềm nhúng dùng bảng lực riêng của ngón xúc giác; bề rộng khai báo bằng đường kính thật (40~mm). Bề rộng cốc dưới ngón khi kẹp là 34,9--37,7~mm, ứng với độ mở cơ cấu khoảng 59--62~mm, ngoài khoảng 37,1--57,1~mm của bảng, nên lực đặt là ngoại suy theo $1/\cos\alpha$ từ bảng 57,1~mm. Tải và trình tự đặt tải giống thử nghiệm với xốp (50~g, thêm 100~g, thêm 200~g, đặt nhẹ vào trong cốc, chờ 5--10~s giữa hai lần). Lực của ba phương án được chọn theo vật: \texttt{C 4 40 4} (A, 4~N cố định), \texttt{C 8 40 8} (B, 8~N cố định) và \texttt{C 4 40 8} (C, bắt đầu 4~N, tăng 0,5~N mỗi lần báo trượt, trần 8~N). Ba phương án được chạy xen kẽ A, B, C, năm vòng (Bảng~\ref{tab:doichungcoc}). Sau mỗi lượt, bề rộng cốc dưới ngón được đo bằng thước cặp khi tay gắp còn giữ.
+\paragraph{Đối chứng trên cốc nhựa.} Phép đối chứng được lặp lại với một vật cứng, trơn và nặng hơn: một cốc in 3D bằng PETG, tiết diện vuông bo góc rộng 40~mm, cao 42~mm, nặng 8,2~g, thành mỏng, bóp bằng tay thấy méo (Hình~\ref{fig:cocpetg}). Phần mềm nhúng dùng bảng lực riêng của ngón xúc giác; bề rộng khai báo bằng bề rộng thật (40~mm). Bề rộng cốc dưới ngón khi kẹp là 34,9--37,7~mm, ứng với độ mở cơ cấu khoảng 59--62~mm, ngoài khoảng 37,1--57,1~mm của bảng, nên lực đặt là ngoại suy theo $1/\cos\alpha$ từ bảng 57,1~mm. Tải và trình tự đặt tải giống thử nghiệm với xốp (50~g, thêm 100~g, thêm 200~g, đặt nhẹ vào trong cốc, chờ 5--10~s giữa hai lần). Lực của ba phương án được chọn theo vật: \texttt{C 4 40 4} (A, 4~N cố định), \texttt{C 8 40 8} (B, 8~N cố định) và \texttt{C 4 40 8} (C, bắt đầu 4~N, tăng 0,5~N mỗi lần báo trượt, trần 8~N). Ba phương án được chạy xen kẽ A, B, C, năm vòng (Bảng~\ref{tab:doichungcoc}). Sau mỗi lượt, bề rộng cốc dưới ngón được đo bằng thước cặp khi tay gắp còn giữ.
+\begin{figure}[H]
+\centering
+\begin{minipage}[t]{0.38\textwidth}\centering
+  \hinhanh{coc_petg_thuoc_cap.jpg}{\linewidth}\\[-2pt]{\small (a)}
+\end{minipage}\hspace{0.04\textwidth}
+\begin{minipage}[t]{0.37\textwidth}\centering
+  \hinhanh{coc_petg_bop_meo.jpg}{\linewidth}\\[-2pt]{\small (b)}
+\end{minipage}
+\caption{Cốc PETG dùng trong phép đối chứng: (a) bề rộng 40~mm đo bằng thước cặp; (b) thành cốc mỏng, bóp bằng hai ngón tay thì méo}
+\label{fig:cocpetg}
+\end{figure}
 \begin{table}[H]
 \centering
 \caption{Đối chứng trên cốc nhựa PETG 40~mm với tải tăng tới 350~g (năm lượt mỗi phương án). Số trong ngoặc ở C: số lần báo trượt}
@@ -3028,7 +3039,7 @@ Các kết quả trên là của một nguyên mẫu trong điều kiện phòng
 \end{itemize}
 
 \section{Dữ liệu}
-Mã nguồn phần mềm nhúng và Python, mô hình CAD, dữ liệu thô của các phép đo và các tệp hiệu chuẩn được chia sẻ tại \url{https://drive.google.com/drive/folders/1v5Ko1CQyfWHqIBf-N0PMVqpEyhpB9hOj}. Cấu trúc thư mục như sau: mỗi chương trình nằm trong một thư mục riêng cùng tên, kết quả các lần chạy của chương trình đó nằm trong thư mục con \texttt{ket\_qua/} bên cạnh (mỗi lần chạy một thư mục con).
+Mã nguồn phần mềm nhúng và Python, mô hình CAD, dữ liệu thô của các phép đo và các tệp hiệu chuẩn được chia sẻ tại \url{https://github.com/veneneux711/tactile-gripper}. Cấu trúc thư mục như sau: mỗi chương trình nằm trong một thư mục riêng cùng tên, kết quả các lần chạy của chương trình đó nằm trong thư mục con \texttt{ket\_qua/} bên cạnh (mỗi lần chạy một thư mục con).
 {\sloppy
 \begin{itemize}
   \item \texttt{firmware/}: mỗi phần mềm nhúng một thư mục (\texttt{gripper\_grip}, \texttt{gripper\_kiem\_chung}, \texttt{gripper\_test}, \texttt{openrb150\_grip\_calib}, \texttt{HX711\_Calib\_OpenRB150}, \texttt{HX711\_Stream\_OpenRB150}); \texttt{matlab/}: các tệp tính toán thiết kế.
