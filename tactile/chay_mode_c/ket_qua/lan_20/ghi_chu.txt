@@ -1,3 +1,6 @@
 Đo lại độ trễ đầu–cuối khi vặn cốc (gripper_kiem_chung, LED D6, C 4 41 8). 2 lượt (do_tre.csv), giữ được cả hai.
-Video (video/, không lên GitHub) quay thẳng vào đầu ngón: cốc bị ngón che, không đếm được khung cốc bắt đầu trượt.
-Chưa dùng trong báo cáo; sẽ đo lại.
+Video (video/, không lên GitHub) quay thẳng vào đầu ngón; chỉ thấy đuôi cốc (khối đen) thò ra dưới mép ngón.
+Đếm khung (240 fps) theo mép đuôi cốc so với khung ngón, từ lúc bắt đầu dịch tới khung đèn sáng:
+  lượt 1 (V_..._235319, đèn khung 6801): bắt đầu nhích ~97 khung trước đèn (~400 ms), rõ (>3 px) ~60 khung (~250 ms); tới lúc đèn sáng dịch ~27 px.
+  lượt 2 (V_..._235510, đèn khung 4035): bắt đầu nhích ~69 khung trước đèn (~290 ms), >3 px ~23 khung (~100 ms); tới lúc đèn sáng dịch ~4,5 px.
+Cốc xoay dần nên điểm bắt đầu không rõ như khi thả tải. Chưa dùng trong báo cáo.
