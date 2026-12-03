@@ -1,0 +1,66 @@
+0.335	Ngon 1: calibration calib_gel2.json: sua meo ong kinh + nan ve mat gel, 13.33 px/mm, anh 800x606 (sai so luc calib 0.072 mm)
+0.354	Ngon 1: Da phat hien 158 marker trong vung da nan thang (khoang cach 39.0 px, ban kinh ghep 15.6 px).
+0.715	Ngon 2: calibration calib_gel.json: sua meo ong kinh + nan ve mat gel, 13.33 px/mm, anh 800x689 (sai so luc calib 0.079 mm)
+0.733	Ngon 2: Da phat hien 164 marker trong vung da nan thang (khoang cach 39.2 px, ban kinh ghep 15.7 px).
+0.733	========================================
+0.734	
+0.738	Serial /dev/ttyACM0: tu chot tham chieu khi firmware bao STATE,HOLD; bao truot -> gui T.
+0.738	Firmware moi cap nguon: gui M1/M2, firmware tu home sau 3 s. Go lenh firmware (vd: C 2 30) trong console nay.
+0.738	Hai ngon: ngon nao bao truot cung gui T; hai lan bao cach nhau duoi 0.5 s chi gui mot T.
+0.738	=== HUONG DAN SU DUNG (cua so anh) ===
+0.738	  [r] - Reset: Tim lai marker (ca hai ngon)
+0.738	  [s] - Set Reference: Chot frame tham chieu bang tay (khi khong dung Serial)
+0.738	  [q] - Thoat
+0.738	========================
+0.738	
+0.896	Man hinh 1368x768: hien thi thu nho 0.41 lan (xu ly van o do phan giai day du).
+14.123	>> S
+14.207	<< STATUS,RANH,khe_ho=65.9mm,load=0.0%,Vin=12.1V,temp=43C
+51.568	>> C 4 41 8
+51.630	<< # Chay nhanh toi khe ho 46.0 mm...
+52.733	<< OK,khe ho = 46.2 mm
+52.733	<< # KEP: luc 4.00 N, tien vao o PWM 104
+60.958	<< # Da tien vao o PWM 104
+61.962	<< OK,GRIP: be rong vat = 38.3 mm, PWM = 111, Vin = 12.0 V, luc giu ~ 3.99 N
+61.962	<< STATE,HOLD
+62.578	[HYBRID] Chốt tham chiếu: 157 marker, ngưỡng tích luỹ 2.0 px
+62.590	[HYBRID] Chốt tham chiếu: 163 marker, ngưỡng tích luỹ 2.0 px
+204.811	>> S
+204.833	<< STATUS,DANG_GIU,khe_ho=38.3mm,F_dat=4.00N,F_uoc_tinh=3.99N,PWM=111,keep=1,load=0.0%,Vin=12.0V,temp=43C
+267.820	>> R
+267.914	<< STATE,IDLE
+269.929	<< OK,khe ho = 48.1 mm
+270.835	>> O
+273.149	<< OK,khe ho = 65.8 mm
+288.176	>> C 4 41 8
+288.224	<< # Chay nhanh toi khe ho 46.0 mm...
+289.327	<< OK,khe ho = 46.2 mm
+289.328	<< # KEP: luc 4.00 N, tien vao o PWM 105
+297.852	<< # Da tien vao o PWM 105
+298.855	<< OK,GRIP: be rong vat = 37.9 mm, PWM = 111, Vin = 12.0 V, luc giu ~ 3.98 N
+298.855	<< STATE,HOLD
+299.468	[HYBRID] Chốt tham chiếu: 163 marker, ngưỡng tích luỹ 2.0 px
+299.471	[HYBRID] Chốt tham chiếu: 157 marker, ngưỡng tích luỹ 2.0 px
+426.165	>> S
+426.284	<< STATUS,DANG_GIU,khe_ho=37.9mm,F_dat=4.00N,F_uoc_tinh=3.98N,PWM=111,keep=1,load=0.0%,Vin=12.0V,temp=43C
+467.164	>> R
+467.206	<< STATE,IDLE
+469.211	<< OK,khe ho = 47.7 mm
+470.163	>> O
+472.522	<< OK,khe ho = 65.8 mm
+508.584	>> C 4 41 8
+508.626	<< # Chay nhanh toi khe ho 46.0 mm...
+509.730	<< OK,khe ho = 46.2 mm
+509.730	<< # KEP: luc 4.00 N, tien vao o PWM 105
+519.061	<< # Da tien vao o PWM 105
+520.071	<< OK,GRIP: be rong vat = 37.9 mm, PWM = 111, Vin = 12.0 V, luc giu ~ 3.98 N
+520.071	<< STATE,HOLD
+520.723	[HYBRID] Chốt tham chiếu: 157 marker, ngưỡng tích luỹ 2.0 px
+520.730	[HYBRID] Chốt tham chiếu: 163 marker, ngưỡng tích luỹ 2.0 px
+646.516	>> S
+646.540	<< STATUS,DANG_GIU,khe_ho=37.9mm,F_dat=4.00N,F_uoc_tinh=3.98N,PWM=111,keep=1,load=0.0%,Vin=12.0V,temp=43C
+852.802	>> R
+852.812	<< STATE,IDLE
+854.917	<< OK,khe ho = 47.7 mm
+855.810	>> O
+858.231	<< OK,khe ho = 65.8 mm

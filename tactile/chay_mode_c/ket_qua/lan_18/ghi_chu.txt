@@ -1,0 +1,8 @@
+Thử che gel (tắt LED ngón 1 - ngón trái) khi đang giữ cốc PETG trơn, chế độ C: C 4 41 8. Chương trình đã sửa
+(không xét trượt khi < 50 % marker hoặc độ sáng ảnh gel đổi đột ngột > 8 %; tìm lại marker quanh vị trí ở frame tốt
+gần nhất; có lại ảnh thì chờ 0,5 s rồi đặt lại mốc tích luỹ). Số liệu: che_gel.csv (thời điểm theo log.csv).
+- 3/3 lượt: tắt LED -> ngón trái chuyển ngay sang TRACKING_LOST (lượt 2, 3: ngay ở frame đổi sáng, khi còn 152 / 135
+  marker được bám); không báo trượt trong lúc tối (43-88 s).
+- Bật lại LED: frame kế tiếp đã bám lại 154-156 / 157 marker; SETTLING 0,5 s rồi STABLE (156 marker).
+- Sau khi bật: điểm trượt lớn nhất 0,13-0,16 (ngưỡng báo 0,6), 0 lần báo trượt; ngón phải STABLE suốt.
+- Lệnh S cuối mỗi lượt: STATUS,DANG_GIU, lực đặt 4,00 N (firmware không tăng lực).

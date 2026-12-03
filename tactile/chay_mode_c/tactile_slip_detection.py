@@ -43,6 +43,14 @@ LOST_RATIO = 0.35         # dịch chuyển (phân vị 90) so với mốc ngh�
 LOST_MAX_PX = 0.6         # ... và < 0,6 pixel
 LOST_HOLD_S = 0.3         # ... liên tục ít nhất bấy nhiêu giây ở mọi ngón
 
+# Mất ảnh gel (gel bị che, tắt/thiếu sáng): ít marker còn bám thì kết quả không tin được
+MIN_ALIVE_RATIO = 0.5     # marker còn bám < 50 % số marker lúc chốt tham chiếu -> không xét trượt (TRACKING_LOST)
+FIT_MIN_RATIO = 0.3       # Lucas-Kanade bám được < 30 % marker (ảnh gel tối / bị che): không tin điểm nào, tìm lại mọi
+                          # marker quanh vị trí ở frame tốt gần nhất (khi ảnh có lại thì ghép lại đúng ID)
+ANCHOR_RATIO = 0.8        # frame có >= 80 % marker còn bám (và độ sáng không đổi đột ngột) là frame tốt
+LIGHT_JUMP = 0.08         # độ sáng trung bình ảnh gel lệch > 8 % so với trung bình trượt -> ánh sáng đang đổi đột ngột
+LIGHT_ALPHA = 0.2         # hệ số trung bình trượt của độ sáng (cập nhật mỗi frame)
+
 
 class MarkerTracker:
     """
@@ -81,6 +89,7 @@ class MarkerTracker:
             return 0
         self.pts = blobs.copy()
         self.ref = blobs.copy()
+        self.anchor = blobs.copy()          # vị trí marker ở frame tốt gần nhất
         self.alive = np.ones(len(blobs), dtype=bool)
         if len(blobs) >= 2:
             d = np.linalg.norm(blobs[:, None, :] - blobs[None, :, :], axis=2)
@@ -89,7 +98,7 @@ class MarkerTracker:
             self.match_radius = self.match_ratio * self.spacing
         return len(blobs)
 
-    def update(self, gray):
+    def update(self, gray, light_change=False):
         n = len(self.pts)
         lk_pos = self.pts.copy()
         lk_ok = np.zeros(n, dtype=bool)
@@ -108,20 +117,20 @@ class MarkerTracker:
             lk_pos[idx] = p1.reshape(-1, 2)
             lk_ok[idx] = ok
 
-        # 2. Dự đoán vị trí cho marker không theo dõi được
-        pred = lk_pos.copy()
-        has_pred = lk_ok.copy()
-        if lk_ok.sum() >= 3 and (~lk_ok).any():
+        # 2. Dự đoán vị trí cho marker không theo dõi được. Ảnh gel tối / bị che / đổi sáng đột ngột: vài điểm LK còn
+        #    lại thường bám nhầm nhiễu -> bỏ hết, dự đoán mọi marker ở vị trí frame tốt gần nhất (anchor).
+        if light_change or lk_ok.sum() < max(3, FIT_MIN_RATIO * n):
+            lk_ok[:] = False
+            pred = self.anchor.copy()
+        else:
+            pred = np.where(lk_ok[:, None], lk_pos, self.pts)
+        has_pred = np.ones(n, dtype=bool)
+        if lk_ok.sum() >= max(3, FIT_MIN_RATIO * n) and (~lk_ok).any():
             M, _ = cv2.estimateAffinePartial2D(self.ref[lk_ok], lk_pos[lk_ok],
                                                method=cv2.RANSAC, ransacReprojThreshold=2.5)
             if M is not None:
                 lost = ~lk_ok
                 pred[lost] = self.ref[lost] @ M[:, :2].T + M[:, 2]
-                has_pred[:] = True
-        if not has_pred.any():
-            # LK thất bại toàn bộ (chuyển động quá nhanh / mờ): ghép theo vị trí cuối cùng đã biết
-            pred = self.pts.copy()
-            has_pred[:] = True
 
         # 3. Ghép với blob phát hiện ở frame hiện tại (greedy theo khoảng cách, mỗi blob một ID)
         new_pos = np.where(lk_ok[:, None], lk_pos, np.nan)
@@ -159,6 +168,8 @@ class MarkerTracker:
                     alive[idb if eb >= ea else ida] = False
         self.alive = alive
         self.pts = np.where(self.alive[:, None], new_pos, self.pts).astype(np.float32)
+        if not light_change and alive.sum() >= ANCHOR_RATIO * n:
+            self.anchor = np.where(alive[:, None], self.pts, self.anchor)
         self.prev_gray = gray.copy()
         return self.pts, self.alive
 
@@ -187,12 +198,14 @@ class HybridSlipDetector:
         # Trạng thái
         self.is_slip = False
         self.reference_set = False
+        self.n_ref = 0                     # số marker còn bám lúc chốt tham chiếu
         self.p_ref = None          # vị trí marker trong frame chốt lúc kẹp xong (cố định trong suốt lần giữ vật)
         self.base_D = None         # mốc của thành phần tích luỹ (= 0 lúc chốt; đặt lại sau mỗi lần siết / báo trượt)
         self.cum_norm = 2.0        # pixel, = CUM_RATIO x khoảng cách marker
 
     def reset(self):
         self.reference_set = False
+        self.n_ref = 0
         self.p_ref = None
         self.base_D = None
         self.hist.clear()
@@ -209,6 +222,7 @@ class HybridSlipDetector:
             np.fill_diagonal(d, np.inf)
             self.cum_norm = CUM_RATIO * float(np.median(d.min(axis=1)))
         self.reference_set = True
+        self.n_ref = int(alive.sum())
         self.hist.clear()
         self.smoothed_score = 0.0
         self.is_slip = False
@@ -387,6 +401,7 @@ class SlipSession:
         self.load_px = None
         self.lost = False
         self.lost_px = None
+        self.was_lost = False              # vừa mất ảnh gel (TRACKING_LOST): khi có lại thì chờ ổn định, đặt lại mốc
 
     def reset(self):
         self.det.reset()
@@ -394,6 +409,7 @@ class SlipSession:
         self.squeezing = self.settling = self.prev_slip = False
         self.load_px = None
         self.lost = False
+        self.was_lost = False
 
     def mark_rest(self):
         """Người vận hành vừa gõ lệnh kẹp (gripper còn mở): lấy frame kế tiếp làm mốc nghỉ."""
@@ -428,8 +444,12 @@ class SlipSession:
             self.settling = True
             self.t_rebase = now + SETTLE_S
 
-    def step(self, now, pts, alive):
-        """Gọi mỗi frame. Trả về dict kết quả (status có thêm SETTLING / SQUEEZING / PRESSING / TRACKING_LOST)."""
+    def step(self, now, pts, alive, light_change=False):
+        """Gọi mỗi frame. Trả về dict kết quả (status có thêm SETTLING / SQUEEZING / PRESSING / TRACKING_LOST).
+        light_change: độ sáng ảnh gel đổi đột ngột (tắt/bật đèn, bị che) -> vị trí marker frame này không tin được,
+        xử lý như mất ảnh gel."""
+        if light_change:
+            alive = np.zeros_like(alive)
         n_ok = int(alive.sum())
         idle = {"is_slip": False, "score": 0.0, "translation_px": 0.0, "rotation_deg": 0.0,
                 "drift_px": 0.0, "rotation_total_deg": 0.0, "scale_press": 1.0}
@@ -462,8 +482,16 @@ class SlipSession:
             return dict(idle, status="SQUEEZING")
         if self.settling:
             return dict(idle, status="SETTLING")
-        if n_ok < self.min_points:
+        if n_ok < max(self.min_points, MIN_ALIVE_RATIO * self.det.n_ref):
+            self.was_lost = True
+            self.t_press = self.t_rebase = None
             return dict(idle, status="TRACKING_LOST")
+        if self.was_lost:
+            # ảnh gel có lại: chờ SETTLE_S cho marker được ghép lại hết rồi đặt lại mốc tích luỹ
+            self.was_lost = False
+            self.settling = True
+            self.t_rebase = now + SETTLE_S
+            return dict(idle, status="SETTLING")
 
         if self.t_press is not None:
             # chờ gel ổn định sau khi ấn: vẫn kiểm tra giãn nở, hết PRESS_QUIET_S thì đặt lại mốc tích luỹ
@@ -759,6 +787,7 @@ class Finger:
         self.tracker, self.hybrid, self.log_f = tracker, hybrid, log_f
         self.session = None
         self.last_gray = None
+        self.light_avg = None              # trung bình trượt độ sáng ảnh gel
 
     def release(self):
         if self.log_f:
@@ -778,12 +807,17 @@ class Finger:
             cv2.putText(panel, "[r] Reset Tracking", (10, 30), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (0, 0, 255), 2)
             return cv2.vconcat([pad_to_width(img, self.display_w), panel]), frame_gray
 
+        # Độ sáng ảnh gel đổi đột ngột: Lucas-Kanade và phát hiện blob có thể cho vị trí sai đồng loạt ở frame này
+        light = float(frame_gray[::4, ::4].mean())
+        light_change = self.light_avg is not None and abs(light - self.light_avg) > LIGHT_JUMP * self.light_avg
+        self.light_avg = light if self.light_avg is None else (1 - LIGHT_ALPHA) * self.light_avg + LIGHT_ALPHA * light
+
         # ----- BƯỚC 1: TRACKING (LK + forward-backward + ghép blob theo ID) -----
-        pts, alive = tracker.update(frame_gray)
+        pts, alive = tracker.update(frame_gray, light_change)
         num_points = int(alive.sum())
 
         # ----- BƯỚC 2: PHÁT HIỆN TRƯỢT + PHỐI HỢP FIRMWARE -----
-        info = session.step(now, pts, alive)
+        info = session.step(now, pts, alive, light_change)
         is_slip = info["is_slip"]
         score = info["score"]
 
