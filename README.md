@@ -1,4 +1,4 @@
-# Thiết kế và điều khiển lực kẹp tay gắp song song hai ngón dẫn động bằng trục vít – bánh vít
+# Thiết kế và chế tạo tay gắp robot tích hợp cảm biến xúc giác để phát hiện trượt khi gắp vật
 
 Đồ án tốt nghiệp, ngành Kỹ thuật Robot, Trường Đại học Công nghệ – ĐHQGHN.
 Sinh viên: Phạm Văn Bách (22027539). Cán bộ hướng dẫn: TS. Nguyễn Quang Định.
