@@ -1,0 +1,85 @@
+0.338	Ngon 1: calibration calib_gel2.json: sua meo ong kinh + nan ve mat gel, 13.33 px/mm, anh 800x606 (sai so luc calib 0.072 mm)
+0.356	Ngon 1: Da phat hien 156 marker trong vung da nan thang (khoang cach 39.0 px, ban kinh ghep 15.6 px).
+0.707	Ngon 2: calibration calib_gel.json: sua meo ong kinh + nan ve mat gel, 13.33 px/mm, anh 800x689 (sai so luc calib 0.079 mm)
+0.725	Ngon 2: Da phat hien 164 marker trong vung da nan thang (khoang cach 39.3 px, ban kinh ghep 15.7 px).
+0.726	========================================
+0.726	
+0.730	Serial /dev/ttyACM0: tu chot tham chieu khi firmware bao STATE,HOLD; bao truot -> gui T.
+0.730	Firmware moi cap nguon: gui M1/M2, firmware tu home sau 3 s. Go lenh firmware (vd: C 2 30) trong console nay.
+0.730	Hai ngon: ngon nao bao truot cung gui T; hai lan bao cach nhau duoi 0.5 s chi gui mot T.
+0.731	=== HUONG DAN SU DUNG (cua so anh) ===
+0.731	  [r] - Reset: Tim lai marker (ca hai ngon)
+0.731	  [s] - Set Reference: Chot frame tham chieu bang tay (khi khong dung Serial)
+0.731	  [q] - Thoat
+0.731	========================
+0.731	
+0.890	Man hinh 1368x768: hien thi thu nho 0.41 lan (xu ly van o do phan giai day du).
+14.065	>> E
+14.107	<< LED,ON,4445228
+16.115	<< LED,OFF,4447228
+17.067	>> E
+17.123	<< LED,ON,4448232
+19.129	<< LED,OFF,4450232
+20.069	>> E
+20.136	<< LED,ON,4451236
+22.152	<< LED,OFF,4453236
+27.596	>> S
+27.679	<< STATUS,RANH,khe_ho=65.9mm,load=0.0%,Vin=12.1V,temp=43C
+59.886	>> E
+59.905	<< LED,ON,4491072
+61.909	<< LED,OFF,4493072
+62.898	>> E
+62.912	<< LED,ON,4494085
+64.920	<< LED,OFF,4496085
+65.904	>> E
+65.925	<< LED,ON,4497092
+67.933	<< LED,OFF,4499092
+107.324	>> C 4 41 8
+107.373	<< # Chay nhanh toi khe ho 46.0 mm...
+108.475	<< OK,khe ho = 46.2 mm
+108.575	<< # KEP: luc 4.00 N, tien vao o PWM 104
+117.706	<< # Da tien vao o PWM 104
+118.708	<< OK,GRIP: be rong vat = 38.4 mm, PWM = 111, Vin = 12.0 V, luc giu ~ 4.00 N
+118.709	<< STATE,HOLD
+119.354	[HYBRID] Chốt tham chiếu: 155 marker, ngưỡng tích luỹ 2.0 px
+119.359	[HYBRID] Chốt tham chiếu: 163 marker, ngưỡng tích luỹ 2.0 px
+127.251	>> T
+127.330	<< LED,ON,4558468
+127.330	<< WARN,SLIP_FORCE_UP: tactile slip -> force raised to 4.50 N
+127.330	<< SQZ,START
+127.933	<< SQZ,END
+127.933	<< # Siet lai (truot): luc giu ~ 4.48 N
+128.435	<< LED,OFF,4559616
+188.574	>> R
+188.630	<< STATE,IDLE
+190.737	<< OK,khe ho = 47.8 mm
+191.582	>> O
+193.946	<< OK,khe ho = 65.8 mm
+212.178	>> C 4 41 8
+212.205	<< # Chay nhanh toi khe ho 46.0 mm...
+213.308	<< OK,khe ho = 46.2 mm
+213.308	<< # KEP: luc 4.00 N, tien vao o PWM 104
+221.638	<< # Da tien vao o PWM 104
+222.641	<< OK,GRIP: be rong vat = 38.3 mm, PWM = 111, Vin = 12.0 V, luc giu ~ 3.99 N
+222.641	<< STATE,HOLD
+223.250	[HYBRID] Chốt tham chiếu: 155 marker, ngưỡng tích luỹ 2.0 px
+223.270	[HYBRID] Chốt tham chiếu: 163 marker, ngưỡng tích luỹ 2.0 px
+225.956	>> T
+226.052	<< LED,ON,4657206
+226.052	<< WARN,SLIP_FORCE_UP: tactile slip -> force raised to 4.50 N
+226.052	<< SQZ,START
+226.654	<< SQZ,END
+226.654	<< # Siet lai (truot): luc giu ~ 4.49 N
+227.155	<< LED,OFF,4658354
+227.382	>> T
+227.456	<< LED,ON,4658631
+227.456	<< WARN,SLIP_FORCE_UP: tactile slip -> force raised to 5.00 N
+227.456	<< SQZ,START
+228.058	<< SQZ,END
+228.058	<< # Siet lai (truot): luc giu ~ 5.03 N
+228.559	<< LED,OFF,4659779
+566.786	>> R
+566.790	<< STATE,IDLE
+568.896	<< OK,khe ho = 47.7 mm
+569.798	>> O
+572.211	<< OK,khe ho = 65.8 mm

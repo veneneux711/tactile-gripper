@@ -1,0 +1,3 @@
+Đo lại độ trễ đầu–cuối khi vặn cốc (gripper_kiem_chung, LED D6, C 4 41 8). 2 lượt (do_tre.csv), giữ được cả hai.
+Video (video/, không lên GitHub) quay thẳng vào đầu ngón: cốc bị ngón che, không đếm được khung cốc bắt đầu trượt.
+Chưa dùng trong báo cáo; sẽ đo lại.

@@ -1,10 +1,7 @@
 Đo độ trễ đầu–cuối: firmware gripper_kiem_chung (73576 B, đèn đánh dấu LED xanh lá ở chân D6 đặt trên bàn, bật ngay khi
 nhận T, tắt 0,5 s sau SQZ,END), chương trình 2 camera, cốc PETG trơn, C 4 41 8. Điện thoại quay chậm 1280x720, 240 fps.
-- do_tre.csv: log (thời điểm gửi T theo Jetson, LED,ON theo đồng hồ bo) của 9 lượt: thả quả cân 200 g (1-3), kéo dây
-  xuống từ từ (4-6), vặn cốc quanh trục qua hai ngón (7-9). Giữ được 9/9.
-- do_tre_video.csv: phân tích video (video gốc ở video/, không đưa lên GitHub). Khung đèn sáng: tự động theo độ xanh
-  quanh LED (ledseg.py); mọi đoạn đèn sáng dài ~1,15 s và khoảng cách giữa các lần sáng khớp log.
-- Thả tải: độ trễ từ khung cốc bắt đầu tụt tới khung đèn sáng 171 / 117-129 / 92-104 ms (lượt 1 theo track.py, lượt 2-3
-  xác định bằng mắt vì cả tay gắp rung khi quả cân rơi vào). Ảnh: phan_tich_video/*.jpg.
-- Kéo dây, vặn: cốc dịch/xoay chậm dần (và bị tay che khi kéo) nên không xác định được khung bắt đầu trượt từ video.
-- Lượt 4 không có video; video lượt 8 bắt đầu sau lần báo trượt đầu.
+- do_tre.csv: log (thời điểm gửi T theo Jetson, LED,ON theo đồng hồ bo) của 9 lượt; báo cáo dùng lượt 1-3 (thả quả cân 200 g).
+- do_tre_video.csv: đếm khung hình trên video quay chậm (video gốc ở video/, không đưa lên GitHub): từ khung cốc bắt đầu
+  tụt tới khung đèn sáng 171 / 117-129 / 92-104 ms. Mỗi lần đèn sáng dài ~1,15 s, khớp log.
+- Lượt 4-9 (kéo dây, vặn): video không thấy rõ lúc cốc bắt đầu trượt -> không dùng; video và phân tích chuyển sang
+  ~/đồ án - không dùng/ket_qua_khong_dung_trong_bao_cao/tactile/chay_mode_c/ket_qua/lan_19/. Sẽ đo lại.
