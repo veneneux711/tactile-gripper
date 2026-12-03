@@ -1664,6 +1664,7 @@ Trên nền các thao tác cơ bản trên, phần mềm nhúng cung cấp bốn
 \texttt{O} & Jetson $\to$ phần mềm nhúng & Mất vật: điểm đánh dấu ở mọi ngón trở về gần trạng thái chưa chạm vật; phần mềm nhúng gửi \texttt{STATE,IDLE} và mở hết hai ngón \\ \bottomrule
 \end{tabular}
 \end{table}
+Trong lúc động cơ đang chạy (tiến vào kẹp, siết lại, mở), phần mềm nhúng chỉ thực hiện ngay lệnh dừng khẩn \texttt{x}; các lệnh khác nhận được trong lúc đó, ví dụ \texttt{R} hoặc \texttt{O}, được giữ trong bộ đệm và thực hiện ngay sau khi chuyển động kết thúc.
 
 \section{Hiệu chuẩn cảm biến lực}
 \label{sec:hieuchuan}
@@ -2096,7 +2097,7 @@ Hiệu chuẩn lực (Mục~\ref{sec:lucpwm}, \ref{sec:coskiem}) & Lập bảng 
 Tự hãm, Present Load (Mục~\ref{sec:tuhamkq}, \ref{sec:presentload}) & Lực giữ sau khi tắt PWM; quan hệ thanh ghi -- lực & Như trên & Cùng các lượt hiệu chuẩn; lực giữ đo sau 1~s & Đo trực tiếp \\
 Hiệu chuẩn camera (Mục~\ref{sec:kqcalibcam}) & Nắn ảnh về mặt gel & Ảnh gel không tải & Hai cảm biến, trung bình 15 khung hình & Mục~\ref{sec:calibcam} \\
 Phát hiện trượt độc lập (Mục~\ref{sec:slipthu}) & Phát hiện thao tác vặn, kéo; báo sai khi giữ yên & Cảm biến đặt trên bàn, ngón tay & Hai cảm biến, phím đánh dấu pha; 1--2 lần thử mỗi cảm biến & Log và video gốc; tập kiểm chứng \\
-Chế độ C trên tay gắp (Mục~\ref{sec:modecthu}) & Phản ứng của vòng tăng lực, xử lý mất vật, giới hạn tăng lực; đối chứng lực thấp cố định / lực cao cố định / phản hồi trượt & Tay gắp hai ngón xúc giác & Quả cân 200~g, chai xịt 293~g (309~s); miếng xốp và cốc nhựa, 5 lượt mỗi phương án, tải 50--350~g & Log của chương trình và phần mềm nhúng \\ \bottomrule
+Chế độ C trên tay gắp (Mục~\ref{sec:modecthu}) & Phản ứng của vòng tăng lực, xử lý mất vật, giới hạn tăng lực; đối chứng lực thấp cố định / lực cao cố định / phản hồi trượt & Tay gắp hai ngón xúc giác & Quả cân 200~g, chai xịt 293~g (309~s); miếng xốp và cốc nhựa (trơn và dán giấy nhám), 5 lượt mỗi phương án, tải 50--350~g & Log của chương trình và phần mềm nhúng \\ \bottomrule
 \end{tabular}
 \end{table}
 
@@ -2881,13 +2882,16 @@ Với lực cố định thấp (A), xốp tụt ở cả năm lượt và rơi 
 \paragraph{Đối chứng trên cốc nhựa.} Phép đối chứng được lặp lại với một vật cứng, trơn và nặng hơn: một cốc in 3D bằng PETG, tiết diện vuông bo góc rộng 40~mm, cao 42~mm, nặng 8,2~g, thành mỏng, bóp bằng tay thấy méo (Hình~\ref{fig:cocpetg}). Phần mềm nhúng dùng bảng lực riêng của ngón xúc giác; bề rộng khai báo bằng bề rộng thật (40~mm). Bề rộng cốc dưới ngón khi kẹp là 34,9--37,7~mm, ứng với độ mở cơ cấu khoảng 59--62~mm, ngoài khoảng 37,1--57,1~mm của bảng, nên lực đặt là ngoại suy theo $1/\cos\alpha$ từ bảng 57,1~mm. Tải và trình tự đặt tải giống thử nghiệm với xốp (50~g, thêm 100~g, thêm 200~g, đặt nhẹ vào trong cốc, chờ 5--10~s giữa hai lần). Lực của ba phương án được chọn theo vật: \texttt{C 4 40 4} (A, 4~N cố định), \texttt{C 8 40 8} (B, 8~N cố định) và \texttt{C 4 40 8} (C, bắt đầu 4~N, tăng 0,5~N mỗi lần báo trượt, trần 8~N). Ba phương án được chạy xen kẽ A, B, C, năm vòng (Bảng~\ref{tab:doichungcoc}). Sau mỗi lượt, bề rộng cốc dưới ngón được đo bằng thước cặp khi tay gắp còn giữ.
 \begin{figure}[H]
 \centering
-\begin{minipage}[t]{0.38\textwidth}\centering
+\begin{minipage}[t]{0.32\textwidth}\centering
   \hinhanh{coc_petg_thuoc_cap.jpg}{\linewidth}\\[-2pt]{\small (a)}
-\end{minipage}\hspace{0.04\textwidth}
-\begin{minipage}[t]{0.37\textwidth}\centering
+\end{minipage}\hspace{0.02\textwidth}
+\begin{minipage}[t]{0.31\textwidth}\centering
   \hinhanh{coc_petg_bop_meo.jpg}{\linewidth}\\[-2pt]{\small (b)}
+\end{minipage}\hspace{0.02\textwidth}
+\begin{minipage}[t]{0.183\textwidth}\centering
+  \hinhanh{coc_petg_giay_nham.jpg}{\linewidth}\\[-2pt]{\small (c)}
 \end{minipage}
-\caption{Cốc PETG dùng trong phép đối chứng: (a) bề rộng 40~mm đo bằng thước cặp; (b) thành cốc mỏng, bóp bằng hai ngón tay thì méo}
+\caption{Cốc PETG dùng trong phép đối chứng: (a) bề rộng 40~mm đo bằng thước cặp; (b) thành cốc mỏng, bóp bằng hai ngón tay thì méo; (c) cốc dán giấy nhám độ hạt 2000}
 \label{fig:cocpetg}
 \end{figure}
 \begin{table}[H]
@@ -2910,6 +2914,8 @@ Lực cố định 4~N (A) không giữ được cốc ở cả năm lượt; �
 
 So với xốp, cốc cần lực cao hơn (khoảng 4,5~N so với 1,7--2,2~N). Khi lực ban đầu đặt gần lực cần, phản hồi trượt chỉ cần một đến năm nấc 0,5~N để giữ được cốc và giữ ở lực thấp hơn lực cố định cao. Lực đặt ở phép thử là ngoại suy ngoài bảng, lực thực trên vật chưa được đo, và tải được đặt bằng tay nên tốc độ đặt quả cân không kiểm soát được.
 
+\paragraph{Cốc dán giấy nhám.} Để xem bề mặt nhám có thay đổi kết quả không, cùng cốc được dán kín thành bằng giấy nhám độ hạt 2000 (Hình~\ref{fig:cocpetg}c) và thử lại phương án A (\texttt{C 4 41 4}) và C (\texttt{C 4 41 8}), xen kẽ, năm vòng, cùng trình tự tải; bề rộng khai báo 41~mm vì giấy nhám làm cốc dày thêm. Lực cố định 4~N làm cốc rơi ở 350~g cả năm lượt (ba lượt chương trình nhận ra mất vật và mở ngón). Phản hồi trượt giữ được cả năm lượt; trong lúc đặt tải có một đến ba lần báo trượt, lực đặt dừng ở 4,5--5,5~N, trung bình 5,0~N. Bề rộng cốc dưới ngón là 37,2--40,4~mm, lớn hơn cốc trơn ở cùng lực, tức cốc dán giấy nhám bị ép ít hơn; phần mềm nhúng và thước cặp lệch nhau không quá 0,5~mm. Kết quả gần như trùng với cốc trơn: với giấy nhám mịn này, lực 4~N vẫn không đủ và lực cần vẫn khoảng 4,5--5~N, nên ma sát gel -- giấy nhám không khác rõ ma sát gel -- PETG trong phép thử này.
+
 \section{Đánh giá so với yêu cầu kỹ thuật}
 \label{sec:danhgia}
 Bảng~\ref{tab:danhgia} đối chiếu kết quả với yêu cầu ở Bảng~\ref{tab:yeucau}. Cột ``Loại'' cho biết kết quả là \textbf{Đ} đo trực tiếp, \textbf{E} suy từ encoder, \textbf{T} tính toán từ mô hình hoặc từ số đo khác, hay \textbf{C} chưa kiểm chứng.
@@ -2930,7 +2936,7 @@ Lực kẹp lớn nhất & $\approx 20$~N & 14,4 / 16,8 / 15,3 / 14,7~N tại $D
 Tự hãm & Có & Lực giữ 1~s sau khi tắt PWM bằng 98--100\% lực ép; sau 10 phút không siết lại còn $93{,}5 \pm 0{,}6\%$ (10~N) và $94{,}0 \pm 0{,}6\%$ (14~N) với ngón cứng (ba lượt), với ngón xúc giác $90{,}9 \pm 0{,}4\%$ (10~N) và $92{,}0 \pm 0{,}9\%$ (14~N) tại 37~mm (ba lượt); mức 5~N với ngón cứng chưa nhất quán & Đ & Đạt (tĩnh); mất khoảng 6\% lực sau 10 phút \\
 Tải trọng gắp & $\approx 0{,}5$~kg & 0,25--0,7~kg tính theo~\eqref{eq:mmax} với $\mu$ giả định 0,25--0,5, $S = 2$; thử thực với ngón xúc giác: cốc nhựa tổng 0,36~kg giữ được ở lực đặt 4,5--8~N mỗi ngón ($\mu \approx 0{,}4$ ước từ lực đặt ngoại suy, không có hệ số an toàn) & T, Đ & Chưa kiểm chứng ở 0,5~kg \\
 Vận tốc thay đổi khe hở & 10--75~mm/s & 6,6--34,8~mm/s tuỳ PWM; 2,66~s cho đoạn 80 $\to$ 3~mm ở PWM 100\% & E & Đạt một phần \\
-Nhận diện trượt, tăng lực & Có & Thử bằng ngón tay: 6/6 và 8/9 thao tác, 0,8--1,0 lần báo sai mỗi phút giữ yên; trên tay gắp, phản ứng 38--121~ms sau tín hiệu báo trượt; đối chứng trên miếng xốp (5 lượt mỗi phương án): A tụt 5/5, C giữ 5/5 ở 1,7--2,2~N, B giữ 5/5 ở 6,2~N; trên cốc nhựa (5 lượt mỗi phương án): A rơi 5/5 ở 4~N, B giữ 5/5 ở 8~N, C giữ 5/5 ở 4,5--6,5~N & Đ & Hoạt động ở mức nguyên mẫu; lực thực trên vật chưa đo \\
+Nhận diện trượt, tăng lực & Có & Thử bằng ngón tay: 6/6 và 8/9 thao tác, 0,8--1,0 lần báo sai mỗi phút giữ yên; trên tay gắp, phản ứng 38--121~ms sau tín hiệu báo trượt; đối chứng trên miếng xốp (5 lượt mỗi phương án): A tụt 5/5, C giữ 5/5 ở 1,7--2,2~N, B giữ 5/5 ở 6,2~N; trên cốc nhựa (5 lượt mỗi phương án): A rơi 5/5 ở 4~N, B giữ 5/5 ở 8~N, C giữ 5/5 ở 4,5--6,5~N; cốc dán giấy nhám: A rơi 5/5, C giữ 5/5 ở 4,5--5,5~N & Đ & Hoạt động ở mức nguyên mẫu; lực thực trên vật chưa đo \\
 Khối lượng & Nhỏ & 222~g (ngón cứng, kể cả OpenRB-150); cấu hình ngón xúc giác chưa cân & Đ & -- \\
 Chi phí & Linh kiện phổ biến, in 3D & Có danh mục linh kiện (Bảng~\ref{tab:bom}), chưa có bảng chi phí & C & Chưa đánh giá \\ \midrule
 Sai số lực (bổ sung) & -- & Kiểm chứng độc lập bằng cảm biến lực tại các độ mở có bảng: RMSE 0,58--0,64~N (ngón cứng), 0,51--0,64~N (ngón xúc giác); ở độ mở giữa hai bảng (ngón xúc giác) RMSE 1,07~N; nội suy của bảng ngón cứng chưa thử & Đ & Đạt tại độ mở có bảng; giữa hai bảng sai số khoảng gấp đôi \\
@@ -2976,7 +2982,7 @@ Lực lớn nhất trong giới hạn phần mềm (14,4--16,8~N) chưa đạt m
   \item \textbf{Bộ truyền PET-CF giới hạn lực kẹp.} Răng bão hoà và nhảy răng ở 17--23~N, mỗi lần nhảy răng lại hạ giới hạn xuống, và không thể siết khoảng cách trục vì răng sẽ gãy. Hệ số an toàn tĩnh của răng chỉ ước lượng được 3,3--10 tuỳ hướng in, từ số liệu của Bambu Lab PET-CF (ứng suất Lewis ước lượng 13--15~MPa ở 20--23~N).
   \item \textbf{Bảng lực trôi theo thời gian.} Với bảng cũ (lần 4), kiểm chứng độc lập cho lực thấp hơn lực đặt tới 32\% ở 5--12~N; bảng tại 23,2~mm đã trôi tới 31\%, nên phải hiệu chuẩn lại định kỳ. Sau khi hiệu chuẩn lại, lực vẫn thấp hơn lực đặt 12--18\% ở vùng kick start và quanh ngưỡng ma sát nghỉ; khi lực đặt vượt bảng, phần mềm nhúng chỉ kẹp được tới lực lớn nhất của bảng (PWM 280) và in cảnh báo \texttt{WARN,FORCE\_OUT\_OF\_TABLE}. Ở độ mở giữa hai bảng, sai số lực khoảng gấp đôi tại độ mở có bảng (ngón xúc giác ở khoảng 42~mm: RMSE 1,07~N, tới $+24\%$ và $-38\%$ ở vùng lực nhỏ); phần nội suy của bảng ngón cứng chưa được kiểm chứng, ngoài khoảng 23,2--63,2~mm là ngoại suy; với ngón xúc giác, bảng riêng được đo với một ngón cứng và một ngón xúc giác (kiểm chứng tại ba độ mở, RMSE 0,51--0,64~N), chưa kiểm chứng với hai ngón xúc giác; các thử nghiệm chế độ C trước khi có bảng dùng lực đặt theo bảng ngón cứng. Ở chế độ \texttt{F}, \texttt{G}, ba lần siết lại định kỳ mỗi 2~phút bù phần lực tụt do từ biến; thử 10 phút cho lực cuối bằng 110\% lực đo ban đầu (một lượt, một độ mở, một mức lực), chưa lặp lại ở các độ mở và mức lực khác.
   \item \textbf{Vị trí gốc và đo cơ khí.} Khi về vị trí gốc, động cơ quay quá điểm hai ngón chạm nhau $5{,}1^\circ$ ở khâu dẫn, làm khe hở báo lớn hơn thực 5--10~mm; sau khi bù, sai số vị trí với bộ ngón cứng còn RMSE 0,27~mm. Vận tốc và giới hạn cơ khí suy từ encoder (đã đo lại sau khi bù); độ song song dưới tải chưa đo.
-  \item \textbf{Nhận diện trượt mới ở mức dấu hiệu, mẫu thử nhỏ.} Chương trình không tách được biến dạng cắt khi vật còn bám với trượt thật; thời điểm trượt chuẩn và độ trễ đầu -- cuối chưa đo; mẫu thử chỉ gồm vài lần thử bằng ngón tay, hai vật thử tự do và hai vật đối chứng (xốp và cốc, năm lượt mỗi phương án) trên tay gắp.
+  \item \textbf{Nhận diện trượt mới ở mức dấu hiệu, mẫu thử nhỏ.} Chương trình không tách được biến dạng cắt khi vật còn bám với trượt thật; thời điểm trượt chuẩn và độ trễ đầu -- cuối chưa đo; mẫu thử chỉ gồm vài lần thử bằng ngón tay, hai vật thử tự do và hai vật đối chứng (xốp, cốc trơn và cốc dán giấy nhám, năm lượt mỗi phương án) trên tay gắp.
   \item \textbf{Tăng lực liên tục đến giới hạn khi vật lắc lư.} Khi vật được gắp lệch tâm và lắc lư, chương trình báo trượt liên tục và lực đặt tăng liên tục đến giới hạn. Giới hạn số lần tăng và lực tối đa theo vật đã được thêm vào phần mềm nhúng và thử đạt trên một miếng xốp, nhưng chưa có cách phân biệt lắc lư với trượt.
   \item \textbf{Nấc tăng lực cố định.} Mỗi lần báo trượt lực đặt chỉ tăng 0,5~N, nên người dùng phải đặt lực ban đầu gần lực cần; trong thử cốc, lực ban đầu 4~N gần lực cần (khoảng 4,5~N) và phản hồi cần một đến năm nấc. Trường hợp lực ban đầu xa lực cần chưa được thử. Với ngón xúc giác, lực nhỏ nhất đặt được ở bề rộng 40~mm là khoảng 1,7~N.
   \item \textbf{Tổn hao tăng theo độ mở chưa được giải thích.} Các nguyên nhân ở Mục~\ref{sec:saiso} mới là giả thuyết.

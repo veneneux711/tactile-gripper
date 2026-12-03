@@ -1,0 +1,7 @@
+Doi chung A/C tren coc PETG 40 mm dan giay nham do hat 2000, hai ngon xuc giac (M2, offset 24 mm), firmware gripper_grip
+(bang CAL_F_T, ngoai suy 1/cos alpha). A = C 4 41 4 (4 N co dinh); C = C 4 41 8 (4 N + 0,5 N moi lan bao truot, tran 8 N).
+Chay xen ke A, C; 5 vong (luot 1-4 o lan_12, luot 5-10 o lan_13; firmware nap lai giua hai thu muc de sua loi bo ky tu
+Serial trong luc dong co chay - khong doi cach kep/luc). Tai dat nhe vao trong coc: 50 g, +100 g, +200 g.
+Ket qua: A roi 5/5 (3 luot chuong trinh nhan ra mat vat va gui O); C giu 5/5, luc dat cuoi khi dat tai 4,5-5,5 N (TB 5,0 N).
+Luot khong hop le (khong dua vao bao cao): lan_12 luot 0 (giay nham tuot khoi coc), lan_13 luot 5a (coc dat lech).
+Chi tiet: doi_chung_nham.csv; log: terminal.log, log.csv, log2.csv.

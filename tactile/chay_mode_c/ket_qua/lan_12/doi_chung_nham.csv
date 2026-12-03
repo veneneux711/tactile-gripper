@@ -1,0 +1,6 @@
+luot,phuong_an,lenh,ket_qua
+0,A,C 4 41 4,KHONG HOP LE: giay nham tuot khoi coc; be rong 40.5 mm; bao truot 68.4 / 142.5 s; chuong trinh nhan ra mat vat va gui O 246.4 s; kep lai
+1,A,C 4 41 4,be rong firmware 39.4 mm; thuoc cap 39.3 mm; F ~4.03 N (PWM 111); bao truot 1385.9 s (UNSAFE_HOLD; khong tang) + 1388.3 / 1420.5 / 1422.3 / 1425.5 s; ROI o 350 g (coc tuot dan ra khoi hai ma; nguoi thu nhac qua 200 g ra truoc khi roi han, tinh la roi); firmware van DANG_GIU
+2,C,C 4 41 8,be rong firmware 37.8 mm luc kep -> 37.7 mm sau tang luc; thuoc cap 37.7 mm; F ban dau ~3.98 N (PWM 111); 1 lan bao truot: 3286.7 s -> 4.50 N; nguoi thu: truot 2 lan; KHONG ROI (giu duoc 350 g)
+3,A,C 4 41 4,be rong firmware 37.2 mm; thuoc cap 37.2 mm; F ~4.00 N (PWM 112); bao truot 3549.2 s (UNSAFE_HOLD; khong tang) + 3556.8 / 3557.6 / 3560.7 / 3572.4 s; ROI o 350 g; firmware van DANG_GIU; R 3592.5 s
+4,C,C 4 41 8,be rong firmware 37.2 mm luc kep -> 36.1 mm sau tang luc; thuoc cap 37.2 mm; F ban dau ~4.00 N (PWM 112); 3 lan bao truot khi dat tai: 3791.4 / 3794.6 / 3804.0 s -> 4.50 / 5.00 / 5.50 N; them 2 lan khi nhac tai (3807.4 / ~3815 s) -> 6.00 / 6.50 N; lenh R gui 3807.5 s (dung luc dang siet) bi firmware bo qua -> gui lai R 3824.3 s (loi firmware: ky tu nhan trong luc motor chay bi bo; da sua sau luot nay); nguoi thu: truot 2 lan; KHONG ROI (giu duoc 350 g)

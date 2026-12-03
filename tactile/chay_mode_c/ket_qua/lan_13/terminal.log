@@ -1,0 +1,196 @@
+0.344	Ngon 1: calibration calib_gel2.json: sua meo ong kinh + nan ve mat gel, 13.33 px/mm, anh 800x606 (sai so luc calib 0.072 mm)
+0.361	Ngon 1: Da phat hien 158 marker trong vung da nan thang (khoang cach 39.1 px, ban kinh ghep 15.6 px).
+0.731	Ngon 2: calibration calib_gel.json: sua meo ong kinh + nan ve mat gel, 13.33 px/mm, anh 800x689 (sai so luc calib 0.079 mm)
+0.749	Ngon 2: Da phat hien 162 marker trong vung da nan thang (khoang cach 39.3 px, ban kinh ghep 15.7 px).
+0.750	========================================
+0.750	
+0.756	Serial /dev/ttyACM0: tu chot tham chieu khi firmware bao STATE,HOLD; bao truot -> gui T.
+0.756	Firmware moi cap nguon: gui M1/M2, firmware tu home sau 3 s. Go lenh firmware (vd: C 2 30) trong console nay.
+0.756	Hai ngon: ngon nao bao truot cung gui T; hai lan bao cach nhau duoi 0.5 s chi gui mot T.
+0.756	=== HUONG DAN SU DUNG (cua so anh) ===
+0.756	  [r] - Reset: Tim lai marker (ca hai ngon)
+0.756	  [s] - Set Reference: Chot frame tham chieu bang tay (khi khong dung Serial)
+0.756	  [q] - Thoat
+0.756	========================
+0.756	
+0.916	Man hinh 1368x768: hien thi thu nho 0.41 lan (xu ly van o do phan giai day du).
+1.306	<< # GRIPPER GRIP (luc vong ho theo bang calib) - OpenRB-150 + XL430
+1.307	<< # Che do: W=do be rong vat | G <N>=kep vat chua biet kich co | F <N> <mm>=kep vat biet kich co | C <N> <mm>=kep + sua sai bang cam bien xuc giac
+1.307	<< # Lenh:   H=home | D <mm> [mm/s]=toi khe ho (tuy chon van toc) | R=nha | O=mo het
+1.307	<< #         K 0|1=tat/bat siet lai | T=gia lap truot | S=trang thai | L=dai luc
+1.307	<< #         M1 | M2 [mm]=chon bo ngon (M1 = 2 ngon cung, M2 = 2 ngon tactile) | Z=dong ve diem 0 encoder de do offset ngon
+1.407	<< #         B=reboot motor | X=dung khan | ?=tro giup
+1.407	<< # Bo ngon 1, offset 5.00 mm
+1.407	<< RANGE,khe_ho=18.2mm: luc kep duoc 1.26 - 14.38 N (moi ngon)
+1.407	<< # CHON BO NGON: gui M1 = 2 ngon cung | M2 = 2 ngon tactile (? = danh sach lenh)
+24.102	>> M2
+24.184	<< OK,BO_NGON=2 (2 ngon tactile),offset=24.00mm,khe_ho_max=66.0mm
+24.184	<< # Tu dong HOME sau 3 s (gui x de bo qua)...
+27.194	<< # HOME: dong toi khi 2 ngon cham nhau (KHONG de vat giua 2 ngon)...
+41.132	<< # HOME: ket tai khe ho = -7.9 mm (da bu bien dang; diem cham that = khe ho 0)
+47.850	<< OK,khe ho = 65.8 mm
+47.850	<< OK,HOME xong
+157.390	>> C 4 41 4
+157.461	<< # Chay nhanh toi khe ho 46.0 mm...
+158.465	<< OK,khe ho = 46.2 mm
+158.465	<< # KEP: luc 4.00 N, tien vao o PWM 104
+165.884	<< # Da tien vao o PWM 104
+166.990	<< OK,GRIP: be rong vat = 40.9 mm, PWM = 110, Vin = 12.0 V, luc giu ~ 4.03 N
+166.990	<< STATE,HOLD
+167.610	[HYBRID] Chốt tham chiếu: 157 marker, ngưỡng tích luỹ 2.0 px
+167.620	[HYBRID] Chốt tham chiếu: 161 marker, ngưỡng tích luỹ 2.0 px
+371.795	>> T
+371.870	<< WARN,UNSAFE_HOLD: still slipping after 0 force steps, set force 4.00 N -> holding force, no further increase (check off-center grasp / object too heavy)
+416.225	>> R
+416.322	<< STATE,IDLE
+418.227	<< OK,khe ho = 50.6 mm
+481.881	>> C 4 41 4
+481.899	<< # Chay nhanh toi khe ho 46.0 mm...
+482.400	<< OK,khe ho = 46.2 mm
+482.500	<< # KEP: luc 4.00 N, tien vao o PWM 105
+490.626	<< # Da tien vao o PWM 105
+491.733	<< OK,GRIP: be rong vat = 39.4 mm, PWM = 110, Vin = 12.0 V, luc giu ~ 3.98 N
+491.733	<< STATE,HOLD
+492.360	[HYBRID] Chốt tham chiếu: 157 marker, ngưỡng tích luỹ 2.0 px
+492.365	[HYBRID] Chốt tham chiếu: 161 marker, ngưỡng tích luỹ 2.0 px
+532.241	>> T
+532.262	<< WARN,UNSAFE_HOLD: still slipping after 0 force steps, set force 4.00 N -> holding force, no further increase (check off-center grasp / object too heavy)
+560.667	>> T
+562.702	>> T
+567.095	>> T
+574.912	>> T
+575.280	[HYBRID] MAT VAT: marker moi ngon ve gan moc nghi (0.29/1.47 px, 0.16/1.36 px, hien tai/luc kep) -> gui O: mo het
+575.280	>> O
+575.311	<< STATE,IDLE
+578.921	<< OK,khe ho = 65.8 mm
+587.105	>> R
+587.164	<< OK,khe ho = 65.9 mm
+1017.939	>> C 4 41 8
+1017.970	<< # Chay nhanh toi khe ho 46.0 mm...
+1019.073	<< OK,khe ho = 46.2 mm
+1019.073	<< # KEP: luc 4.00 N, tien vao o PWM 105
+1025.900	<< # Da tien vao o PWM 105
+1027.008	<< OK,GRIP: be rong vat = 39.7 mm, PWM = 110, Vin = 12.0 V, luc giu ~ 3.99 N
+1027.009	<< STATE,HOLD
+1027.637	[HYBRID] Chốt tham chiếu: 161 marker, ngưỡng tích luỹ 2.0 px
+1027.640	[HYBRID] Chốt tham chiếu: 157 marker, ngưỡng tích luỹ 2.0 px
+1078.781	>> T
+1078.857	<< WARN,SLIP_FORCE_UP: tactile slip -> force raised to 4.50 N
+1078.857	<< SQZ,START
+1079.459	<< SQZ,END
+1079.459	<< # Siet lai (truot): luc giu ~ 4.53 N
+1095.460	>> T
+1095.516	<< WARN,SLIP_FORCE_UP: tactile slip -> force raised to 5.00 N
+1095.517	<< SQZ,START
+1096.120	<< SQZ,END
+1096.120	<< # Siet lai (truot): luc giu ~ 4.94 N
+1110.566	>> S
+1110.673	<< STATUS,DANG_GIU,khe_ho=39.1mm,F_dat=5.00N,F_uoc_tinh=4.94N,PWM=123,keep=1,load=0.0%,Vin=12.1V,temp=43C
+1116.394	>> T
+1116.489	<< WARN,SLIP_FORCE_UP: tactile slip -> force raised to 5.50 N
+1116.490	<< SQZ,START
+1117.093	<< SQZ,END
+1117.093	<< # Siet lai (truot): luc giu ~ 5.48 N
+1129.994	>> R
+1130.038	<< STATE,IDLE
+1132.143	<< OK,khe ho = 48.5 mm
+1244.463	>> C 4 41 4
+1244.542	<< # Chay nhanh toi khe ho 46.0 mm...
+1245.444	<< OK,khe ho = 46.2 mm
+1245.544	<< # KEP: luc 4.00 N, tien vao o PWM 105
+1253.173	<< # Da tien vao o PWM 105
+1254.175	<< OK,GRIP: be rong vat = 39.1 mm, PWM = 110, Vin = 12.0 V, luc giu ~ 3.97 N
+1254.176	<< STATE,HOLD
+1254.798	[HYBRID] Chốt tham chiếu: 161 marker, ngưỡng tích luỹ 2.0 px
+1254.809	[HYBRID] Chốt tham chiếu: 157 marker, ngưỡng tích luỹ 2.0 px
+1395.757	>> T
+1395.831	<< WARN,UNSAFE_HOLD: still slipping after 0 force steps, set force 4.00 N -> holding force, no further increase (check off-center grasp / object too heavy)
+1407.439	>> T
+1425.020	>> T
+1430.883	>> T
+1435.399	>> T
+1437.397	>> T
+1451.252	>> T
+1454.494	>> T
+1455.779	>> T
+1458.171	>> T
+1460.432	>> T
+1460.845	[HYBRID] MAT VAT: marker moi ngon ve gan moc nghi (0.29/1.49 px, 0.30/1.20 px, hien tai/luc kep) -> gui O: mo het
+1460.846	>> O
+1460.928	<< STATE,IDLE
+1464.537	<< OK,khe ho = 65.8 mm
+1475.575	>> R
+1475.676	<< OK,khe ho = 65.9 mm
+1527.362	>> C 4 41 8
+1527.427	<< # Chay nhanh toi khe ho 46.0 mm...
+1528.436	<< OK,khe ho = 46.2 mm
+1528.536	<< # KEP: luc 4.00 N, tien vao o PWM 104
+1535.760	<< # Da tien vao o PWM 104
+1536.863	<< OK,GRIP: be rong vat = 39.6 mm, PWM = 109, Vin = 12.1 V, luc giu ~ 3.99 N
+1536.863	<< STATE,HOLD
+1537.475	[HYBRID] Chốt tham chiếu: 157 marker, ngưỡng tích luỹ 2.0 px
+1537.487	[HYBRID] Chốt tham chiếu: 161 marker, ngưỡng tích luỹ 2.0 px
+1681.055	>> T
+1681.108	<< WARN,SLIP_FORCE_UP: tactile slip -> force raised to 4.50 N
+1681.108	<< SQZ,START
+1681.710	<< SQZ,END
+1681.810	<< # Siet lai (truot): luc giu ~ 4.53 N
+1701.221	>> T
+1701.262	<< WARN,SLIP_FORCE_UP: tactile slip -> force raised to 5.00 N
+1701.262	<< SQZ,START
+1701.964	<< SQZ,END
+1701.964	<< # Siet lai (truot): luc giu ~ 4.93 N
+1708.260	>> S
+1708.381	<< STATUS,DANG_GIU,khe_ho=39.0mm,F_dat=5.00N,F_uoc_tinh=4.93N,PWM=124,keep=1,load=0.0%,Vin=12.0V,temp=43C
+1709.761	>> R
+1709.785	<< STATE,IDLE
+1711.891	<< OK,khe ho = 48.8 mm
+1827.322	>> C 4 41 4
+1827.394	<< # Chay nhanh toi khe ho 46.0 mm...
+1828.096	<< OK,khe ho = 46.2 mm
+1828.196	<< # KEP: luc 4.00 N, tien vao o PWM 105
+1836.531	<< # Da tien vao o PWM 105
+1837.534	<< OK,GRIP: be rong vat = 39.2 mm, PWM = 110, Vin = 12.0 V, luc giu ~ 3.98 N
+1837.534	<< STATE,HOLD
+1838.138	[HYBRID] Chốt tham chiếu: 157 marker, ngưỡng tích luỹ 2.0 px
+1838.150	[HYBRID] Chốt tham chiếu: 161 marker, ngưỡng tích luỹ 2.0 px
+1928.327	>> T
+1928.389	<< WARN,UNSAFE_HOLD: still slipping after 0 force steps, set force 4.00 N -> holding force, no further increase (check off-center grasp / object too heavy)
+1930.907	>> T
+1940.915	>> T
+1949.000	>> T
+1951.693	>> T
+1954.311	>> T
+1955.252	>> T
+1959.895	>> T
+1965.361	>> T
+1965.723	[HYBRID] MAT VAT: marker moi ngon ve gan moc nghi (0.28/1.55 px, 0.14/1.24 px, hien tai/luc kep) -> gui O: mo het
+1965.723	>> O
+1965.794	<< STATE,IDLE
+1969.403	<< OK,khe ho = 65.8 mm
+1978.550	>> R
+1978.641	<< OK,khe ho = 65.9 mm
+2068.359	>> C 4 41 8
+2068.368	<< # Chay nhanh toi khe ho 46.0 mm...
+2069.472	<< OK,khe ho = 46.2 mm
+2069.472	<< # KEP: luc 4.00 N, tien vao o PWM 104
+2076.494	<< # Da tien vao o PWM 104
+2077.597	<< OK,GRIP: be rong vat = 40.4 mm, PWM = 110, Vin = 12.0 V, luc giu ~ 4.01 N
+2077.597	<< STATE,HOLD
+2078.158	[HYBRID] Chốt tham chiếu: 157 marker, ngưỡng tích luỹ 2.0 px
+2078.165	[HYBRID] Chốt tham chiếu: 161 marker, ngưỡng tích luỹ 2.0 px
+2158.260	>> T
+2158.338	<< WARN,SLIP_FORCE_UP: tactile slip -> force raised to 4.50 N
+2158.338	<< SQZ,START
+2158.940	<< SQZ,END
+2158.940	<< # Siet lai (truot): luc giu ~ 4.56 N
+2180.889	>> T
+2180.909	<< WARN,SLIP_FORCE_UP: tactile slip -> force raised to 5.00 N
+2181.009	<< SQZ,START
+2181.611	<< SQZ,END
+2181.611	<< # Siet lai (truot): luc giu ~ 4.96 N
+2186.810	>> S
+2186.924	<< STATUS,DANG_GIU,khe_ho=39.9mm,F_dat=5.00N,F_uoc_tinh=4.96N,PWM=124,keep=1,load=0.0%,Vin=12.0V,temp=43C
+2188.312	>> R
+2188.328	<< STATE,IDLE
+2190.436	<< OK,khe ho = 49.7 mm

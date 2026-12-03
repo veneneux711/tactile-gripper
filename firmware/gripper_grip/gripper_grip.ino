@@ -249,11 +249,22 @@ bool motorOk() {
   return false;
 }
 
+// Ký tự nhận được trong lúc động cơ đang chạy (vd. R gửi đúng lúc đang siết lại) được giữ lại
+// và xử lý ở loop() sau khi chuyển động xong; chỉ 'x' / 'X' có tác dụng ngay (dừng khẩn).
+char pendBuf[64];
+int pendHead = 0, pendTail = 0;
 void checkAbort() {
   while (DEBUG_SERIAL.available()) {
     char c = DEBUG_SERIAL.read();
-    if (c == 'x' || c == 'X') abortFlag = true;
+    if (c == 'x' || c == 'X') { abortFlag = true; continue; }
+    int nxt = (pendTail + 1) % (int)sizeof(pendBuf);
+    if (nxt != pendHead) { pendBuf[pendTail] = c; pendTail = nxt; }
   }
+}
+bool cmdAvailable() { return pendHead != pendTail || DEBUG_SERIAL.available(); }
+char cmdRead() {
+  if (pendHead != pendTail) { char c = pendBuf[pendHead]; pendHead = (pendHead + 1) % (int)sizeof(pendBuf); return c; }
+  return DEBUG_SERIAL.read();
 }
 
 // =============== Động học ===============
@@ -960,8 +971,8 @@ void loop() {
   serviceHold();
   if (tactileMode && state != ST_HOLDING) leaveTactile();        // vd. nhảy răng khi siết lại
   static bool esc = false;                                        // đang bỏ qua mã phím đặc biệt (ESC [ ... ~, mũi tên)
-  while (DEBUG_SERIAL.available()) {
-    char c = DEBUG_SERIAL.read();
+  while (cmdAvailable()) {
+    char c = cmdRead();
     if (esc) { if (isalpha(c) || c == '~') esc = false; continue; }
     if (c == 27) { esc = true; continue; }
     if (c == 8 || c == 127) { if (lineLen > 0) lineLen--; continue; }   // Backspace từ terminal gõ tay: xoá ký tự trước
