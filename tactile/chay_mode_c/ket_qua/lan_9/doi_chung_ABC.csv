@@ -1,4 +1,0 @@
-luot,phuong_an,lenh,ket_qua
-0,B,BO (khong dung),C 6.2 40 6.2,coc dat lech; nha ra truoc khi dat tai (firmware doc be rong 33.7 mm)
-1,B,C 6.2 40 6.2,coc nhua in 3D 40 mm 8.2 g; be rong doc 38.1 mm thuoc 38.6 mm; tut nhe o 350 g (bao truot 310 s); +1 bao truot khi nhac tai (330 s)
-2,C,C 1.2 40,luc that ban dau 1.72 N (day bang xuc giac o 40 mm; WARN FORCE_OUT_OF_TABLE); bao truot 470.5 s -> F_dat 1.2->1.7 N (KHONG tang that, loi firmware holdTarget); bao truot 477.8 s -> 2.2 N; ROI o 350 g; sau do firmware van o HOLD (siet PWM 72 < kick start, khong phat hien mat vat)

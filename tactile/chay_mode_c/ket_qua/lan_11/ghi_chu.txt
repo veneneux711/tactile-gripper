@@ -1,0 +1,9 @@
+Doi chung A/B/C tren coc nhua PETG 40 mm (8,2 g), hai ngon xuc giac (M2, offset 24 mm), firmware gripper_grip 68944 B
+(bang CAL_F_T, ngoai suy 1/cos alpha vi do mo co cau ~59-62 mm > 57,1 mm).
+A = C 4 40 4 (4 N co dinh); B = C 8 40 8 (8 N co dinh); C = C 4 40 8 (4 N + 0,5 N moi lan bao truot, tran 8 N).
+Chay xen ke A, B, C; 5 vong. Tai dat nhe vao trong coc: 50 g, +100 g, +200 g (tong 350 g + coc = 358 g), cho 5-10 s moi muc.
+Be rong coc duoi ngon do bang thuoc cap khi tay gap con giu.
+Ket qua: A roi 5/5 (2 luot chuong trinh nhan ra mat vat va gui O); B giu 5/5 (4 luot tut); C giu 5/5, luc dat cuoi 4,5-6,5 N (TB 5,3 N).
+Luot 15 khong hop le (qua 200 g nho cao khoi thanh coc -> lech tam, coc xoay, qua can roi ra); da do bu luot 16. Khong dua luot 15 vao bao cao.
+Chi tiet tung luot: doi_chung_ABC.csv; log day du: terminal.log, log.csv, log2.csv.
+Thay the ket qua coc 2 luot cu (lan_9, lan_10; luc 1,7 / 6,2 N) - da chuyen sang "do an - khong dung".

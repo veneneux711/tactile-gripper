@@ -5,7 +5,8 @@
 # Trong terminal nay: go lenh firmware (M2 -> chon bo ngon tactile; H home; C 2 30; R; O ...). q tren cua so anh de thoat.
 cd "$(dirname "$0")"
 mkdir -p ket_qua
-n=1; while [ -e "ket_qua/lan_$n" ]; do n=$((n + 1)); done
+# so lan moi = so lon nhat hien co + 1 (khong dung lai so cua thu muc da chuyen di)
+n=$(( $(ls -d ket_qua/lan_* 2>/dev/null | sed 's/.*lan_//' | sort -n | tail -1) + 1 ))
 D="$PWD/ket_qua/lan_$n"
 REC=""
 [ "$1" == "--record" ] && REC="--record"
