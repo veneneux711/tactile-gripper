@@ -1,0 +1,19 @@
+lan_21 - do do tre dau-cuoi khi van coc bang video quay cham (dien thoai 1280x720, ~240 fps, xoay 90 do).
+Firmware gripper_kiem_chung (LED D6 bat khi co lenh T, tat 0,5 s sau SQZ,END). Coc kep cao,
+lenh kep C 4 41 8 (luc giu 4 N). Mot phan than coc nho len tren ngon.
+
+VAN COC (video lan_1, lan_2, lan_3; nguoi cam mieng coc va vat):
+  Theo doi tam coc (trung binh mep trai/phai) trong dai ngang ngay tren ngon, tru vi tri ngon
+  (template hai oc tren ngon), loc 9 khung. Do lech tinh tu duong nen truoc khi van.
+  khung LED bat: lan_1 9464 (T 156.824 s), lan_2 8463 (T 273.171 s), lan_3 4464 (T 339.784 s)
+  (lan_3 co chop phan quang 4 khung o khung 5844, khong phai LED).
+  Thoi gian tu luc coc bat dau dich den luc LED bat:
+           1px     2px     3px     5px    dich luc LED
+  lan_1   1132ms  470ms   379ms   208ms  10 px (~2,0 mm)
+  lan_2   1478ms  695ms   379ms   287ms  19 px (~3,5 mm)
+  lan_3    229ms  191ms   162ms    87ms   7 px (~1,2 mm)
+  lan_1, lan_2: coc bo cham 1-2 px gan 1 s roi moi chuyen dong nhanh ~100 ms cuoi.
+  Ty le ~0,18-0,20 mm/px (be rong coc 37 mm ~ 182-205 px).
+
+Phan tich: phan_tich/ (README.txt).
+Bao cao dung ca ba luot (nguong 3 px): 379 / 379 / 162 ms.
