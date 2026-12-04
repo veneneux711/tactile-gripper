@@ -176,12 +176,13 @@
 
 % ============================ TRANG BÌA ==============================
 % ===================== TRANG BÌA (Phụ lục 01 của Quy định trình bày ĐATN) =====================
+\newgeometry{left=2.5cm,right=2.5cm,top=2.5cm,bottom=3cm}% lề đối xứng để chữ nằm giữa khung viền
 \begin{titlepage}
 \begin{tikzpicture}[remember picture,overlay]
   \draw[line width=1.6pt] ($(current page.north west)+(1.5cm,-1.5cm)$) rectangle ($(current page.south east)+(-1.5cm,1.5cm)$);
   \draw[line width=0.5pt] ($(current page.north west)+(1.65cm,-1.65cm)$) rectangle ($(current page.south east)+(-1.65cm,1.65cm)$);
-\end{tikzpicture}
-\centering
+\end{tikzpicture}%
+\par\vspace*{-\baselineskip}\centering
 \vspace*{0.3cm}
 {\fontsize{12pt}{15pt}\selectfont\bfseries ĐẠI HỌC QUỐC GIA HÀ NỘI\\ TRƯỜNG ĐẠI HỌC CÔNG NGHỆ\par}
 \vspace{1cm}
@@ -204,8 +205,8 @@
 \begin{tikzpicture}[remember picture,overlay]
   \draw[line width=1.6pt] ($(current page.north west)+(1.5cm,-1.5cm)$) rectangle ($(current page.south east)+(-1.5cm,1.5cm)$);
   \draw[line width=0.5pt] ($(current page.north west)+(1.65cm,-1.65cm)$) rectangle ($(current page.south east)+(-1.65cm,1.65cm)$);
-\end{tikzpicture}
-\centering
+\end{tikzpicture}%
+\par\vspace*{-\baselineskip}\centering
 \vspace*{0.3cm}
 {\fontsize{12pt}{15pt}\selectfont\bfseries ĐẠI HỌC QUỐC GIA HÀ NỘI\\ TRƯỜNG ĐẠI HỌC CÔNG NGHỆ\par}
 \vspace{2.2cm}
@@ -224,6 +225,7 @@
 {\fontsize{12pt}{15pt}\selectfont\bfseries HÀ NỘI -- 2026\par}
 \vspace*{0.3cm}
 \end{titlepage}
+\restoregeometry
 
 \pagenumbering{roman}
 % ===================== TÓM TẮT (Phụ lục 03: tiêu đề 13pt đậm hoa, nội dung 12pt, tối đa 4 từ khoá) =====================
@@ -398,13 +400,13 @@ Phát hiện trượt & OpenCV (phát hiện vùng, Lucas--Kanade, \texttt{calib
 \section*{Cấu trúc đồ án}
 Ngoài phần Mở đầu, đồ án gồm bảy chương:
 \begin{itemize}
-  \item Chương~\ref{sec:tongquan}: tổng quan về tay gắp, cơ cấu và bộ truyền, cách điều khiển lực kẹp, cảm biến xúc giác và các nghiên cứu phát hiện, phản ứng với trượt.
-  \item Chương~\ref{sec:thietke}: yêu cầu kỹ thuật, mô hình hoá động học, lực tĩnh, vận tốc và tính toán kiểm tra động cơ, bộ truyền.
-  \item Chương~\ref{sec:chetaoht}: phần cứng, sơ đồ nguồn và tín hiệu, thiết kế, chế tạo tay gắp và cảm biến xúc giác.
-  \item Chương~\ref{sec:dieukhien}: phương pháp điều khiển lực vòng hở theo bảng, các chế độ kẹp và phương pháp hiệu chuẩn.
-  \item Chương~\ref{sec:slip}: phương pháp nhận diện dấu hiệu trượt và điều chỉnh lực kẹp theo sự kiện trượt.
-  \item Chương~\ref{sec:thucnghiem}: các thực nghiệm (cơ khí, hiệu chuẩn lực, cảm biến xúc giác, chống trượt) và đánh giá so với yêu cầu.
-  \item Chương~\ref{sec:ketluanchung}: kết luận, hạn chế và hướng phát triển.
+  \item Chương~\ref{sec:tongquan}: Tổng quan về tay gắp, cơ cấu và bộ truyền, cách điều khiển lực kẹp, cảm biến xúc giác và các nghiên cứu phát hiện, phản ứng với trượt.
+  \item Chương~\ref{sec:thietke}: Yêu cầu kỹ thuật, mô hình hoá động học, lực tĩnh, vận tốc và tính toán kiểm tra động cơ, bộ truyền.
+  \item Chương~\ref{sec:chetaoht}: Phần cứng, sơ đồ nguồn và tín hiệu, thiết kế, chế tạo tay gắp và cảm biến xúc giác.
+  \item Chương~\ref{sec:dieukhien}: Phương pháp điều khiển lực vòng hở theo bảng, các chế độ kẹp và phương pháp hiệu chuẩn.
+  \item Chương~\ref{sec:slip}: Phương pháp nhận diện dấu hiệu trượt và điều chỉnh lực kẹp theo sự kiện trượt.
+  \item Chương~\ref{sec:thucnghiem}: Các thực nghiệm (cơ khí, hiệu chuẩn lực, cảm biến xúc giác, chống trượt) và đánh giá so với yêu cầu.
+  \item Chương~\ref{sec:ketluanchung}: Kết luận, hạn chế và hướng phát triển.
 \end{itemize}
 Chi tiết từng lượt hiệu chuẩn, lịch sử chạy thử và danh mục mã nguồn, dữ liệu được đưa vào phụ lục.
 
@@ -642,7 +644,7 @@ Các cảm biến dựa trên camera được biết đến nhiều gồm GelSig
     \cam{0,0}
     \draw[thick] (-1.6,1.95) -- (-1.6,-0.1) -- (1.6,-0.1) -- (1.6,1.95);
     \node[align=center, font=\scriptsize] at (0,-0.55) {màng phản quang, đèn\\ nhiều màu, nhiều hướng};
-    \node[font=\bfseries] at (0,-1.2) {(a) GelSight};
+    \node[font=\bfseries, anchor=north] at (0,-0.98) {(a) GelSight};
   \end{scope}
   % (b) TacTip
   \begin{scope}[xshift=4.2cm]
@@ -653,7 +655,7 @@ Các cảm biến dựa trên camera được biết đến nhiều gồm GelSig
     \cam{0,0}
     \draw[thick] (-1.6,1.6) -- (-1.6,-0.1) -- (1.6,-0.1) -- (1.6,1.6);
     \node[align=center, font=\scriptsize] at (0,-0.55) {vỏ mềm in 3D, chốt có\\ đầu trắng, nhân gel};
-    \node[font=\bfseries] at (0,-1.2) {(b) TacTip};
+    \node[font=\bfseries, anchor=north] at (0,-0.98) {(b) TacTip};
   \end{scope}
   % (c) DIGIT
   \begin{scope}[xshift=8.4cm]
@@ -664,7 +666,7 @@ Các cảm biến dựa trên camera được biết đến nhiều gồm GelSig
     \cam{0,0.6}
     \draw[thick] (-1.2,2.05) -- (-1.2,0.5) -- (1.2,0.5) -- (1.2,2.05);
     \node[align=center, font=\scriptsize] at (0,-0.55) {như GelSight, thu gọn,\\ linh kiện phổ thông};
-    \node[font=\bfseries] at (0,-1.2) {(c) DIGIT};
+    \node[font=\bfseries, anchor=north] at (0,-0.98) {(c) DIGIT};
   \end{scope}
   % (d) marker
   \begin{scope}[xshift=12.6cm]
@@ -676,7 +678,7 @@ Các cảm biến dựa trên camera được biết đến nhiều gồm GelSig
     \cam{0,0}
     \draw[thick] (-1.6,1.95) -- (-1.6,-0.1) -- (1.6,-0.1) -- (1.6,1.95);
     \node[align=center, font=\scriptsize] at (0,-0.55) {lưới điểm đánh dấu trong gel,\\ đèn trắng (đồ án dùng)};
-    \node[font=\bfseries] at (0,-1.2) {(d) Cảm biến dùng điểm đánh dấu};
+    \node[font=\bfseries, align=center, anchor=north] at (0,-0.98) {(d) Cảm biến dùng\\ điểm đánh dấu};
   \end{scope}
 \end{tikzpicture}}
 \caption{Sơ đồ cấu tạo (mặt cắt, không theo tỷ lệ) của bốn loại cảm biến xúc giác dựa trên camera, vẽ lại theo mô tả trong~\cite{gelsight,wardcherrier2018,lambeta2020,li2023mdm}: lớp đàn hồi (cam/xám), tấm đỡ trong suốt (xanh nhạt), đèn chiếu sáng và camera phía dưới}
@@ -3061,7 +3063,7 @@ Các kết quả trên là của một nguyên mẫu trong điều kiện phòng
 \end{itemize}
 
 \section{Dữ liệu}
-Mã nguồn phần mềm nhúng và Python, mô hình CAD, dữ liệu thô của các phép đo và các tệp hiệu chuẩn được chia sẻ tại \url{https://github.com/veneneux711/tactile-gripper}. Cấu trúc thư mục như sau: mỗi chương trình nằm trong một thư mục riêng cùng tên, kết quả các lần chạy của chương trình đó nằm trong thư mục con \texttt{ket\_qua/} bên cạnh (mỗi lần chạy một thư mục con).
+Mã nguồn phần mềm nhúng và Python, mô hình CAD, dữ liệu thô của các phép đo và các tệp hiệu chuẩn được chia sẻ tại \url{https://github.com/veneneux711/tactile-gripper}. Cấu trúc thư mục như sau: mỗi chương trình nằm trong một thư mục riêng cùng tên, kết quả các lần chạy của chương trình đó nằm trong thư mục con \texttt{ket\_qua/} bên cạnh (mỗi lần chạy một thư mục con). Tệp \url{https://github.com/veneneux711/tactile-gripper/blob/main/BANG_DOI_CHIEU_DU_LIEU.md} đối chiếu từng kết quả trong báo cáo với thư mục dữ liệu, phần mềm nhúng đã nạp và cấu hình cơ khí tương ứng.
 {\sloppy
 \begin{itemize}
   \item \texttt{firmware/}: mỗi phần mềm nhúng một thư mục (\texttt{gripper\_grip}, \texttt{gripper\_kiem\_chung}, \texttt{gripper\_test}, \texttt{openrb150\_grip\_calib}, \texttt{HX711\_Calib\_OpenRB150}, \texttt{HX711\_Stream\_OpenRB150}); \texttt{matlab/}: các tệp tính toán thiết kế.

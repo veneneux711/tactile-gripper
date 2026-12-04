@@ -8,6 +8,8 @@ qua OpenRB-150. Lực kẹp điều khiển open-loop theo bảng calibration đ
 hai ngón cứng, hoặc hai ngón tactile sensor (gel silicone có lưới 13×13 marker, camera IMX219, xử lý trên Jetson Orin NX)
 để phát hiện trượt và tự tăng lực (chế độ C).
 
+Bảng đối chiếu từng kết quả trong báo cáo với thư mục dữ liệu, phần mềm nhúng đã nạp, cấu hình cơ khí và ngày đo: [`BANG_DOI_CHIEU_DU_LIEU.md`](BANG_DOI_CHIEU_DU_LIEU.md).
+
 ## Cấu trúc thư mục
 
 Mỗi chương trình nằm trong một thư mục riêng cùng tên; kết quả các lần chạy của chương trình đó nằm trong `ket_qua/` ngay bên cạnh (mỗi lần chạy một thư mục con, đặt tên theo thời gian hoặc `lan_N`).
