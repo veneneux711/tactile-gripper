@@ -29,6 +29,10 @@ ROT_NORM_DEG = 0.6
 # Dịch chuyển tích luỹ của vùng tiếp xúc so với mốc (frame chốt lúc kẹp xong, hoặc lần đặt lại gần nhất): đạt
 # CUM_RATIO x khoảng cách marker (cùng hướng) coi là chắc chắn đã trượt. Bắt được kiểu trượt từng chút một.
 CUM_RATIO = 0.05
+# Góc xoay tích luỹ của vùng tiếp xúc so với cùng mốc (Procrustes trên các marker dời nhiều nhất kể từ mốc): đạt
+# CUM_ROT_DEG độ coi là chắc chắn đã trượt xoay. Bắt kiểu xoay chậm: phần xoay theo cửa sổ (ROT_NORM_DEG trong
+# ~0,7 s) bỏ sót khi tốc độ xoay dưới ~0,8 độ/s, còn tích luỹ tịnh tiến gần bằng 0 vì véc-tơ quanh tâm xoay triệt tiêu.
+CUM_ROT_DEG = 1.5
 # Bộ chặn ấn: lực pháp tuyến thay đổi làm vùng tiếp xúc giãn ra hoặc co lại, kéo theo marker dịch chuyển vài pixel
 # dù vật không trượt. Hệ số giãn nở của phép biến đổi affine (bình phương tối thiểu trên mọi marker) giữa hai
 # frame trong cửa sổ bất kỳ vượt PRESS_DIV thì không tính điểm trượt; hết giãn nở PRESS_QUIET_S giây thì đặt lại
@@ -348,6 +352,7 @@ class HybridSlipDetector:
 
         # 3. TÍCH LUỸ của vùng tiếp xúc so với mốc (frame chốt lúc kẹp, hoặc lần đặt lại gần nhất)
         cum_term, drift = 0.0, 0.0
+        cum_rot_term, cum_rot_deg = 0.0, 0.0
         D_cum = D_t - self.base_D
         okc = ~np.isnan(D_cum[:, 0])
         if okc.sum() >= self.min_points:
@@ -355,9 +360,13 @@ class HybridSlipDetector:
             c = self._contact(v)
             drift = float(np.linalg.norm(np.mean(v[c], axis=0)))
             cum_term = min(drift / self.cum_norm, 1.0) * self._compute_mrvl(v[c])
+            # xoay tích luỹ: vị trí lúc đặt mốc = p_ref + base_D
+            P_base = (self.p_ref + self.base_D)[okc]
+            cum_rot_deg = abs(np.degrees(self._incremental_rotation(P_base[c], P_t[okc][c])))
+            cum_rot_term = min(cum_rot_deg / CUM_ROT_DEG, 1.0)
 
         # 4. FUSION + EMA + Hysteresis (luôn cập nhật, kể cả lúc chưa đủ lịch sử)
-        raw_score = max(best_scale_score, best_rot_term, cum_term)
+        raw_score = max(best_scale_score, best_rot_term, cum_term, cum_rot_term)
         self._smooth(raw_score)
 
         return {
@@ -366,6 +375,7 @@ class HybridSlipDetector:
             "translation_px": best_t_mag,
             "rotation_deg": best_rot_deg,
             "drift_px": drift,
+            "rotation_cum_deg": cum_rot_deg,
             "rotation_total_deg": 0.0 if np.isnan(theta) else float(np.degrees(theta)),
             "scale_press": scale,
             "pressing": False,
