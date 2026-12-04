@@ -2854,12 +2854,17 @@ Tay gắp đạt các yêu cầu về đặt lực trong điều kiện đo và 
 \end{equation}
 Với lực giữ 6,7--14,4~N (PWM 160--280 tại $D = 23{,}2$~mm, lần 5), hệ số an toàn $S = 2$ và hệ số ma sát giả định $\mu = 0{,}25$ đến $0{,}5$ (chưa đo cho các cặp vật liệu cụ thể), công thức cho 0,17--0,7~kg; ở lực lớn nhất 14,4~N, 0,5~kg ứng với $\mu \ge 0{,}34$. Đây là kết quả tính, không phải tải đã thử; khi nhấc vật có gia tốc, kẹp lệch tâm hoặc với ngón xúc giác (lực theo bảng ngón cứng), khả năng thực có thể thấp hơn.
 
-\paragraph{Tải trọng gắp (thử thực).} Để kiểm chứng tải 0,5~kg, một cốc đường kính 50~mm được cho thêm vật nặng tới 500,0~g (cân điện tử) và kẹp bằng hai ngón cứng ở chế độ \texttt{G} với lực đặt 15~N, gần lực lớn nhất của bảng tại độ mở này: phần mềm nhúng kẹp ở PWM 280 và báo lực đặt được 14,92--15,00~N (lực theo bảng ngón cứng; phần nội suy giữa hai bảng chưa được kiểm chứng bằng cảm biến lực). Người thử đặt cốc giữa hai ngón, đỡ đáy, rồi bỏ tay để cốc chỉ còn được giữ bằng ma sát ở hai ngón; tay gắp đặt cố định trên bàn, không nhấc vật lên. Với thành cốc trơn, cốc tụt khỏi ngón: theo~\eqref{eq:mmax} với $S = 1$, hệ số ma sát giữa ngón và thành cốc nhỏ hơn khoảng $4{,}9/(2 \cdot 15) \approx 0{,}16$. Khi quấn quanh thân cốc một lớp khăn sợi siêu mịn (microfiber) giữ bằng dây chun (Hình~\ref{fig:tai05kg}), bề rộng vật do phần mềm nhúng tính là 53,4--54,7~mm, và cốc được giữ ở cả năm lượt, mỗi lượt 30--85~s; không lượt nào phần mềm nhúng phải siết lại (ngón không lùi ra và chưa tới lần siết định kỳ). Như vậy tay gắp giữ được vật 0,5~kg khi bề mặt tiếp xúc đủ ma sát (khoảng $\mu \ge 0{,}16$ ở 15~N mỗi ngón, không có hệ số an toàn); với bề mặt trơn, lực lớn nhất hiện có không đủ.
+\paragraph{Tải trọng gắp (thử thực).} Để kiểm chứng tải 0,5~kg, một cốc đường kính 50~mm được cho thêm vật nặng tới 500,0~g (cân điện tử, Hình~\ref{fig:tai05kg}a) và kẹp bằng hai ngón cứng ở chế độ \texttt{G} với lực đặt 15~N, gần lực lớn nhất của bảng tại độ mở này: phần mềm nhúng kẹp ở PWM 280 và báo lực đặt được 14,92--15,00~N (lực theo bảng ngón cứng; phần nội suy giữa hai bảng chưa được kiểm chứng bằng cảm biến lực). Người thử đặt cốc giữa hai ngón, đỡ đáy, rồi bỏ tay để cốc chỉ còn được giữ bằng ma sát ở hai ngón; tay gắp đặt cố định trên bàn, không nhấc vật lên. Với thành cốc trơn, cốc tụt khỏi ngón: theo~\eqref{eq:mmax} với $S = 1$, hệ số ma sát giữa ngón và thành cốc nhỏ hơn khoảng $4{,}9/(2 \cdot 15) \approx 0{,}16$. Khi quấn quanh thân cốc một lớp khăn sợi siêu mịn (microfiber) giữ bằng dây chun (Hình~\ref{fig:tai05kg}), bề rộng vật do phần mềm nhúng tính là 53,4--54,7~mm, và cốc được giữ ở cả năm lượt, mỗi lượt 30--85~s; không lượt nào phần mềm nhúng phải siết lại (ngón không lùi ra và chưa tới lần siết định kỳ). Như vậy tay gắp giữ được vật 0,5~kg khi bề mặt tiếp xúc đủ ma sát (khoảng $\mu \ge 0{,}16$ ở 15~N mỗi ngón, không có hệ số an toàn); với bề mặt trơn, lực lớn nhất hiện có không đủ.
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.42\textwidth]{tai_05kg.jpg}
-\caption{Thử tải 0,5~kg: hai ngón cứng ở lực đặt 15~N giữ cốc 500~g quấn khăn sợi siêu mịn sau khi người thử bỏ tay}
+\begin{minipage}[t]{0.36\textwidth}\centering
+  \hinhanh{coc_500g_can.jpg}{\linewidth}\\[-2pt]{\small (a)}
+\end{minipage}\hspace{0.03\textwidth}
+\begin{minipage}[t]{0.36\textwidth}\centering
+  \hinhanh{tai_05kg.jpg}{\linewidth}\\[-2pt]{\small (b)}
+\end{minipage}
+\caption{Thử tải 0,5~kg: (a) cốc cùng vật nặng bên trong, cân điện tử chỉ 500,0~g; (b) hai ngón cứng ở lực đặt 15~N giữ cốc quấn khăn sợi siêu mịn sau khi người thử bỏ tay}
 \label{fig:tai05kg}
 \end{figure}
 
