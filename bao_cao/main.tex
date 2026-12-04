@@ -1116,7 +1116,7 @@ Hiệu chuẩn & Cảm biến lực 10~kg, mạch HX711 & 1 & Chỉ dùng trên 
   \caption{Trục vít ăn khớp với hai bánh vít, cả ba in bằng PET-CF; mỗi bánh vít in liền với khâu dẫn của một ngón, các khớp quay lắp ổ bi}
   \label{fig:trucvit}
 \end{figure}
-Hình~\ref{fig:gripperthat} là tay gắp sau khi lắp với hai ngón cứng. Khối lượng ở cấu hình này, kể cả bo điều khiển OpenRB-150 và không kể Jetson (đặt ngoài tay gắp), đo bằng cân điện tử, là 222~g. Khối lượng, kích thước của cấu hình hai ngón xúc giác (thêm hai hộp cảm biến, camera và cáp) chưa được đo riêng.
+Hình~\ref{fig:gripperthat} là tay gắp sau khi lắp với hai ngón cứng. Khối lượng ở cấu hình này, kể cả bo điều khiển OpenRB-150 và không kể Jetson (đặt ngoài tay gắp), đo bằng cân điện tử, là 222~g, trong đó hai má kẹp cứng nặng 20~g. Hai ngón xúc giác (gồm hộp cảm biến, gel, cửa sổ acrylic, camera, đèn LED và một phần cáp CSI, dây nguồn LED nằm trên cân) cân được 86,5~g, nên ở cấu hình hai ngón xúc giác tay gắp nặng $222 - 20 + 86{,}5 = 288{,}5$~g (tính từ hai lần cân, không cân trực tiếp).
 \begin{figure}[H]
   \centering
   \begin{minipage}{0.56\textwidth}\centering
@@ -1358,7 +1358,7 @@ So với phiên bản đó, phiên bản hiện tại thay đổi:
 \end{itemize}
 
 \ketluanchuong
-Tay gắp gồm động cơ XL430-W250 điều khiển PWM qua OpenRB-150, bộ truyền trục vít -- bánh vít in bằng PET-CF và hai cơ cấu hình bình hành in bằng PLA; ở cấu hình ngón cứng, kể cả bo điều khiển, tay gắp nặng 222~g. Nguồn động cơ 12~V tách riêng khỏi nguồn của Jetson, GND nối chung qua USB; dừng khẩn hiện được thực hiện bằng phần mềm. Cảm biến xúc giác gồm gel silicone nhiều lớp có lưới $13\times 13$ điểm đánh dấu bước 3~mm dán liền với cửa sổ acrylic, đèn LED COB và camera IMX219 đặt cách gel 27~mm; ảnh được nén JPEG bằng phần cứng và phát qua TCP nội bộ trên Jetson. Bản vẽ, thông số in và danh mục linh kiện ở Mục~\ref{sec:cad} và~\ref{sec:chetao}; khối lượng của cấu hình ngón xúc giác và bảng chi phí chưa được lập.
+Tay gắp gồm động cơ XL430-W250 điều khiển PWM qua OpenRB-150, bộ truyền trục vít -- bánh vít in bằng PET-CF và hai cơ cấu hình bình hành in bằng PLA; ở cấu hình ngón cứng, kể cả bo điều khiển, tay gắp nặng 222~g. Nguồn động cơ 12~V tách riêng khỏi nguồn của Jetson, GND nối chung qua USB; dừng khẩn hiện được thực hiện bằng phần mềm. Cảm biến xúc giác gồm gel silicone nhiều lớp có lưới $13\times 13$ điểm đánh dấu bước 3~mm dán liền với cửa sổ acrylic, đèn LED COB và camera IMX219 đặt cách gel 27~mm; ảnh được nén JPEG bằng phần cứng và phát qua TCP nội bộ trên Jetson. Bản vẽ, thông số in và danh mục linh kiện ở Mục~\ref{sec:cad} và~\ref{sec:chetao}, giá các linh kiện chính ở Bảng~\ref{tab:bom}; ở cấu hình ngón xúc giác tay gắp nặng 288,5~g.
 
 % =====================================================================
 \chapter{Phương pháp điều khiển lực kẹp và hiệu chuẩn}
@@ -1528,7 +1528,7 @@ Hình~\ref{fig:luudokep} tóm tắt các bước trên dưới dạng lưu đồ
   \draw[->] (truot) -- node[above]{có} (siet);
   \draw[->] (siet) |- (tat.east);
   \draw[->] (truot) -- node[right, pos=0.4]{không} (nha);
-  \draw[->] (nha.west) -- ++(-1.0,0) node[below left=0pt and -2pt]{không} |- (truot.west);
+  \draw[->] (nha.west) -- node[below]{không} ($(nha.west -| truot.west)+(-0.6,0)$) |- (truot.west);
   \draw[->] (nha) -- node[right, pos=0.4]{có} (mo);
   \draw[->] (mo) -- (e);
 \end{tikzpicture}}
@@ -2839,7 +2839,7 @@ Tự hãm & Có & Lực giữ 1~s sau khi tắt PWM bằng 98--100\% lực ép; 
 Tải trọng gắp & $\approx 0{,}5$~kg & 0,17--0,7~kg tính theo~\eqref{eq:mmax} với $\mu$ giả định 0,25--0,5, $S = 2$; thử thực với ngón xúc giác: cốc nhựa tổng 0,36~kg giữ được ở lực đặt 4,5--8~N mỗi ngón ($\mu \approx 0{,}4$ ước từ lực đặt ngoại suy, không có hệ số an toàn); hai ngón cứng ở 15~N: cốc 0,5~kg quấn khăn sợi siêu mịn giữ được 5/5 lượt (30--85~s), thành cốc trơn thì tụt & T, Đ & Đạt khi bề mặt đủ ma sát ($\mu \gtrsim 0{,}16$) \\
 Vận tốc thay đổi khe hở & 10--75~mm/s & 6,6--34,8~mm/s tuỳ PWM; 2,66~s cho đoạn 80 $\to$ 3~mm ở PWM 100\% & E & Đạt một phần \\
 Nhận diện trượt, tăng lực & Có & Thử bằng ngón tay: 6/6 và 8/9 thao tác, 0,8--1,0 lần báo sai mỗi phút giữ yên; trên tay gắp, phản ứng 38--121~ms sau tín hiệu báo trượt; đối chứng trên miếng xốp (5 lượt mỗi phương án): A tụt 5/5, C giữ 5/5 ở 1,7--2,2~N, B giữ 5/5 ở 6,2~N; trên cốc nhựa (5 lượt mỗi phương án): A rơi 5/5 ở 4~N, B giữ 5/5 ở 8~N, C giữ 5/5 ở 4,5--6,5~N; cốc dán giấy nhám: A rơi 5/5, C giữ 5/5 ở 4,5--5,5~N; chai kẹp lệch tâm ở 4~N: giữ 5/5, xoay 3--18° rồi dừng; ở 1,6~N chai xoay 90° và có lượt không báo trượt & Đ & Hoạt động ở mức nguyên mẫu; lực thực trên vật chưa đo \\
-Khối lượng & Nhỏ & 222~g (ngón cứng, kể cả OpenRB-150); cấu hình ngón xúc giác chưa cân & Đ & -- \\
+Khối lượng & Nhỏ & 222~g (ngón cứng, kể cả OpenRB-150); 288,5~g với hai ngón xúc giác & Đ & -- \\
 Chi phí & Linh kiện phổ biến, in 3D & Có danh mục và giá linh kiện chính (Bảng~\ref{tab:bom}); chưa đủ số liệu giá vật liệu & C & Chưa đánh giá \\ \midrule
 Sai số lực (bổ sung) & -- & Kiểm chứng độc lập bằng cảm biến lực tại các độ mở có bảng: RMSE 0,58--0,64~N (ngón cứng), 0,51--0,64~N (ngón xúc giác); ở độ mở giữa hai bảng (ngón xúc giác) RMSE 1,07~N; nội suy của bảng ngón cứng chưa thử & Đ & Đạt tại độ mở có bảng; giữa hai bảng sai số khoảng gấp đôi \\
 Độ trễ trượt (bổ sung) & -- & 1,57--2,33~s theo thao tác thử (gồm thời gian người thử); đầu -- cuối 92--171~ms khi tải tăng đột ngột và 162--379~ms khi vặn cốc (mỗi kiểu 3 lượt, quay chậm 240~khung hình/s) & Đ & Đo được \\ \bottomrule
@@ -2881,7 +2881,7 @@ Các thực nghiệm cho thấy: bộ truyền PET-CF giới hạn lực ở 17-
 \label{sec:ketluan}
 Đồ án đặt mục tiêu thiết kế, chế tạo một tay gắp song song hai ngón từ linh kiện phổ biến và chi tiết in 3D, đặt được lực kẹp, giữ được vật khi ngắt điện và nhận diện được dấu hiệu trượt để tăng lực. Các kết quả đã đạt được:
 \begin{itemize}
-  \item \textbf{Thiết kế và chế tạo.} Tay gắp dùng hai cơ cấu hình bình hành và một trục vít dẫn hai bánh vít ($i = 20$) in 3D, động cơ XL430-W250 điều khiển PWM qua OpenRB-150; khối lượng 222~g ở cấu hình ngón cứng. Mô hình động học, lực tĩnh (cân bằng mô-men các khâu và công ảo) và vận tốc cho $F = T_{motor}\,i\,\eta/(2L\cos\alpha)$ và $\dot d = 2\omega L\cos\alpha$.
+  \item \textbf{Thiết kế và chế tạo.} Tay gắp dùng hai cơ cấu hình bình hành và một trục vít dẫn hai bánh vít ($i = 20$) in 3D, động cơ XL430-W250 điều khiển PWM qua OpenRB-150; khối lượng 222~g ở cấu hình ngón cứng và 288,5~g ở cấu hình ngón xúc giác. Mô hình động học, lực tĩnh (cân bằng mô-men các khâu và công ảo) và vận tốc cho $F = T_{motor}\,i\,\eta/(2L\cos\alpha)$ và $\dot d = 2\omega L\cos\alpha$.
   \item \textbf{Điều khiển lực vòng hở và hiệu chuẩn.} Bảng PWM -- lực được lập bằng quy trình hiệu chuẩn tự động tại bốn độ mở (lần 5). Trong điều kiện đo, lực giữ đặt được 1,1--16,8~N, độ lặp giữa ba lượt 0,02--0,35~N; kick start hạ lực nhỏ nhất từ khoảng 7--10~N xuống 1,1--1,3~N. Hiệu suất ước lượng 16--23\%. Quy luật $1/\cos\alpha$ không đủ: ở PWM 200--280 lực lệch dự báo từ $-18\%$ đến $+14\%$ tuỳ độ mở, nên phần mềm nhúng nội suy giữa bốn bảng đo. Kiểm chứng độc lập ngay sau khi hiệu chuẩn lại cho RMSE khoảng 0,6~N tại các độ mở có bảng.
   \item \textbf{Tự hãm.} Lực giữ 1~s sau khi tắt PWM bằng 98--100\% lực ép; sau 10 phút không siết lại còn khoảng 91--94\% (10 và 14~N, ba lượt, ngón cứng và ngón xúc giác).
   \item \textbf{Tải trọng gắp.} Với hai ngón cứng ở lực 15~N mỗi ngón, tay gắp giữ được cốc 0,5~kg quấn khăn sợi siêu mịn ở cả năm lượt (30--85~s, không phải siết lại); với thành cốc trơn, cốc tụt.
