@@ -17,3 +17,6 @@ bao_cao/build/
 *.synctex.gz
 __pycache__/
 *.pyc
+*.log
+*.fls
+*.fdb_latexmk
