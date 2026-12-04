@@ -128,7 +128,7 @@ def phan_tich_tu_dong(d, levels, K0=200.8892):
     out.append('Độ phân giải (1 count) = %.4f g; lấy mẫu ~%.1f Hz' % (1 / K, len(T) / (T[-1] - T[0])))
     txt = '\n'.join(out); print(txt); open(os.path.join(d, 'tom_tat.txt'), 'w').write(txt + '\n')
     try:
-        import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
+        import matplotlib; matplotlib.use('Agg'); matplotlib.rcParams['pdf.fonttype'] = 42; import matplotlib.pyplot as plt
         fig, ax = plt.subplots(1, 2, figsize=(9, 3.6))
         F = [a * G / 1000 for a in m]
         ax[0].plot(F, [b / K * G / 1000 for b in y], 'o', ms=4); ax[0].plot([0, max(F)], [0, max(F)], 'k--', lw=1)
