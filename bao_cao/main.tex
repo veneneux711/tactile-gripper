@@ -1116,26 +1116,29 @@ Hiệu chuẩn & Cảm biến lực 10~kg, mạch HX711 & 1 & Chỉ dùng trên 
   \caption{Trục vít ăn khớp với hai bánh vít, cả ba in bằng PET-CF; mỗi bánh vít in liền với khâu dẫn của một ngón, các khớp quay lắp ổ bi}
   \label{fig:trucvit}
 \end{figure}
-Hình~\ref{fig:gripperthat} là tay gắp sau khi lắp với hai ngón cứng. Khối lượng ở cấu hình này, kể cả bo điều khiển OpenRB-150 và không kể Jetson (đặt ngoài tay gắp), đo bằng cân điện tử, là 222~g, trong đó hai má kẹp cứng nặng 20~g. Hai ngón xúc giác (gồm hộp cảm biến, gel, cửa sổ acrylic, camera, đèn LED và một phần cáp CSI, dây nguồn LED nằm trên cân) cân được 86,5~g, nên ở cấu hình hai ngón xúc giác tay gắp nặng $222 - 20 + 86{,}5 = 288{,}5$~g (tính từ hai lần cân, không cân trực tiếp).
+Hình~\ref{fig:gripperthat} là tay gắp sau khi lắp với hai ngón cứng. Khối lượng ở cấu hình này, kể cả bo điều khiển OpenRB-150 và không kể Jetson (đặt ngoài tay gắp), đo bằng cân điện tử, là 222~g, trong đó hai má kẹp cứng nặng 20~g. Hai ngón xúc giác (gồm hộp cảm biến, gel, cửa sổ acrylic, camera, đèn LED và một phần cáp CSI, dây nguồn LED nằm trên cân) cân được 86,5~g (Hình~\ref{fig:gripperthat}c), nên ở cấu hình hai ngón xúc giác tay gắp nặng $222 - 20 + 86{,}5 = 288{,}5$~g (tính từ hai lần cân, không cân trực tiếp).
 \begin{figure}[H]
   \centering
-  \begin{minipage}{0.56\textwidth}\centering
-  \resizebox{\linewidth}{!}{\begin{tikzpicture}[lab/.style={fill=white, draw=black, text=black, rounded corners=1pt, inner sep=2pt, font=\large}]
-    \node[anchor=south west, inner sep=0] (img) at (0,0) {\includegraphics[width=\linewidth]{gripper_thuc_te.jpg}};
+  \begin{minipage}[b]{0.42\textwidth}\centering
+  \begin{tikzpicture}[lab/.style={fill=white, draw=black, text=black, rounded corners=1pt, inner sep=1.5pt, font=\scriptsize}]
+    \node[anchor=south west, inner sep=0] (img) at (0,0) {\includegraphics[height=4.5cm]{gripper_thuc_te.jpg}};
     \begin{scope}[x={(img.south east)}, y={(img.north west)}]
-      \draw[thick, yellow] (0.28,0.80) -- (0.10,0.90) node[lab, anchor=east] {Má kẹp};
-      \draw[thick, yellow] (0.36,0.62) -- (0.10,0.70) node[lab, anchor=east] {Cơ cấu hình bình hành};
-      \draw[thick, yellow] (0.50,0.47) -- (0.62,0.97) node[lab, anchor=south] {Vỏ hộp truyền động};
-      \draw[thick, yellow] (0.45,0.30) -- (0.10,0.40) node[lab, anchor=east] {Đế (XL430 bên trong)};
-      \draw[thick, yellow] (0.40,0.12) -- (0.10,0.18) node[lab, anchor=east] {OpenRB-150};
-      \draw[thick, yellow] (0.80,0.35) -- (0.92,0.25) node[lab, anchor=west] {Dây 12~V};
+      \draw[thick, yellow] (0.28,0.80) -- (0.04,0.92) node[lab, anchor=west] {Má kẹp};
+      \draw[thick, yellow] (0.36,0.62) -- (0.03,0.76) node[lab, anchor=west] {Cơ cấu hình bình hành};
+      \draw[thick, yellow] (0.50,0.47) -- (0.62,0.90) node[lab, anchor=south] {Vỏ hộp truyền động};
+      \draw[thick, yellow] (0.45,0.30) -- (0.38,0.42) node[lab, anchor=east] {Đế (XL430 bên trong)};
+      \draw[thick, yellow] (0.40,0.12) -- (0.30,0.20) node[lab, anchor=east] {OpenRB-150};
+      \draw[thick, yellow] (0.80,0.35) -- (0.84,0.22) node[lab, anchor=north] {Dây 12~V};
     \end{scope}
-  \end{tikzpicture}}\\ \small (a) Tay gắp sau khi lắp
+  \end{tikzpicture}\\ \small (a) Tay gắp sau khi lắp
   \end{minipage}\hfill
-  \begin{minipage}{0.28\textwidth}\centering
-    \hinhanh{gripper_khoi_luong.jpg}{\linewidth}\\ \small (b) Cân khối lượng
+  \begin{minipage}[b]{0.27\textwidth}\centering
+    \includegraphics[height=4.5cm]{gripper_khoi_luong.jpg}\\ \small (b) Tay gắp, 222,0~g
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.27\textwidth}\centering
+    \includegraphics[height=4.5cm]{ngon_xuc_giac_khoi_luong.jpg}\\ \small (c) Ngón xúc giác, 86,5~g
   \end{minipage}
-  \caption{Tay gắp với hai ngón cứng: (a) các bộ phận chính; (b) tay gắp cùng bo OpenRB-150 trên cân điện tử, 222,0~g}
+  \caption{Tay gắp với hai ngón cứng: (a) các bộ phận chính; (b) tay gắp cùng bo OpenRB-150 trên cân điện tử, 222,0~g; (c) hai ngón xúc giác trên cân điện tử, 86,5~g (một phần cáp CSI và dây nguồn LED nằm trên cân)}
   \label{fig:gripperthat}
 \end{figure}
 
