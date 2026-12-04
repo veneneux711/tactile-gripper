@@ -278,24 +278,22 @@ Bảng~\ref{tab:donggop} tách phần sử dụng giải pháp, thư viện và 
 \begin{tabular}{>{\raggedright}p{2.0cm}>{\raggedright}p{3.9cm}>{\raggedright}p{4.6cm}>{\raggedright\arraybackslash}p{3.2cm}}
 \toprule
 \textbf{Phân hệ} & \textbf{Có sẵn / tham khảo} & \textbf{Sinh viên tự thực hiện} & \textbf{Minh chứng} \\ \midrule
-Cơ khí & Nguyên lý và thông số cơ cấu khâu bản lề (linkage) của Robotiq 2F-85~\cite{robotiq2f85}; hình học răng theo bộ trục vít -- bánh vít Michaud Chailly A1-67, 20:1~\cite{michaudA167}; động cơ XL430-W250, ổ bi & Bố trí một trục vít dẫn hai bánh vít in liền khâu dẫn, vỏ hộp, ngón; mô hình CAD, in 3D, lắp ráp & Mô hình CAD, tay gắp đã lắp (Chương~\ref{sec:chetaoht}) \\
+Cơ khí & Nguyên lý và thông số cơ cấu khâu bản lề (linkage) của Robotiq 2F-85~\cite{robotiq2f85}; hình học răng theo bộ trục vít -- bánh vít Michaud Chailly A1-67, 20:1~\cite{michaudA167}; động cơ XL430-W250, ổ bi & Bố trí một trục vít dẫn hai bánh vít in liền khâu dẫn, vỏ hộp, ngón; mô hình CAD, in 3D, lắp ráp & Mô hình CAD, tay gắp đã lắp (Mục~\ref{sec:cad}, \ref{sec:chetao}) \\
 Mô hình hoá & Công thức hiệu suất trục vít, phương pháp công ảo~\cite{shigley} & Mô hình động học, lực tĩnh, vận tốc của cơ cấu; kiểm tra mô-men động cơ & Chương~\ref{sec:thietke} \\
 Điều khiển lực & Thư viện Dynamixel2Arduino, bo OpenRB-150 & Phần mềm nhúng (firmware): vị trí gốc, điều khiển lực vòng hở (open-loop) theo bốn bảng, kick start, giám sát nhảy răng, bốn chế độ kẹp & \texttt{gripper\_grip.ino}; Chương~\ref{sec:dieukhien} \\
 Hiệu chuẩn & Cảm biến lực 10~kg, mạch HX711 & Quy trình hiệu chuẩn tự động từng điểm, gá đo nhiều độ mở, chương trình xử lý số liệu & \texttt{openrb150\_grip\_\allowbreak calib.ino}, \texttt{log\_and\_fit.py}; Chương~\ref{sec:thucnghiem} \\
 Cảm biến xúc giác & Nguyên lý cảm biến dùng điểm đánh dấu (marker)~\cite{li2023mdm}; camera IMX219, silicone Smooth-On & Thiết kế hộp, khuôn đúc, quy trình đúc nhiều lớp; hiệu chuẩn camera bằng chính lưới điểm đánh dấu & Hai cảm biến hoàn chỉnh; \texttt{calib\_gel\_grid.py} \\
-Phát hiện trượt & OpenCV (phát hiện vùng, Lucas--Kanade, \texttt{calibrateCamera}), GStreamer của Jetson & Thuật toán theo dõi điểm đánh dấu có ID, điểm trượt trên vùng tiếp xúc, bộ chặn ấn, phát hiện mất vật, phối hợp với phần mềm nhúng & \texttt{tactile\_slip\_\allowbreak detection.py}; Chương~\ref{sec:slip} \\ \bottomrule
+Phát hiện trượt & OpenCV (phát hiện vùng, Lucas--Kanade, \texttt{calibrateCamera}), GStreamer của Jetson & Thuật toán theo dõi điểm đánh dấu có ID, điểm trượt trên vùng tiếp xúc, bộ chặn ấn, phát hiện mất vật, phối hợp với phần mềm nhúng & \texttt{tactile\_slip\_\allowbreak detection.py}; Mục~\ref{sec:nguyenlytruot}--\ref{sec:dieuchinhluc} \\ \bottomrule
 \end{tabular}
 \end{table}
 Đồ án không đặt mục tiêu đề xuất phương pháp mới so với các công trình đã công bố; phần đóng góp là tích hợp và kiểm chứng các giải pháp trên một tay gắp tự chế tạo.
 
 \section*{Cấu trúc đồ án}
-Ngoài phần Mở đầu, đồ án gồm bảy chương:
+Ngoài phần Mở đầu, đồ án gồm năm chương:
 \begin{itemize}
   \item Chương~\ref{sec:tongquan}: Tổng quan về tay gắp, cơ cấu và bộ truyền, cách điều khiển lực kẹp, cảm biến xúc giác và các nghiên cứu phát hiện, phản ứng với trượt.
-  \item Chương~\ref{sec:thietke}: Yêu cầu kỹ thuật, mô hình hoá động học, lực tĩnh, vận tốc và tính toán kiểm tra động cơ, bộ truyền.
-  \item Chương~\ref{sec:chetaoht}: Phần cứng, sơ đồ nguồn và tín hiệu, thiết kế, chế tạo tay gắp và cảm biến xúc giác.
-  \item Chương~\ref{sec:dieukhien}: Phương pháp điều khiển lực vòng hở theo bảng, các chế độ kẹp và phương pháp hiệu chuẩn.
-  \item Chương~\ref{sec:slip}: Phương pháp nhận diện dấu hiệu trượt và điều chỉnh lực kẹp theo sự kiện trượt.
+  \item Chương~\ref{sec:thietke}: Yêu cầu kỹ thuật, mô hình hoá động học, lực tĩnh, vận tốc và tính toán kiểm tra động cơ, bộ truyền; phần cứng, sơ đồ nguồn và tín hiệu, thiết kế, chế tạo tay gắp và cảm biến xúc giác.
+  \item Chương~\ref{sec:dieukhien}: Phương pháp điều khiển lực vòng hở theo bảng, các chế độ kẹp và phương pháp hiệu chuẩn; phương pháp nhận diện dấu hiệu trượt và điều chỉnh lực kẹp theo sự kiện trượt.
   \item Chương~\ref{sec:thucnghiem}: Các thực nghiệm (cơ khí, hiệu chuẩn lực, cảm biến xúc giác, chống trượt) và đánh giá so với yêu cầu.
   \item Chương~\ref{sec:ketluanchung}: Kết luận, hạn chế và hướng phát triển.
 \end{itemize}
@@ -505,7 +503,7 @@ Phản hồi trượt & Cảm biến phát hiện trượt (xúc giác, rung, qu
 \end{tabular}
 \end{table}
 
-Động cơ Dynamixel XL430-W250 dùng trong đồ án không có cảm biến dòng điện; theo nhà sản xuất, thanh ghi Present Load là giá trị suy ra từ tín hiệu điều khiển bên trong, không đo bằng cảm biến mô-men~\cite{xl430}. Vì vậy đồ án chọn cách PWM vòng hở theo bảng, trong đó lực ứng với mỗi PWM được lấy từ bảng hiệu chuẩn đo bằng cảm biến lực ở nhiều độ mở thay cho hiệu suất giả định, và bổ sung phản hồi trượt từ cảm biến xúc giác để điều chỉnh lực đặt (Chương~\ref{sec:dieukhien} và~\ref{sec:slip}).
+Động cơ Dynamixel XL430-W250 dùng trong đồ án không có cảm biến dòng điện; theo nhà sản xuất, thanh ghi Present Load là giá trị suy ra từ tín hiệu điều khiển bên trong, không đo bằng cảm biến mô-men~\cite{xl430}. Vì vậy đồ án chọn cách PWM vòng hở theo bảng, trong đó lực ứng với mỗi PWM được lấy từ bảng hiệu chuẩn đo bằng cảm biến lực ở nhiều độ mở thay cho hiệu suất giả định, và bổ sung phản hồi trượt từ cảm biến xúc giác để điều chỉnh lực đặt (Chương~\ref{sec:dieukhien}).
 
 \section{Cảm biến xúc giác}
 \label{sec:tqtactile}
@@ -518,7 +516,7 @@ Phản hồi trượt & Cảm biến phát hiện trượt (xúc giác, rung, qu
 \label{fig:gelsight}
 \end{figure}
 
-Các cảm biến dựa trên camera được biết đến nhiều gồm GelSight, khởi đầu từ cảm biến ``retrographic'' của Johnson và Adelson~\cite{johnson2009} và được phát triển thành cảm biến cho robot~\cite{gelsight} (Hình~\ref{fig:gelsight}), dùng màng phản quang và chiếu sáng nhiều màu để tái tạo hình dạng bề mặt tiếp xúc; TacTip~\cite{wardcherrier2018} (Hình~\ref{fig:tactip}), dùng các chốt có đầu đánh dấu ở mặt trong của một lớp vỏ mềm in 3D; và DIGIT~\cite{lambeta2020}, một thiết kế nhỏ gọn theo nguyên lý của GelSight, dùng cho thao tác trong lòng bàn tay robot. Họ TacTip cho thấy cùng một nguyên lý có thể làm thành nhiều hình dạng khác nhau và gắn lên tay gắp hai ngón (Hình~\ref{fig:tactip}b). Một nhóm đơn giản hơn dùng các chấm điểm đánh dấu trong lớp đàn hồi và suy ra trường biến dạng từ dịch chuyển của điểm đánh dấu, với các biến thể được tổng hợp trong~\cite{li2023mdm} (marker displacement method). Hình~\ref{fig:sosanhcambien} vẽ lại sơ đồ cấu tạo của bốn loại theo mô tả trong các công trình trên. Đồ án chọn nhóm điểm đánh dấu vì nhiệm vụ chỉ là nhận diện dấu hiệu trượt, việc này cần trường dịch chuyển chứ không cần tái tạo hình dạng, và cảm biến có thể đúc bằng khuôn in 3D (Chương~\ref{sec:chetaoht}).
+Các cảm biến dựa trên camera được biết đến nhiều gồm GelSight, khởi đầu từ cảm biến ``retrographic'' của Johnson và Adelson~\cite{johnson2009} và được phát triển thành cảm biến cho robot~\cite{gelsight} (Hình~\ref{fig:gelsight}), dùng màng phản quang và chiếu sáng nhiều màu để tái tạo hình dạng bề mặt tiếp xúc; TacTip~\cite{wardcherrier2018} (Hình~\ref{fig:tactip}), dùng các chốt có đầu đánh dấu ở mặt trong của một lớp vỏ mềm in 3D; và DIGIT~\cite{lambeta2020}, một thiết kế nhỏ gọn theo nguyên lý của GelSight, dùng cho thao tác trong lòng bàn tay robot. Họ TacTip cho thấy cùng một nguyên lý có thể làm thành nhiều hình dạng khác nhau và gắn lên tay gắp hai ngón (Hình~\ref{fig:tactip}b). Một nhóm đơn giản hơn dùng các chấm điểm đánh dấu trong lớp đàn hồi và suy ra trường biến dạng từ dịch chuyển của điểm đánh dấu, với các biến thể được tổng hợp trong~\cite{li2023mdm} (marker displacement method). Hình~\ref{fig:sosanhcambien} vẽ lại sơ đồ cấu tạo của bốn loại theo mô tả trong các công trình trên. Đồ án chọn nhóm điểm đánh dấu vì nhiệm vụ chỉ là nhận diện dấu hiệu trượt, việc này cần trường dịch chuyển chứ không cần tái tạo hình dạng, và cảm biến có thể đúc bằng khuôn in 3D (Mục~\ref{sec:tactilehw}).
 
 \begin{figure}[H]
 \centering
@@ -611,7 +609,7 @@ Muthusamy và cộng sự đặt một camera sự kiện (event camera) sau m�
 \label{fig:eventslip}
 \end{figure}
 
-Hai nghiên cứu trên có chung một ý: bắt đầu kẹp với lực nhỏ, phù hợp với vật nhẹ và dễ vỡ, rồi chỉ tăng lực khi cảm biến cho biết vật đang trượt. Đồ án áp dụng ý tưởng đó cho tay gắp một bậc tự do: chương trình phát hiện trượt từ trường dịch chuyển điểm đánh dấu trên cảm biến xúc giác, và mỗi lần báo trượt, phần mềm nhúng tăng lực đặt thêm một nấc (Chương~\ref{sec:dieukhien} và~\ref{sec:slip}).
+Hai nghiên cứu trên có chung một ý: bắt đầu kẹp với lực nhỏ, phù hợp với vật nhẹ và dễ vỡ, rồi chỉ tăng lực khi cảm biến cho biết vật đang trượt. Đồ án áp dụng ý tưởng đó cho tay gắp một bậc tự do: chương trình phát hiện trượt từ trường dịch chuyển điểm đánh dấu trên cảm biến xúc giác, và mỗi lần báo trượt, phần mềm nhúng tăng lực đặt thêm một nấc (Chương~\ref{sec:dieukhien}).
 
 \section{Định hướng của đồ án}
 \label{sec:dinhhuong}
@@ -639,24 +637,24 @@ Từ các phân tích trên, đồ án chọn tay gắp điện hai ngón song s
   \draw[->] (obj) -- node[right]{biến dạng gel} (ts);
   \draw[->] (ts) -- node[above]{ảnh} (jet);
   \draw[->, thick] (jet.north) -- ++(0,0.5) -| node[pos=0, above right]{báo trượt: tăng $F^{*}$ thêm 0,5~N} ([xshift=6mm]fw.south);
-  \node[tag, anchor=south east] at (mech.north east) {Chương~\ref*{sec:thietke}, \ref*{sec:chetaoht}};
+  \node[tag, anchor=south east] at (mech.north east) {Chương~\ref*{sec:thietke}};
   \node[tag, anchor=south east] at (fw.north east) {Chương~\ref*{sec:dieukhien}};
   \node[tag, anchor=south east] at (tab.north east) {Chương~\ref*{sec:dieukhien}, \ref*{sec:thucnghiem}};
-  \node[tag, anchor=south east] at (ts.north east) {Chương~\ref*{sec:chetaoht}, \ref*{sec:slip}};
+  \node[tag, anchor=south east] at (ts.north east) {Chương~\ref*{sec:thietke}, \ref*{sec:dieukhien}};
 \end{tikzpicture}}
 \caption{Tổng thể hệ thống của đồ án và chương trình bày từng phần: lực kẹp được đặt vòng hở theo bảng hiệu chuẩn; cảm biến xúc giác tạo thêm vòng phản hồi theo sự kiện trượt}
 \label{fig:tongthe}
 \end{figure}
 
-Các chương sau đi theo sơ đồ này. Chương~\ref{sec:thietke} lập yêu cầu kỹ thuật và mô hình hoá cơ cấu, cho thấy công thức lực kẹp lý thuyết phụ thuộc vào hiệu suất bộ truyền, một đại lượng khó biết trước với chi tiết in 3D. Chương~\ref{sec:chetaoht} trình bày phần cứng, chế tạo tay gắp và cảm biến xúc giác. Chương~\ref{sec:dieukhien} vì vậy lấy lực ứng với mỗi PWM từ bảng đo, quan hệ hình học của mô hình dùng để quy đổi giữa các độ mở, và trình bày phương pháp hiệu chuẩn để lập các bảng đó. Bảng cho đúng lực yêu cầu khi đã biết vật cần bao nhiêu lực; Chương~\ref{sec:slip} xử lý trường hợp chưa biết bằng cảm biến xúc giác. Chương~\ref{sec:thucnghiem} trình bày các thực nghiệm và đối chiếu với yêu cầu, Chương~\ref{sec:ketluanchung} kết luận.
+Các chương sau đi theo sơ đồ này. Chương~\ref{sec:thietke} lập yêu cầu kỹ thuật và mô hình hoá cơ cấu, cho thấy công thức lực kẹp lý thuyết phụ thuộc vào hiệu suất bộ truyền, một đại lượng khó biết trước với chi tiết in 3D, rồi trình bày phần cứng, chế tạo tay gắp và cảm biến xúc giác. Chương~\ref{sec:dieukhien} vì vậy lấy lực ứng với mỗi PWM từ bảng đo, quan hệ hình học của mô hình dùng để quy đổi giữa các độ mở, và trình bày phương pháp hiệu chuẩn để lập các bảng đó. Bảng cho đúng lực yêu cầu khi đã biết vật cần bao nhiêu lực; trường hợp chưa biết được xử lý bằng cảm biến xúc giác ở nửa sau của Chương~\ref{sec:dieukhien}. Chương~\ref{sec:thucnghiem} trình bày các thực nghiệm và đối chiếu với yêu cầu, Chương~\ref{sec:ketluanchung} kết luận.
 
 \ketluanchuong
 Tay gắp rất đa dạng về nguồn dẫn động, cách giữ vật và số ngón; với vật có hai mặt đối diện và cần đặt lực theo từng vật, tay gắp điện hai ngón song song là lựa chọn phù hợp. Cơ cấu bản lề hình bình hành dễ chế tạo bằng in 3D, bộ truyền trục vít -- bánh vít tự hãm cho phép giữ vật khi ngắt điện, đổi lại hiệu suất thấp. Vì động cơ không có cảm biến dòng điện và hiệu suất bộ truyền khó mô hình hoá chính xác, lực kẹp được điều khiển theo bảng hiệu chuẩn đo bằng cảm biến lực. Các nghiên cứu về phát hiện trượt cho thấy có thể bắt đầu kẹp với lực nhỏ rồi tăng lực khi vật trượt; đồ án làm điều này bằng một cảm biến xúc giác dựa trên camera với lưới điểm đánh dấu.
 
 % =====================================================================
-\chapter{Mô hình hoá và tính toán thiết kế tay gắp}
+\chapter{Mô hình hoá, thiết kế và chế tạo hệ thống}
 \label{sec:thietke}
-Chương~\ref{sec:tongquan} đã chọn hướng tay gắp hai ngón song song dùng cơ cấu hình bình hành và bộ truyền trục vít -- bánh vít tự hãm. Chương này lập bảng yêu cầu kỹ thuật (Mục~\ref{sec:thongso}), mô hình hoá động học cơ cấu và bộ truyền (Mục~\ref{sec:mohinh}, \ref{sec:truyen}), giải bài toán lực tĩnh và vận tốc (Mục~\ref{sec:tinhtoan}, \ref{sec:vantoc}), rồi kiểm tra mô-men động cơ cần thiết và tải trên bộ truyền (Mục~\ref{sec:kiemtradongco}, \ref{sec:taitruyen}). Kết quả đo dùng để đối chiếu với mô hình được trình bày ở Chương~\ref{sec:thucnghiem}.
+Chương~\ref{sec:tongquan} đã chọn hướng tay gắp hai ngón song song dùng cơ cấu hình bình hành và bộ truyền trục vít -- bánh vít tự hãm. Chương này lập bảng yêu cầu kỹ thuật (Mục~\ref{sec:thongso}), mô hình hoá động học cơ cấu và bộ truyền (Mục~\ref{sec:mohinh}, \ref{sec:truyen}), giải bài toán lực tĩnh và vận tốc (Mục~\ref{sec:tinhtoan}, \ref{sec:vantoc}), kiểm tra mô-men động cơ cần thiết và tải trên bộ truyền (Mục~\ref{sec:kiemtradongco}, \ref{sec:taitruyen}); sau đó trình bày phần cứng và cách nối nguồn, tín hiệu (Mục~\ref{sec:phancung}), thiết kế và chế tạo tay gắp (Mục~\ref{sec:cad}, \ref{sec:chetao}), cấu tạo, chế tạo cảm biến xúc giác cùng hệ thống thu ảnh (Mục~\ref{sec:tactilehw}) và phiên bản trước của cảm biến (Mục~\ref{sec:bantruoc}). Kết quả đo dùng để đối chiếu với mô hình được trình bày ở Chương~\ref{sec:thucnghiem}.
 
 \section{Yêu cầu kỹ thuật}
 \label{sec:thongso}
@@ -941,14 +939,8 @@ Mô-men 1,12--1,29~N\,m mỗi bánh vít bằng khoảng 19--22\% mô-men lớn 
 
 Các nhận định định tính: răng nhựa in FDM yếu nhất tại chân răng; nhựa mòn nhanh khi trượt khô trên nhau. Với bánh răng trụ in FDM bằng PLA, ABS và PETG ăn khớp với bánh răng thép, Tunalioglu và Agca tính độ mòn theo mô hình Archard và đo khối lượng mất đi trên máy thử mòn: mòn lớn nhất ở chân răng của bánh dẫn tại chỗ vào khớp, gần bằng không ở tâm ăn khớp; PETG mòn ít hơn ABS khoảng 30\% và ít hơn PLA khoảng 40\%, tuổi thọ dài hơn PLA 22\%~\cite{tunalioglu2022}. Nghiên cứu này không xét trục vít -- bánh vít và PET-CF, nên chỉ dùng để giải thích định tính vị trí mòn và ảnh hưởng của vật liệu. Giới hạn chịu tải của bộ truyền vì vậy được xác định bằng thực nghiệm (Mục~\ref{sec:truot}): lực bão hoà 17--23~N và giảm sau mỗi lần nhảy răng.
 
-\ketluanchuong
-Mỗi ngón là một cơ cấu hình bình hành một bậc tự do; toàn hệ hai ngón và trục vít cũng có một bậc tự do. Độ mở hình học $D = 2L\sin\alpha$, khe hở thực $d = D - D_0$, hai mặt ngón chạm nhau tại $\alpha_0 = \arcsin(D_0/2L)$; má kẹp đi theo cung tròn nên dịch theo phương vuông góc tới khoảng 22~mm trên toàn hành trình và 0,2--0,7~mm cho mỗi milimét siết thêm. Phân tích lực tĩnh bằng cân bằng mô-men các khâu và công ảo cho $T_j = FL\cos\alpha$ mỗi ngón và $F = T_{motor}\,i\,\eta/(2L\cos\alpha)$. Mô-men cần cho 20~N nằm trong mô-men kẹt của XL430, nhưng đòi hỏi PWM ở vùng mà bộ truyền in 3D đã trượt, nên lực lớn nhất bị giới hạn bởi bộ truyền; tính tự hãm và giới hạn bền được kiểm chứng bằng thực nghiệm ở Chương~\ref{sec:thucnghiem}, hệ số an toàn của răng cần thêm độ bền uốn của PET-CF in theo hướng in.
+% ---------------------------------------------------------------------
 
-
-% =====================================================================
-\chapter{Thiết kế, chế tạo và tích hợp hệ thống}
-\label{sec:chetaoht}
-Chương này trình bày phần cứng và cách nối nguồn, tín hiệu (Mục~\ref{sec:phancung}), thiết kế và chế tạo tay gắp (Mục~\ref{sec:cad}, \ref{sec:chetao}), và cấu tạo, chế tạo cảm biến xúc giác cùng hệ thống thu ảnh (Mục~\ref{sec:tactilehw}).
 
 
 \section{Phần cứng}
@@ -1052,7 +1044,7 @@ Hình~\ref{fig:banvelap} là bản vẽ lắp xuất từ mô hình CAD, gồm h
 \begin{figure}[htbp]
   \centering
   \begin{minipage}{\textwidth}\centering
-    \includegraphics[width=0.72\textwidth]{ban_ve_banh_vit.png}\\ \small (a) Khâu dẫn $OA$ in liền bánh vít 20 răng: bán kính đỉnh răng 17,2~mm, chân răng 14,2~mm, chiều dày 12~mm; lỗ ổ bi $\varnothing 6$~mm
+    \includegraphics[width=0.62\textwidth]{ban_ve_banh_vit.png}\\ \small (a) Khâu dẫn $OA$ in liền bánh vít 20 răng: bán kính đỉnh răng 17,2~mm, chân răng 14,2~mm, chiều dày 12~mm; lỗ ổ bi $\varnothing 6$~mm
   \end{minipage}\par\medskip
   \begin{minipage}{0.56\textwidth}\centering
     \includegraphics[width=\linewidth]{ban_ve_truc_vit.png}\\ \small (b) Trục vít một mối và khớp nối: đường kính ngoài 22,9~mm (R11,45)
@@ -1061,7 +1053,7 @@ Hình~\ref{fig:banvelap} là bản vẽ lắp xuất từ mô hình CAD, gồm h
     \includegraphics[width=\linewidth]{ban_ve_ma_kep.png}\\ \small (c) Má kẹp cứng: $40 \times 35$~mm, hai lỗ bắt vít $\varnothing 3{,}2$~mm
   \end{minipage}\par\medskip
   \begin{minipage}{0.62\textwidth}\centering
-    \includegraphics[width=0.62\linewidth]{ban_ve_de_ga_dong_co.png}\\ \small (d) Đế liền gá động cơ: đế $\varnothing 100$~mm dày 5~mm, lỗ giữa $\varnothing 22$~mm, bốn lỗ $\varnothing 3$~mm; gá động cơ cao 36~mm dưới đế, hai thành cách nhau 36~mm, lỗ bắt vít $\varnothing 3$~mm
+    \includegraphics[width=0.55\linewidth]{ban_ve_de_ga_dong_co.png}\\ \small (d) Đế liền gá động cơ: đế $\varnothing 100$~mm dày 5~mm, lỗ giữa $\varnothing 22$~mm, bốn lỗ $\varnothing 3$~mm; gá động cơ cao 36~mm dưới đế, hai thành cách nhau 36~mm, lỗ bắt vít $\varnothing 3$~mm
   \end{minipage}
   \caption{Bản vẽ chi tiết của các chi tiết chịu lực chính và đế (kích thước bằng mm, xuất từ mô hình CAD)}
   \label{fig:banvechitiet}
@@ -1361,12 +1353,14 @@ So với phiên bản đó, phiên bản hiện tại thay đổi:
 \end{itemize}
 
 \ketluanchuong
+Mỗi ngón là một cơ cấu hình bình hành một bậc tự do; toàn hệ hai ngón và trục vít cũng có một bậc tự do. Độ mở hình học $D = 2L\sin\alpha$, khe hở thực $d = D - D_0$, hai mặt ngón chạm nhau tại $\alpha_0 = \arcsin(D_0/2L)$; má kẹp đi theo cung tròn nên dịch theo phương vuông góc tới khoảng 22~mm trên toàn hành trình và 0,2--0,7~mm cho mỗi milimét siết thêm. Phân tích lực tĩnh bằng cân bằng mô-men các khâu và công ảo cho $T_j = FL\cos\alpha$ mỗi ngón và $F = T_{motor}\,i\,\eta/(2L\cos\alpha)$. Mô-men cần cho 20~N nằm trong mô-men kẹt của XL430, nhưng đòi hỏi PWM ở vùng mà bộ truyền in 3D đã trượt, nên lực lớn nhất bị giới hạn bởi bộ truyền; tính tự hãm và giới hạn bền được kiểm chứng bằng thực nghiệm ở Chương~\ref{sec:thucnghiem}, hệ số an toàn của răng cần thêm độ bền uốn của PET-CF in theo hướng in.
+
 Tay gắp gồm động cơ XL430-W250 điều khiển PWM qua OpenRB-150, bộ truyền trục vít -- bánh vít in bằng PET-CF và hai cơ cấu hình bình hành in bằng PLA; ở cấu hình ngón cứng, kể cả bo điều khiển, tay gắp nặng 222~g. Nguồn động cơ 12~V tách riêng khỏi nguồn của Jetson, GND nối chung qua USB; dừng khẩn hiện được thực hiện bằng phần mềm. Cảm biến xúc giác gồm gel silicone nhiều lớp có lưới $13\times 13$ điểm đánh dấu bước 3~mm dán liền với cửa sổ acrylic, đèn LED COB và camera IMX219 đặt cách gel 27~mm; ảnh được nén JPEG bằng phần cứng và phát qua TCP nội bộ trên Jetson. Bản vẽ, thông số in và danh mục linh kiện ở Mục~\ref{sec:cad} và~\ref{sec:chetao}, giá các linh kiện chính ở Bảng~\ref{tab:bom}; ở cấu hình ngón xúc giác tay gắp nặng 288,5~g.
 
 % =====================================================================
-\chapter{Phương pháp điều khiển lực kẹp và hiệu chuẩn}
+\chapter{Điều khiển lực kẹp và phát hiện trượt}
 \label{sec:dieukhien}
-Tay gắp ở Chương~\ref{sec:thietke} và~\ref{sec:chetaoht} chỉ có một đại lượng điều khiển là PWM của động cơ, trong khi người dùng cần đặt lực kẹp. Chương này trình bày phương pháp: cấu trúc điều khiển cho hai cấu hình má kẹp, lý do điều khiển vòng hở, thuật toán của phần mềm nhúng, các chế độ kẹp (Mục~\ref{sec:cautrucdk}--\ref{sec:chedo}), và phương pháp hiệu chuẩn dùng để lập các bảng PWM -- lực (Mục~\ref{sec:hieuchuan}--\ref{sec:dokiem}). Kết quả đo được trình bày ở Chương~\ref{sec:thucnghiem}.
+Tay gắp ở Chương~\ref{sec:thietke} chỉ có một đại lượng điều khiển là PWM của động cơ, trong khi người dùng cần đặt lực kẹp. Chương này trình bày phương pháp: cấu trúc điều khiển cho hai cấu hình má kẹp, lý do điều khiển vòng hở, thuật toán của phần mềm nhúng, các chế độ kẹp (Mục~\ref{sec:cautrucdk}--\ref{sec:chedo}), phương pháp hiệu chuẩn dùng để lập các bảng PWM -- lực (Mục~\ref{sec:hieuchuan}--\ref{sec:dokiem}); sau đó trình bày phương pháp nhận diện dấu hiệu trượt bằng cảm biến xúc giác và cách dùng tín hiệu đó để điều chỉnh lực kẹp: nguyên lý và cơ học tiếp xúc (Mục~\ref{sec:nguyenlytruot}), hiệu chuẩn camera (Mục~\ref{sec:calibcam}), xử lý ảnh và thuật toán (Mục~\ref{sec:xulyanh}, \ref{sec:slipalgo}), cơ sở chọn tham số (Mục~\ref{sec:cosothamso}), phối hợp với phần mềm nhúng (Mục~\ref{sec:slipsession}) và điều chỉnh lực kẹp theo sự kiện trượt (Mục~\ref{sec:dieuchinhluc}). Vật có thể trượt ngay sau khi kẹp, vì khối lượng và hệ số ma sát của vật thường không biết chính xác nên lực yêu cầu bị đặt thấp; vật cũng có thể bắt đầu trượt sau một thời gian giữ, khi lực giữ giảm dần do từ biến của bộ truyền nhựa và lớp silicone. Kết quả đo được trình bày ở Chương~\ref{sec:thucnghiem}.
 
 
 \section{Cấu trúc điều khiển}
@@ -1374,7 +1368,7 @@ Tay gắp ở Chương~\ref{sec:thietke} và~\ref{sec:chetaoht} chỉ có một 
 Tay gắp có hai cấu hình má kẹp, dùng chung cơ cấu, động cơ và phần mềm nhúng (Hình~\ref{fig:sodokhoi}):
 \begin{itemize}
   \item \textbf{Hai ngón cứng} (chế độ \texttt{W}, \texttt{G}, \texttt{F} ở Mục~\ref{sec:chedo}). Lực kẹp được điều khiển vòng hở theo bảng hiệu chuẩn: từ lực yêu cầu $F^{*}$ tại độ mở $D$, phần mềm nhúng tìm PWM cho lực giữ dự kiến bằng $F^{*}$, rồi đặt PWM cố định trong thời gian ép và tắt. Encoder chỉ làm nhiệm vụ giám sát: về vị trí gốc, đo độ mở, phát hiện nhảy răng và báo vật biến dạng hoặc trượt; khi encoder thấy ngón lùi ra, phần mềm nhúng siết lại ở lực đặt; ngoài ra phần mềm nhúng siết lại định kỳ mỗi 2~phút, tối đa 3 lần cho một lần giữ, để bù một phần lực tụt do từ biến. Các bảng hiệu chuẩn lực ở Chương~\ref{sec:thucnghiem} được đo ở cấu hình này.
-  \item \textbf{Hai ngón cảm biến xúc giác} (chế độ \texttt{C}). Cả hai má kẹp được thay bằng cảm biến xúc giác, mỗi ngón một camera. Lực ban đầu do người dùng nhập và vẫn được đặt vòng hở như trên. Cảm biến xúc giác cùng chương trình phát hiện trượt trên Jetson (Chương~\ref{sec:slip}) tạo thêm một vòng phản hồi ngoài theo sự kiện trượt: mỗi lần chương trình báo trượt, $F^{*}$ tăng một nấc 0,5~N và phần mềm nhúng siết lại. Vòng này chỉ biết vật có đang trượt hay không, không đo lực và chỉ tăng lực, nên đây là điều chỉnh lực kẹp theo trượt chứ không phải vòng kín lực: lực trên vật được tính từ bảng hiệu chuẩn như ở cấu hình hai ngón cứng. Cấu hình này không siết định kỳ và có thêm các điều kiện fail safe (Mục~\ref{sec:chedo}).
+  \item \textbf{Hai ngón cảm biến xúc giác} (chế độ \texttt{C}). Cả hai má kẹp được thay bằng cảm biến xúc giác, mỗi ngón một camera. Lực ban đầu do người dùng nhập và vẫn được đặt vòng hở như trên. Cảm biến xúc giác cùng chương trình phát hiện trượt trên Jetson (Mục~\ref{sec:nguyenlytruot}--\ref{sec:dieuchinhluc}) tạo thêm một vòng phản hồi ngoài theo sự kiện trượt: mỗi lần chương trình báo trượt, $F^{*}$ tăng một nấc 0,5~N và phần mềm nhúng siết lại. Vòng này chỉ biết vật có đang trượt hay không, không đo lực và chỉ tăng lực, nên đây là điều chỉnh lực kẹp theo trượt chứ không phải vòng kín lực: lực trên vật được tính từ bảng hiệu chuẩn như ở cấu hình hai ngón cứng. Cấu hình này không siết định kỳ và có thêm các điều kiện fail safe (Mục~\ref{sec:chedo}).
 \end{itemize}
 
 Ở cả hai cấu hình, cảm biến lực chỉ dùng khi hiệu chuẩn, không có trên tay gắp khi vận hành; vì vậy không cấu hình nào là điều khiển lực vòng kín. Cần phân biệt ba đại lượng lực: \emph{lực yêu cầu} $F^{*}$ do người dùng nhập (hoặc do chế độ C tăng dần); \emph{lực ép} $F_{ep}$ khi động cơ đang được cấp PWM; và \emph{lực giữ} $F_{giu}$ mà bộ truyền tự hãm còn giữ sau khi tắt PWM. Bảng hiệu chuẩn lưu lực giữ đo 1~s sau khi tắt PWM, nên phần mềm nhúng chọn PWM sao cho lực giữ dự kiến bằng $F^{*}$; ở vùng PWM sử dụng, lực giữ bằng 98--100\% lực ép (Mục~\ref{sec:tuhamkq}).
@@ -1457,7 +1451,7 @@ Trong một lần hiệu chuẩn, độ lệch giữa ba lượt đo là 0,02--0
 
 Vòng phản hồi trượt của chế độ \texttt{C} không gặp ba vấn đề trên. Tín hiệu phản hồi là chuyển động của điểm đánh dấu do camera đo độc lập với động cơ, không phải Present Load; khi phát hiện trượt phần mềm nhúng chỉ tăng lực đặt, còn mỗi lần siết vẫn là thao tác vòng hở như lúc hiệu chuẩn (ép ở PWM cố định rồi tắt), với PWM vẫn bị giới hạn ở 280. Ở chế độ này, việc bù từ biến cũng do vòng phản hồi trượt đảm nhận: lực tụt tới mức vật bắt đầu trượt thì cảm biến báo và phần mềm nhúng siết lại.
 
-\section{Thuật toán}
+\section{Thuật toán của phần mềm nhúng}
 \label{sec:thuattoanfw}
 Phần mềm nhúng trên OpenRB-150 nhận lệnh qua Serial (115\,200~baud) và hoạt động theo ba trạng thái: chưa về vị trí gốc, idle, đang giữ vật. Khi khởi động, phần mềm nhúng hỏi bộ má kẹp đang lắp (lệnh \texttt{M1}: hai ngón cứng, \texttt{M2}: hai ngón xúc giác) rồi mới về vị trí gốc, vì hai bộ có offset $D_0$ khác nhau; không có giá trị mặc định để tránh về vị trí gốc sai offset. Khi đang chạy, bộ má kẹp cũng được đổi bằng \texttt{M1} hoặc \texttt{M2}.
 \begin{enumerate}[leftmargin=*]
@@ -1482,7 +1476,7 @@ Phần mềm nhúng trên OpenRB-150 nhận lệnh qua Serial (115\,200~baud) v�
   \end{enumerate}
   \item \textbf{Giữ vật}, kiểm tra liên tục trong main loop:
   \begin{itemize}
-    \item Chỉ ở chế độ \texttt{C}: cảm biến xúc giác báo trượt, do lực đặt ban đầu không đủ hoặc do lực giữ giảm vì từ biến (Chương~\ref{sec:slip}): tăng $F^{*}$ thêm 0,5~N (không vượt lực lớn nhất kẹp được tại $D$ hiện tại) và siết lại 0,6~s theo~\eqref{eq:pwmcmd}.
+    \item Chỉ ở chế độ \texttt{C}: cảm biến xúc giác báo trượt, do lực đặt ban đầu không đủ hoặc do lực giữ giảm vì từ biến (Mục~\ref{sec:nguyenlytruot}--\ref{sec:dieuchinhluc}): tăng $F^{*}$ thêm 0,5~N (không vượt lực lớn nhất kẹp được tại $D$ hiện tại) và siết lại 0,6~s theo~\eqref{eq:pwmcmd}.
     \item Encoder cho thấy ngón đóng thêm quá 0,03 vòng ($\approx 1$~mm): cảnh báo vật biến dạng hoặc trượt.
     \item Mỗi 5~s: nếu encoder thấy ngón đã lùi ra quá 0,02~vòng so với lúc giữ, siết lại 0,6~s ở cùng $F^{*}$. Ngoài ra, mỗi 2~phút siết lại 0,6~s ở cùng $F^{*}$, tối đa 3 lần cho một lần giữ, vì mỗi lần siết ở cùng PWM đẩy ngón vào thêm một chút và lực tăng dần (Mục~\ref{sec:tuhamkq}). Cả hai kiểu siết lại có thể tắt bằng lệnh \texttt{K~0}. Chế độ 4 (Mục~\ref{sec:chedo}) không dùng bước này.
   \end{itemize}
@@ -1546,7 +1540,7 @@ Trên nền các thao tác cơ bản trên, phần mềm nhúng cung cấp bốn
   \item \textbf{Đo bề rộng vật} (lệnh \texttt{W}): tiến vào ở PWM nhỏ nhất mà động cơ tự khởi động được (160, lực chạm 6,7--9,7~N theo bảng hiệu chuẩn, tuỳ độ mở) tới khi chạm, đọc khe hở giữa hai ngón từ encoder, in ra \texttt{WIDTH,<mm>}, rồi bứt bộ truyền và mở nhanh về vị trí trước khi đo. Dùng để nhận dạng vật trước khi kẹp. Chế độ này không dùng kick start ở PWM thấp vì chưa biết vật ở đâu, nên không phân biệt được động cơ dừng vì chạm vật hay vì kẹt ma sát; do đó không phù hợp với vật vỡ dưới khoảng 7--10~N.
   \item \textbf{Kẹp vật chưa biết kích cỡ} (lệnh \texttt{G <N> [mm]}): tiến vào ở PWM tiếp cận cho tới khi chạm, đo bề rộng tại chỗ, tính PWM theo~\eqref{eq:pwmcmd} và ép (các bước 3a--3d). Toàn bộ hành trình tiến vào đi ở PWM tiếp cận (6--10~mm/s), chậm nhưng an toàn vì lực chạm luôn bằng lực tiếp cận trong bảng hiệu chuẩn. Với lực yêu cầu ứng với PWM dưới 160, chế độ này vẫn chạy nhưng có rủi ro động cơ dừng trước khi chạm, và phần mềm nhúng sẽ in cảnh báo.
   \item \textbf{Kẹp vật đã biết kích cỡ} (lệnh \texttt{F <N> <mm>}): chạy nhanh theo~\eqref{eq:pwmspeed} ở $v^{*} = 34$~mm/s tới khe hở bằng bề rộng vật cộng 5~mm, dừng, rồi thực hiện chế độ 2 cho 5~mm cuối. Lực chạm vật không đổi so với chế độ 2. Vì bề rộng vật đã biết, đây là chế độ dùng được cho lực dưới 10~N: tiến vào ở PWM thấp bằng kick start, và kick lại nếu động cơ dừng sớm (bước 3a). Bề rộng có thể lấy từ chế độ 1 hoặc từ hệ thống thị giác bên ngoài. Ngoài ra, phần mềm nhúng dùng bề rộng khai báo để kiểm tra thêm hai điều kiện và nhả vật nếu sai. Nếu lúc chạy nhanh hai ngón bị chặn khi khe hở còn lớn hơn bề rộng khai báo cộng 5~mm thì vật lớn hơn khai báo hoặc đặt lệch (báo \texttt{VAT QUA KICH CO}). Lúc tiến vào, hai ngón chỉ được đóng tới khe hở bằng 50\% bề rộng khai báo; tới đó mà chưa chạm vật thì giữa hai ngón không có vật (báo \texttt{CHUA GAP DUOC VAT}), ví dụ khai báo vật 40~mm thì phần mềm nhúng dừng và báo ở khe hở 20~mm thay vì đóng tiếp tới khi hai ngón chạm nhau. Kẹp xong mà bề rộng đo được không quá 50\% bề rộng khai báo, do vật bị bóp hoặc trượt ra lúc ép, cũng được xử lý như vậy. Ở mọi trường hợp trên phần mềm nhúng mở hết hai ngón. Điều kiện này cần riêng cho ngón xúc giác: khi không có vật, hai mặt gel ép vào nhau vẫn để lại khe hở đo được khoảng 2~mm, nên ngưỡng ``hai ngón chạm nhau'' 2~mm dùng cho chế độ 2 không nhận ra; ở PWM thấp, đóng tới lúc chạm nhau còn mất khoảng 12~s.
-  \item \textbf{Kẹp có sửa sai bằng cảm biến xúc giác} (lệnh \texttt{C <N> <mm>}): kẹp giống chế độ 3 với lực và bề rộng vật do người dùng nhập, sau đó chương trình phát hiện trượt trên Jetson (Chương~\ref{sec:slip}) giám sát vật trong lúc giữ; mỗi lần chương trình báo trượt, phần mềm nhúng tăng lực một nấc 0,5~N và siết lại (bước 4). Lực ban đầu không thể để phần mềm nhúng tự dò, vì khi vật còn nằm yên trên bàn thì không có ngoại lực kéo vật so với má kẹp, lưới điểm đánh dấu đứng yên và cảm biến không có gì để báo; trượt chỉ xuất hiện khi vật bị nhấc lên, kéo hoặc vặn. Vì vậy người dùng đặt lực ban đầu theo ước lượng khối lượng vật, còn cảm biến sửa sai khi lực đó không đủ. Chế độ này không siết lại theo chu kỳ thời gian: mỗi lần siết, chương trình xử lý ảnh phải bỏ qua khoảng 1,1~s (0,6~s siết và 0,5~s chờ gel ổn định) rồi đặt lại mốc tích luỹ, nên với chu kỳ 5~s cảm biến bị mù khoảng 22\% thời gian giữ vật và trượt chậm dễ bị bỏ sót. Creep vẫn được bù: khi lực giữ giảm tới mức vật bắt đầu trượt thì cảm biến báo và phần mềm nhúng siết lại. Chế độ 4 có thêm hai điều kiện fail safe: (a) khi siết lại sau báo trượt mà động cơ quay quá 0,4 vòng, phần mềm nhúng đóng tiếp ở PWM 160; nếu hai ngón đi tới khe hở dưới 2~mm thì vật đã tuột khỏi tay gắp, còn nếu động cơ dừng sớm thì vẫn còn vật và lỗi được xử lý như nhảy răng (bước 3c); (b) lực đặt đã bằng lực lớn nhất kẹp được tại độ mở hiện tại mà vẫn báo trượt, tức vật quá nặng hoặc quá trơn so với dải lực. Ở cả hai trường hợp phần mềm nhúng thoát chế độ 4 (gửi \texttt{STATE,IDLE}), mở hết hai ngón như lệnh \texttt{O} và trở về trạng thái idle. Điều kiện (a) không bắt được trường hợp vật đã rời ngón trước khi siết: ở lực đặt nhỏ, PWM siết thấp hơn mức động cơ tự khởi động được (PWM 160) nên hai ngón gần như đứng yên dù giữa chúng không còn vật. Trường hợp này, cùng trường hợp vật được rút ra từ từ cho tới khi rời ngón, do chương trình phát hiện trượt nhận ra (Mục~\ref{sec:slipalgo}) và gửi lệnh \texttt{O}; phần mềm nhúng xử lý giống hai trường hợp trên. Mở hết hai ngón trong các trường hợp này là \emph{xử lý mất vật}, để tay gắp về trạng thái an toàn và báo cho người vận hành, không phải là giữ vật thành công. Ngoài ra, để tránh tăng lực liên tục khi vật được gắp lệch và lắc lư (Mục~\ref{sec:modecthu}), chế độ 4 có hai giới hạn: số lần tăng lực trong một lần giữ vật không quá 10 (tức tối đa 5~N trên lực ban đầu), và người dùng có thể nhập lực tối đa cho vật bằng tham số thứ ba (\texttt{C <N> <mm> <Fmax>}). Khi tới một trong hai giới hạn mà chương trình vẫn báo trượt, phần mềm nhúng không siết thêm, giữ nguyên lực hiện tại và in một lần cảnh báo \texttt{WARN,UNSAFE\_HOLD} để người vận hành quyết định; hai ngón không tự mở vì vật có thể rơi. Hai giới hạn này được bổ sung sau các lần thử ở Mục~\ref{sec:modecthu} và được thử trên một miếng xốp mềm (Mục~\ref{sec:modecthu}).
+  \item \textbf{Kẹp có sửa sai bằng cảm biến xúc giác} (lệnh \texttt{C <N> <mm>}): kẹp giống chế độ 3 với lực và bề rộng vật do người dùng nhập, sau đó chương trình phát hiện trượt trên Jetson (Mục~\ref{sec:nguyenlytruot}--\ref{sec:dieuchinhluc}) giám sát vật trong lúc giữ; mỗi lần chương trình báo trượt, phần mềm nhúng tăng lực một nấc 0,5~N và siết lại (bước 4). Lực ban đầu không thể để phần mềm nhúng tự dò, vì khi vật còn nằm yên trên bàn thì không có ngoại lực kéo vật so với má kẹp, lưới điểm đánh dấu đứng yên và cảm biến không có gì để báo; trượt chỉ xuất hiện khi vật bị nhấc lên, kéo hoặc vặn. Vì vậy người dùng đặt lực ban đầu theo ước lượng khối lượng vật, còn cảm biến sửa sai khi lực đó không đủ. Chế độ này không siết lại theo chu kỳ thời gian: mỗi lần siết, chương trình xử lý ảnh phải bỏ qua khoảng 1,1~s (0,6~s siết và 0,5~s chờ gel ổn định) rồi đặt lại mốc tích luỹ, nên với chu kỳ 5~s cảm biến bị mù khoảng 22\% thời gian giữ vật và trượt chậm dễ bị bỏ sót. Creep vẫn được bù: khi lực giữ giảm tới mức vật bắt đầu trượt thì cảm biến báo và phần mềm nhúng siết lại. Chế độ 4 có thêm hai điều kiện fail safe: (a) khi siết lại sau báo trượt mà động cơ quay quá 0,4 vòng, phần mềm nhúng đóng tiếp ở PWM 160; nếu hai ngón đi tới khe hở dưới 2~mm thì vật đã tuột khỏi tay gắp, còn nếu động cơ dừng sớm thì vẫn còn vật và lỗi được xử lý như nhảy răng (bước 3c); (b) lực đặt đã bằng lực lớn nhất kẹp được tại độ mở hiện tại mà vẫn báo trượt, tức vật quá nặng hoặc quá trơn so với dải lực. Ở cả hai trường hợp phần mềm nhúng thoát chế độ 4 (gửi \texttt{STATE,IDLE}), mở hết hai ngón như lệnh \texttt{O} và trở về trạng thái idle. Điều kiện (a) không bắt được trường hợp vật đã rời ngón trước khi siết: ở lực đặt nhỏ, PWM siết thấp hơn mức động cơ tự khởi động được (PWM 160) nên hai ngón gần như đứng yên dù giữa chúng không còn vật. Trường hợp này, cùng trường hợp vật được rút ra từ từ cho tới khi rời ngón, do chương trình phát hiện trượt nhận ra (Mục~\ref{sec:slipalgo}) và gửi lệnh \texttt{O}; phần mềm nhúng xử lý giống hai trường hợp trên. Mở hết hai ngón trong các trường hợp này là \emph{xử lý mất vật}, để tay gắp về trạng thái an toàn và báo cho người vận hành, không phải là giữ vật thành công. Ngoài ra, để tránh tăng lực liên tục khi vật được gắp lệch và lắc lư (Mục~\ref{sec:modecthu}), chế độ 4 có hai giới hạn: số lần tăng lực trong một lần giữ vật không quá 10 (tức tối đa 5~N trên lực ban đầu), và người dùng có thể nhập lực tối đa cho vật bằng tham số thứ ba (\texttt{C <N> <mm> <Fmax>}). Khi tới một trong hai giới hạn mà chương trình vẫn báo trượt, phần mềm nhúng không siết thêm, giữ nguyên lực hiện tại và in một lần cảnh báo \texttt{WARN,UNSAFE\_HOLD} để người vận hành quyết định; hai ngón không tự mở vì vật có thể rơi. Hai giới hạn này được bổ sung sau các lần thử ở Mục~\ref{sec:modecthu} và được thử trên một miếng xốp mềm (Mục~\ref{sec:modecthu}).
 \end{enumerate}
 
 Ở chế độ 4, phần mềm nhúng và chương trình phát hiện trượt trao đổi các dòng văn bản qua Serial (Bảng~\ref{tab:serialtactile}). Các dòng này chỉ được gửi ở chế độ 4, nên khi dùng ba chế độ còn lại chương trình xử lý ảnh không chốt tham chiếu và không gửi lệnh tăng lực.
@@ -1642,14 +1636,8 @@ Ngoài lực kẹp, ba thông số còn lại trong bảng mục tiêu được 
   \item \textbf{Độ lặp lại vị trí gốc} (lệnh \texttt{P}): thực hiện thủ tục về vị trí gốc năm lần liên tiếp, ghi vị trí encoder tại điểm hai ngón chạm nhau, tính độ lệch lớn nhất và độ lệch chuẩn quy ra mm.
 \end{itemize}
 Lệnh \texttt{T} chạy cả ba phép đo liên tiếp; chương trình \texttt{log\_test.py} ghi số liệu, lập bảng và vẽ các đồ thị $D(t)$, $\dot D(D)$ và vận tốc theo PWM. Kết quả trình bày ở Mục~\ref{sec:kqcokhi}.
-\ketluanchuong
-Phần mềm nhúng điều khiển lực vòng hở: từ lực yêu cầu và độ mở đo bằng encoder, nó quy đổi bốn bảng hiệu chuẩn về độ mở hiện tại theo $1/\cos\alpha$, nội suy để tìm PWM, bù điện áp, giới hạn ở PWM 280 (giới hạn phần mềm), ép 1~s rồi tắt để bộ truyền tự hãm giữ lực. Cảm biến lực chỉ dùng khi hiệu chuẩn. Chế độ C thêm một vòng phản hồi theo sự kiện trượt điều chỉnh lực đặt, không phải điều khiển lực vòng kín; số lần tăng lực và lực tối đa theo vật được giới hạn. Các bảng được lập bằng quy trình tự động đo từng mức PWM độc lập tại bốn độ mở; cảm biến lực được hiệu chuẩn trên dải 0--24~N bằng tải chuẩn. Các phép đo cơ khí dựa trên encoder ở trục động cơ.
+% ---------------------------------------------------------------------
 
-% =====================================================================
-\chapter{Phát hiện trượt và điều chỉnh lực kẹp}
-\label{sec:slip}
-
-Chương này trình bày phương pháp nhận diện dấu hiệu trượt bằng cảm biến xúc giác và cách dùng tín hiệu đó để điều chỉnh lực kẹp: nguyên lý và cơ học tiếp xúc (Mục~\ref{sec:nguyenlytruot}), hiệu chuẩn camera (Mục~\ref{sec:calibcam}), xử lý ảnh và thuật toán (Mục~\ref{sec:xulyanh}, \ref{sec:slipalgo}), cơ sở chọn tham số (Mục~\ref{sec:cosothamso}), và phối hợp với phần mềm nhúng để tăng lực (Mục~\ref{sec:slipsession}). Vật có thể trượt ngay sau khi kẹp, vì khối lượng và hệ số ma sát của vật thường không biết chính xác nên lực yêu cầu bị đặt thấp; vật cũng có thể bắt đầu trượt sau một thời gian giữ, khi lực giữ giảm dần do từ biến của bộ truyền nhựa và lớp silicone. Kết quả thử nghiệm được trình bày ở Chương~\ref{sec:thucnghiem}.
 
 \section{Nguyên lý phát hiện trượt bằng cảm biến dùng điểm đánh dấu}
 \label{sec:nguyenlytruot}
@@ -1828,7 +1816,7 @@ Thuật toán báo trạng thái \emph{đang trượt}: khi vật ngừng chuy�
 Khi chạy với tham số \texttt{-{}-port}, chương trình mở cổng Serial tới OpenRB-150 (115\,200~baud) và chạy thêm hai luồng bên cạnh vòng xử lý chính (Hình~\ref{fig:luongdulieu}):
 \begin{itemize}
   \item \textbf{Luồng đọc Serial:} mỗi dòng phần mềm nhúng gửi lên được in ra terminal (đánh dấu \texttt{<<}) và đưa vào một hàng đợi. Trước khi xử lý mỗi khung hình, vòng chính lấy hết các dòng trong hàng đợi để cập nhật trạng thái phối hợp, nên độ trễ giữa lúc phần mềm nhúng gửi và lúc chương trình phản ứng không quá một khung hình.
-  \item \textbf{Luồng bàn phím:} mỗi dòng gõ trong terminal được chuyển nguyên xuống phần mềm nhúng. Người vận hành gõ các lệnh của phần mềm nhúng (\texttt{C}, \texttt{R}, \texttt{O}, \texttt{S}\dots{} ở Chương~\ref{sec:dieukhien}) ngay trong cửa sổ đang chạy chương trình phát hiện trượt, không cần mở thêm Serial Monitor.
+  \item \textbf{Luồng bàn phím:} mỗi dòng gõ trong terminal được chuyển nguyên xuống phần mềm nhúng. Người vận hành gõ các lệnh của phần mềm nhúng (\texttt{C}, \texttt{R}, \texttt{O}, \texttt{S}\dots{} ở Mục~\ref{sec:chedo}) ngay trong cửa sổ đang chạy chương trình phát hiện trượt, không cần mở thêm Serial Monitor.
 \end{itemize}
 Mọi dòng gửi xuống phần mềm nhúng, kể cả lệnh \texttt{T} do chương trình tự gửi, đều được in ra terminal (đánh dấu \texttt{>>}), nên terminal là nhật ký đầy đủ của cả hai phía. Sau khi cấp nguồn, phần mềm nhúng chờ tới lần đầu cổng Serial được mở, hỏi bộ má kẹp (\texttt{M1} hoặc \texttt{M2}) rồi tự về vị trí gốc sau 3~s; mở lại cổng sau đó không làm OpenRB-150 khởi động lại, phần mềm nhúng giữ nguyên trạng thái.
 
@@ -1973,13 +1961,15 @@ Hai ngón có thể báo trượt gần như cùng lúc vì cùng một lần v�
 Giới hạn 10 lần tăng ứng với lực đặt tăng tối đa 5~N so với lực ban đầu. Lực tối đa theo vật (tham số \texttt{Fmax} của lệnh \texttt{C}) do người vận hành khai báo; nếu không khai báo, lực chỉ bị chặn bởi giới hạn số lần tăng và lực lớn nhất tại độ mở, nên với vật mềm hoặc dễ vỡ phải khai báo \texttt{Fmax} thấp hơn lực làm hỏng vật. Hai giới hạn này mới được thử trên miếng xốp (Mục~\ref{sec:modecthu}), chưa thử với vật dễ vỡ.
 
 \ketluanchuong
+Phần mềm nhúng điều khiển lực vòng hở: từ lực yêu cầu và độ mở đo bằng encoder, nó quy đổi bốn bảng hiệu chuẩn về độ mở hiện tại theo $1/\cos\alpha$, nội suy để tìm PWM, bù điện áp, giới hạn ở PWM 280 (giới hạn phần mềm), ép 1~s rồi tắt để bộ truyền tự hãm giữ lực. Cảm biến lực chỉ dùng khi hiệu chuẩn. Chế độ C thêm một vòng phản hồi theo sự kiện trượt điều chỉnh lực đặt, không phải điều khiển lực vòng kín; số lần tăng lực và lực tối đa theo vật được giới hạn. Các bảng được lập bằng quy trình tự động đo từng mức PWM độc lập tại bốn độ mở; cảm biến lực được hiệu chuẩn trên dải 0--24~N bằng tải chuẩn. Các phép đo cơ khí dựa trên encoder ở trục động cơ.
+
 Chương trình theo dõi điểm đánh dấu có ID cố định trên ảnh đã nắn và nhận diện dấu hiệu trượt từ tịnh tiến và góc xoay đa thang thời gian, độ đồng hướng MRVL và dịch chuyển tích luỹ, tính trên vùng tiếp xúc, cùng một bộ chặn ấn dựa trên hệ số giãn nở của gel. Vì camera chỉ thấy điểm đánh dấu, chương trình không tách được biến dạng cắt khi vật còn bám với trượt cục bộ hay toàn phần; tín hiệu của nó là dấu hiệu trượt. Tham số được chọn trên một video thử bằng ngón tay và giữ nguyên cho các lần kiểm chứng. Ở chế độ C, mỗi báo trượt làm lực đặt tăng 0,5~N và phần mềm nhúng siết lại; số lần tăng và lực tối đa theo vật được giới hạn, khi vật rời ngón tay gắp mở hết để xử lý mất vật.
 
 % =====================================================================
 \chapter{Thực nghiệm và đánh giá}
 \label{sec:thucnghiem}
 
-Chương này trình bày các thực nghiệm theo phương pháp ở Chương~\ref{sec:dieukhien} và~\ref{sec:slip}, rồi đối chiếu với yêu cầu kỹ thuật. Bảng~\ref{tab:cacthunghiem} tóm tắt mục đích, thiết bị, điều kiện và nguồn dữ liệu của từng bài; các mục sau trình bày kết quả, sai số và thảo luận. Mỗi kết quả được ghi rõ là \emph{đo trực tiếp}, \emph{suy từ encoder}, hay \emph{tính toán}. Log thô và tệp xử lý của từng bài được liệt kê ở Phụ lục~\ref{app:mau}.
+Chương này trình bày các thực nghiệm theo phương pháp ở Chương~\ref{sec:dieukhien}, rồi đối chiếu với yêu cầu kỹ thuật. Bảng~\ref{tab:cacthunghiem} tóm tắt mục đích, thiết bị, điều kiện và nguồn dữ liệu của từng bài; các mục sau trình bày kết quả, sai số và thảo luận. Mỗi kết quả được ghi rõ là \emph{đo trực tiếp}, \emph{suy từ encoder}, hay \emph{tính toán}. Log thô và tệp xử lý của từng bài được liệt kê ở Phụ lục~\ref{app:mau}.
 \begin{table}[!tbp]
 \centering
 \caption{Các thực nghiệm của đồ án}
@@ -2825,15 +2815,17 @@ So với xốp, cốc cần lực cao hơn (khoảng 4,5~N so với 1,7--2,2~N).
 \label{sec:danhgia}
 Bảng~\ref{tab:danhgia} đối chiếu kết quả với yêu cầu ở Bảng~\ref{tab:yeucau}. Cột ``Loại'' cho biết kết quả là \textbf{Đ} đo trực tiếp, \textbf{E} suy từ encoder, \textbf{T} tính toán từ mô hình hoặc từ số đo khác, hay \textbf{C} chưa kiểm chứng.
 
-\begin{table}[htbp]
-\centering
-\caption{Kết quả so với yêu cầu kỹ thuật (Đ: đo trực tiếp; E: suy từ encoder; T: tính toán; C: chưa kiểm chứng)}
-\label{tab:danhgia}
-\footnotesize
+{\captionsetup{font=normalsize}\setlength{\LTcapwidth}{\textwidth}\footnotesize
 \setlength{\tabcolsep}{3pt}
-\begin{tabular}{>{\raggedright}p{2.3cm}>{\raggedright}p{1.7cm}>{\raggedright}p{6.6cm}>{\centering}p{0.8cm}>{\raggedright\arraybackslash}p{2.4cm}}
+\begin{longtable}{>{\raggedright}p{2.3cm}>{\raggedright}p{1.7cm}>{\raggedright}p{6.6cm}>{\centering}p{0.8cm}>{\raggedright\arraybackslash}p{2.4cm}}
+\caption{Kết quả so với yêu cầu kỹ thuật (Đ: đo trực tiếp; E: suy từ encoder; T: tính toán; C: chưa kiểm chứng)}\label{tab:danhgia}\\
 \toprule
 \textbf{Chỉ tiêu} & \textbf{Yêu cầu} & \textbf{Kết quả} & \textbf{Loại} & \textbf{Đánh giá} \\ \midrule
+\endfirsthead
+\multicolumn{5}{l}{\emph{Bảng~\ref{tab:danhgia} (tiếp)}} \\
+\toprule
+\textbf{Chỉ tiêu} & \textbf{Yêu cầu} & \textbf{Kết quả} & \textbf{Loại} & \textbf{Đánh giá} \\ \midrule
+\endhead
 Hành trình & 85~mm & 84,65--85,0~mm đo bằng thước cặp ở lệnh 85~mm sau khi bù vị trí gốc; sai số vị trí 15--85~mm: RMSE 0,27~mm, lớn nhất 0,50~mm (Mục~\ref{sec:vitri}); giới hạn cơ khí khoảng 112~mm (E) & Đ & Đạt \\
 Má kẹp song song & Suốt hành trình & Không tải: mép trên và mép dưới má kẹp cùng số đọc thước cặp tại 15--85~mm; dưới tải 15~N với vật phủ hết chiều dài má (cốc): hai mép cùng số đọc; với vật nhỏ kẹp sát một đầu má: hai mép lệch 2,5--3~mm trên 35~mm (khoảng 4--5°) & Đ, T & Đạt khi không tải và khi vật phủ hết má; không đạt với vật nhỏ kẹp lệch \\
 Đặt lực kẹp & Có & Lực giữ 1,1--16,8~N tại bốn độ mở 23,2--63,2~mm (PWM 60--280, lần 5; dưới khoảng 7--10~N chỉ ở chế độ \texttt{F}); độ lặp giữa ba lượt 0,02--0,35~N; bảng trôi tới 31\% giữa lần 4 và lần 5; kiểm chứng độc lập 2--15~N sau khi hiệu chuẩn lại: RMSE 0,64~N (23,2~mm, 2--12~N) và 0,58~N (63,2~mm); ngón xúc giác với bảng riêng: RMSE 0,51--0,64~N (3 độ mở), sai số lớn nhất $-12$ đến $-18\%$; ở độ mở giữa hai bảng (ngón xúc giác, khoảng 42~mm) RMSE 1,07~N (Mục~\ref{sec:kiemchungluc}); cảm biến lực hiệu chuẩn trên 0--24~N & Đ & Đặt được tại độ mở có bảng, hơi thiếu lực; cần hiệu chuẩn lại định kỳ; sai số tăng khoảng gấp đôi ở độ mở giữa hai bảng \\
@@ -2846,8 +2838,7 @@ Khối lượng & Nhỏ & 222~g (ngón cứng, kể cả OpenRB-150); 288,5~g v�
 Chi phí & Linh kiện phổ biến, in 3D & Có danh mục và giá linh kiện chính (Bảng~\ref{tab:bom}); chưa đủ số liệu giá vật liệu & C & Chưa đánh giá \\ \midrule
 Sai số lực (bổ sung) & -- & Kiểm chứng độc lập bằng cảm biến lực tại các độ mở có bảng: RMSE 0,58--0,64~N (ngón cứng), 0,51--0,64~N (ngón xúc giác); ở độ mở giữa hai bảng (ngón xúc giác) RMSE 1,07~N; nội suy của bảng ngón cứng chưa thử & Đ & Đạt tại độ mở có bảng; giữa hai bảng sai số khoảng gấp đôi \\
 Độ trễ trượt (bổ sung) & -- & 1,57--2,33~s theo thao tác thử (gồm thời gian người thử); đầu -- cuối 92--171~ms khi tải tăng đột ngột và 162--379~ms khi vặn cốc (mỗi kiểu 3 lượt, quay chậm 240~khung hình/s) & Đ & Đo được \\ \bottomrule
-\end{tabular}
-\end{table}
+\end{longtable}}
 Tay gắp đạt các yêu cầu về đặt lực trong điều kiện đo và tự hãm tĩnh; hành trình 85~mm và độ song song không tải đạt khi đo bằng thước cặp, sau khi bù sai lệch vị trí gốc. Lực lớn nhất đạt 72--84\% mục tiêu 20~N và vận tốc chỉ phủ phần thấp của dải mục tiêu. Kiểm chứng độc lập lực đặt cho thấy bảng trôi theo thời gian (sai số tới $-32\%$ với bảng cũ); ngay sau khi hiệu chuẩn lại, RMSE khoảng 0,6~N tại các độ mở có bảng. Dưới tải, hai má chỉ song song khi vật phủ hết chiều dài má, còn vật nhỏ kẹp lệch làm má nghiêng khoảng 4--5°; tải 0,5~kg được giữ ở cả năm lượt khi bề mặt đủ ma sát; độ trễ đầu -- cuối được đo ba lượt cho mỗi kiểu tải (thả quả cân, vặn cốc); nhận diện trượt và tăng lực hoạt động ở mức nguyên mẫu.
 
 \paragraph{Tải trọng gắp (tính toán).} Với giả thiết tải đối xứng, ma sát tĩnh Coulomb, vật không gia tốc và không có mô-men lệch tâm, vật được giữ bằng ma sát ở hai mặt tiếp xúc nên
@@ -2990,17 +2981,20 @@ Mã nguồn phần mềm nhúng và Python, mô hình CAD, dữ liệu thô củ
 \section{Cấu trúc phần mềm của đồ án}
 \label{sec:phanmem}
 Phần mềm được tách thành ba nhóm: phần mềm nhúng \textbf{chạy thực tế} (chỉ làm nhiệm vụ gắp), phần mềm nhúng \textbf{hiệu chuẩn và đo kiểm} (hiệu chuẩn lực kẹp, hiệu chuẩn cảm biến lực và đo thông số cơ khí; chỉ dùng để lấy số liệu, không dùng khi vận hành) và các chương trình trên máy tính (Bảng~\ref{tab:phanmem}). Các phần mềm nhúng này dùng chung hằng số động học, thủ tục về vị trí gốc và chuyển động với phần mềm nhúng chạy thực tế để số đo phản ánh đúng máy khi vận hành.
-\begin{table}[H]
-\centering
-\caption{Các tệp phần mềm của đồ án}
-\label{tab:phanmem}
-\footnotesize
-\begin{tabular}{>{\raggedright}p{5.1cm}>{\raggedright}p{2.4cm}p{6.5cm}}
+
+{\captionsetup{font=normalsize}\setlength{\LTcapwidth}{\textwidth}\footnotesize
+\begin{longtable}{>{\raggedright}p{5.1cm}>{\raggedright}p{2.4cm}p{6.5cm}}
+\caption{Các tệp phần mềm của đồ án}\label{tab:phanmem}\\
 \toprule
 \textbf{Tệp} & \textbf{Nền tảng} & \textbf{Vai trò} \\ \midrule
+\endfirsthead
+\multicolumn{3}{l}{\emph{Bảng~\ref{tab:phanmem} (tiếp)}} \\
+\toprule
+\textbf{Tệp} & \textbf{Nền tảng} & \textbf{Vai trò} \\ \midrule
+\endhead
 \multicolumn{3}{l}{\emph{Chạy thực tế}} \\
 \texttt{gripper\_grip.ino} & OpenRB-150 & Điều khiển gắp: về vị trí gốc, điều khiển lực vòng hở theo bảng hiệu chuẩn, giám sát nhảy răng/trượt, nhận tín hiệu cảm biến xúc giác (Chương~\ref{sec:dieukhien}) \\
-\texttt{tactile\_slip\_detection.py} \newline\texttt{run\_tactile.sh}, \newline\texttt{chay\_mode\_c.sh} & Jetson, Python/\allowbreak OpenCV & Phát hiện trượt từ ảnh camera của ngón xúc giác, giao tiếp Serial với phần mềm nhúng, giao diện và ghi log; khởi động chế độ C hai ngón (Chương~\ref{sec:slip}) \\
+\texttt{tactile\_slip\_detection.py} \newline\texttt{run\_tactile.sh}, \newline\texttt{chay\_mode\_c.sh} & Jetson, Python/\allowbreak OpenCV & Phát hiện trượt từ ảnh camera của ngón xúc giác, giao tiếp Serial với phần mềm nhúng, giao diện và ghi log; khởi động chế độ C hai ngón (Mục~\ref{sec:nguyenlytruot}--\ref{sec:dieuchinhluc}) \\
 \texttt{dieu\_khien\_gripper.py} & Jetson, Python & Cửa sổ Serial để gõ lệnh cho phần mềm nhúng; khi chọn bộ ngón xúc giác (\texttt{M2}) thì tự chạy \texttt{chay\_mode\_c.sh} (hai camera, ghi log), chọn lại \texttt{M1} thì tắt camera \\
 \texttt{imx219-stream.service}, \newline\texttt{imx219-stream-\allowbreak 2cam.service}, \newline\texttt{jetson\_stream.py} & Jetson & Lấy ảnh IMX219 (một hoặc hai camera trong cùng một tiến trình), nén JPEG và phát qua TCP nội bộ, tự chạy khi khởi động; đọc luồng ảnh, chỉ giữ khung hình mới nhất \\
 \texttt{calib\_gel\_grid.py}, \newline\texttt{ghep\_calib.py} & Jetson, Python/\allowbreak OpenCV & Hiệu chuẩn camera bằng lưới điểm đánh dấu của gel, nắn ảnh về mặt gel, phát hiện điểm đánh dấu; ghép file hiệu chuẩn theo cổng camera \\ \midrule
@@ -3016,8 +3010,7 @@ Phần mềm được tách thành ba nhóm: phần mềm nhúng \textbf{chạy 
 \multicolumn{3}{l}{\emph{Tính toán thiết kế}} \\
 \texttt{gripper\_force\_model.m}, \newline\texttt{gripper\_force\_pwm.m} & MATLAB & Mô hình lực kẹp theo góc và theo PWM (Mục~\ref{sec:tinhtoan}) \\
 \texttt{gripper\_force\_range.m} & MATLAB & Mặt lực $F(\mathrm{PWM}, \text{khe hở})$ trong vùng tin cậy, khe hở 0--85~mm, từ bảng hiệu chuẩn (Bảng~\ref{tab:dailuc}) \\ \bottomrule
-\end{tabular}
-\end{table}
+\end{longtable}}
 
 \begin{thebibliography}{99}
 \addcontentsline{toc}{chapter}{Tài liệu tham khảo}

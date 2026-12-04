@@ -28,11 +28,11 @@ Mỗi chương trình nằm trong một thư mục riêng cùng tên; kết qu�
 | Thư mục | Nội dung | Chương trong báo cáo |
 |---|---|---|
 | `bao_cao/` | Báo cáo: `ĐATN_Phạm Văn Bách_K67.pdf`, mã nguồn LaTeX `main.tex` và hình `hinh/` (biên dịch bằng pdfLaTeX) | toàn bộ |
-| `firmware/` | Chương trình Arduino cho OpenRB-150 (xem bảng dưới) | 4, 6 |
-| `tactile/` | Phần mềm tactile sensor trên Jetson: `camera/`, `calib_gel_grid/`, `chay_mode_c/`, `thu_truot/`. Hướng dẫn chi tiết: `tactile/README.md` | 5, 6 |
-| `python/` | Ghi log và xử lý số liệu calibration lực kẹp và đo thông số cơ khí, mỗi script một thư mục (xem bảng dưới) | 4, 6 |
-| `matlab/` | Mô hình lực kẹp theo góc và theo PWM, mặt lực F(PWM, khe hở) | 2, 6 |
-| `slw_part/` | Thiết kế CAD SolidWorks: gripper (`dynamixel_ver_slw/`, lắp ráp `gripper dynamixel 6.SLDASM`) và tactile sensor (`tactile_slw/`, lắp ráp `Assem3.SLDASM`) | 3 |
+| `firmware/` | Chương trình Arduino cho OpenRB-150 (xem bảng dưới) | 3, 4 |
+| `tactile/` | Phần mềm tactile sensor trên Jetson: `camera/`, `calib_gel_grid/`, `chay_mode_c/`, `thu_truot/`. Hướng dẫn chi tiết: `tactile/README.md` | 2, 3, 4 |
+| `python/` | Ghi log và xử lý số liệu calibration lực kẹp và đo thông số cơ khí, mỗi script một thư mục (xem bảng dưới) | 3, 4 |
+| `matlab/` | Mô hình lực kẹp theo góc và theo PWM, mặt lực F(PWM, khe hở) | 2, 4 |
+| `slw_part/` | Thiết kế CAD SolidWorks: gripper (`dynamixel_ver_slw/`, lắp ráp `gripper dynamixel 6.SLDASM`) và tactile sensor (`tactile_slw/`, lắp ráp `Assem3.SLDASM`) | 2 |
 | `dieu_khien_gripper.py` | Cửa sổ Serial chọn bộ má kẹp `M1` / `M2` (mục Chạy nhanh) | Phụ lục |
 | `archive/` | Số liệu, log, hình và kết quả của các lần đo, chạy thử và phiên bản cũ không dùng trong báo cáo (không gồm video); xem `archive/README.md` | không dùng |
 
