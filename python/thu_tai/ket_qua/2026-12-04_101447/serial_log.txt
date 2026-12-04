@@ -1,0 +1,86 @@
+0.545	<< # GRIPPER GRIP (luc vong ho theo bang calib) - OpenRB-150 + XL430
+0.545	<< # Che do: W=do be rong vat | G <N>=kep vat chua biet kich co | F <N> <mm>=kep vat biet kich co | C <N> <mm>=kep + sua sai bang cam bien xuc giac
+0.545	<< # Lenh:   H=home | D <mm> [mm/s]=toi khe ho (tuy chon van toc) | R=nha | O=mo het
+0.546	<< #         K 0|1=tat/bat siet lai | T=gia lap truot | S=trang thai | L=dai luc
+0.546	<< #         M1 | M2 [mm]=chon bo ngon (M1 = 2 ngon cung, M2 = 2 ngon tactile) | Z=dong ve diem 0 encoder de do offset ngon
+0.646	<< #         B=reboot motor | X=dung khan | ?=tro giup
+0.646	<< # Bo ngon 1, offset 5.00 mm
+0.646	<< RANGE,khe_ho=18.2mm: luc kep duoc 1.26 - 14.38 N (moi ngon)
+0.646	<< # CHON BO NGON: gui M1 = 2 ngon cung | M2 = 2 ngon tactile (? = danh sach lenh)
+3.972	>> ?
+3.972	<< # Che do: W=do be rong vat | G <N>=kep vat chua biet kich co | F <N> <mm>=kep vat biet kich co | C <N> <mm>=kep + sua sai bang cam bien xuc giac
+3.972	<< # Lenh:   H=home | D <mm> [mm/s]=toi khe ho (tuy chon van toc) | R=nha | O=mo het
+3.973	<< #         K 0|1=tat/bat siet lai | T=gia lap truot | S=trang thai | L=dai luc
+3.973	<< #         M1 | M2 [mm]=chon bo ngon (M1 = 2 ngon cung, M2 = 2 ngon tactile) | Z=dong ve diem 0 encoder de do offset ngon
+3.973	<< #         B=reboot motor | X=dung khan | ?=tro giup
+3.973	<< # Bo ngon 1, offset 5.00 mm
+4.073	<< RANGE,khe_ho=18.2mm: luc kep duoc 1.26 - 14.38 N (moi ngon)
+4.073	<< # CHON BO NGON: gui M1 = 2 ngon cung | M2 = 2 ngon tactile
+105.972	>> M1
+106.009	<< OK,BO_NGON=1 (2 ngon cung),offset=5.00mm,khe_ho_max=85.0mm
+106.009	<< # Tu dong HOME sau 3 s (gui x de bo qua)...
+109.015	<< # HOME: dong toi khi 2 ngon cham nhau (KHONG de vat giua 2 ngon)...
+127.958	<< # HOME: ket tai khe ho = -10.2 mm (da bu bien dang; diem cham that = khe ho 0)
+136.175	<< OK,khe ho = 84.8 mm
+136.175	<< OK,HOME xong
+146.695	>> D 50
+150.507	<< OK,khe ho = 50.3 mm
+152.700	>> L
+152.712	<< RANGE,khe_ho=50.2mm: luc kep duoc 1.18 - 15.21 N (moi ngon)
+154.705	>> O
+158.524	<< OK,khe ho = 84.8 mm
+198.210	>> F 15 50
+198.310	<< # Chay nhanh toi khe ho 55.0 mm...
+199.613	<< OK,khe ho = 55.3 mm
+199.613	<< # KEP: luc 15.00 N, tien vao o PWM 250
+203.622	<< # Da tien vao o PWM 250
+204.724	<< OK,GRIP: be rong vat = 50.3 mm, PWM = 269, Vin = 12.0 V, luc giu ~ 15.00 N
+253.607	>> R
+256.136	<< OK,khe ho = 60.1 mm
+256.612	>> O
+259.643	<< OK,khe ho = 84.8 mm
+405.842	>> G 15
+405.969	<< # KEP: luc 15.00 N, tien vao o PWM 195
+415.590	<< # Da tien vao o PWM 195
+416.592	<< OK,GRIP: be rong vat = 54.7 mm, PWM = 280, Vin = 12.0 V, luc giu ~ 14.92 N
+416.592	<< WARN,FORCE_OUT_OF_TABLE: requested 15.00 N, table range at width 54.7 mm is 1.14 - 14.92 N -> gripping at ~14.92 N
+501.407	>> R
+504.184	<< OK,khe ho = 64.5 mm
+504.412	>> O
+506.990	<< OK,khe ho = 84.8 mm
+605.063	>> G 15
+605.106	<< # KEP: luc 15.00 N, tien vao o PWM 195
+614.427	<< # Da tien vao o PWM 195
+615.430	<< OK,GRIP: be rong vat = 54.1 mm, PWM = 280, Vin = 12.0 V, luc giu ~ 14.96 N
+615.430	<< WARN,FORCE_OUT_OF_TABLE: requested 15.00 N, table range at width 54.1 mm is 1.14 - 14.96 N -> gripping at ~14.96 N
+686.528	>> R
+689.290	<< OK,khe ho = 63.8 mm
+689.533	>> O
+692.197	<< OK,khe ho = 84.8 mm
+750.150	>> G 15
+750.221	<< # KEP: luc 15.00 N, tien vao o PWM 194
+759.641	<< # Da tien vao o PWM 194
+760.743	<< OK,GRIP: be rong vat = 54.1 mm, PWM = 280, Vin = 12.0 V, luc giu ~ 14.96 N
+760.743	<< WARN,FORCE_OUT_OF_TABLE: requested 15.00 N, table range at width 54.1 mm is 1.14 - 14.96 N -> gripping at ~14.96 N
+790.321	>> R
+793.114	<< OK,khe ho = 63.9 mm
+793.326	>> O
+795.920	<< OK,khe ho = 84.8 mm
+840.210	>> G 15
+840.328	<< # KEP: luc 15.00 N, tien vao o PWM 195
+850.349	<< # Da tien vao o PWM 195
+851.452	<< OK,GRIP: be rong vat = 53.4 mm, PWM = 280, Vin = 12.0 V, luc giu ~ 15.00 N
+851.452	<< WARN,FORCE_OUT_OF_TABLE: requested 15.00 N, table range at width 53.4 mm is 1.15 - 15.00 N -> gripping at ~15.00 N
+881.136	>> R
+883.923	<< OK,khe ho = 63.2 mm
+884.141	>> O
+886.830	<< OK,khe ho = 84.8 mm
+985.605	>> G 15
+985.654	<< # KEP: luc 15.00 N, tien vao o PWM 193
+994.873	<< # Da tien vao o PWM 193
+995.976	<< OK,GRIP: be rong vat = 53.8 mm, PWM = 280, Vin = 12.0 V, luc giu ~ 14.97 N
+995.976	<< WARN,FORCE_OUT_OF_TABLE: requested 15.00 N, table range at width 53.8 mm is 1.15 - 14.97 N -> gripping at ~14.97 N
+1029.954	>> R
+1032.756	<< OK,khe ho = 63.6 mm
+1032.959	>> O
+1035.663	<< OK,khe ho = 84.8 mm

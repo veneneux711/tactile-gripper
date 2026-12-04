@@ -1,0 +1,14 @@
+Thu tai 0,5 kg - firmware gripper_grip, hai ngon cung (M1), che do G, luc dat 15 N moi ngon
+(firmware kep o PWM 280, luc dat duoc 14,92-15,00 N; WARN,FORCE_OUT_OF_TABLE vi 15 N vuot dau bang mot chut).
+Vat: coc duong kinh 50 mm, them vat nang (tui oc vit) cho du 500,0 g (anh_can_coc_500g.jpg).
+Nguoi thu dat coc giua hai ngon, do day, roi bo tay cho coc chi con giu bang ma sat; tay gap co dinh tren ban.
+- Thanh coc tron, F 15 50 (be rong 50,3 mm): coc tut khoi ngon -> mu ngon-coc < ~0,16.
+- Quan khan lau man hinh soi sieu min (microfiber) quanh than coc, giu bang day chun (anh_giu_coc_500g.jpg), G 15:
+  luot  be_rong_mm  luc_N   thoi_gian_giu   ket_qua
+  1     54,7        14,92   ~85 s           giu
+  2     54,1        14,96   ~71 s           giu
+  3     54,1        14,96   ~30 s           giu
+  4     53,4        15,00   ~30 s           giu
+  5     53,8        14,97   ~34 s           giu
+  Khong luot nao firmware siet lai (khong WARN,FINGER_BACKOFF, chua toi lan siet dinh ky 2 phut).
+Log: serial_log.txt (ghi bang python/thu_tai/ghi_serial.py).
