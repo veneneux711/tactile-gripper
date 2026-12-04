@@ -21,7 +21,7 @@
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric}
 \usepackage{enumitem}
-\usepackage{hyperref}
+\usepackage[unicode]{hyperref}
 \hypersetup{colorlinks=true,linkcolor=black,urlcolor=blue,citecolor=black}
 
 \captionsetup{labelsep=period}
@@ -61,116 +61,7 @@
   {\fbox{\parbox[c][4cm][c]{#2}{\centering\small Thiếu ảnh: \texttt{\detokenize{#1}}}}}}}
 
 \setlength{\emergencystretch}{3em}
-% Hình cơ cấu, sơ đồ vật thể tự do, vận tốc (TikZ)
-% ---- Hình cơ cấu ----
-\newcommand{\hinhcocau}{%
-\begin{tikzpicture}[x=1.05mm,y=1.05mm,font=\small,>={Stealth[length=2mm]},line cap=round,line join=round,
-  pin/.style={circle,fill=white,draw=black,inner sep=1.3pt}, gnd/.style={fill=black!12,draw=black}]
-  \def\L{57.15}\def\al{30}\def\xo{20}\def\c{18}\def\Dz{5}
-  \pgfmathsetmacro{\sa}{\L*sin(\al)}\pgfmathsetmacro{\ca}{\L*cos(\al)}
-  \pgfmathsetmacro{\aO}{asin(\Dz/(2*\L))}
-  \pgfmathsetmacro{\fx}{\sa-\Dz/2}
-  % đường tâm và hệ trục
-  \draw[densely dash dot, gray] (0,8) -- (0,-108);
-  \draw[->,thick] (0,-122) -- (14,-122) node[right]{$x$ (mở)};
-  \draw[->,thick] (0,-122) -- (0,-110) node[left]{$y$};
-  \node[below left] at (0,-122) {$0$};
-  \foreach \s in {1,-1}{
-  \begin{scope}[xscale=\s]
-    \coordinate (O) at (\xo,0); \coordinate (C) at (\xo,-\c);
-    \coordinate (A) at ($(O)+(-90+\al:\L)$); \coordinate (B) at ($(C)+(-90+\al:\L)$);
-    % giá
-    \draw[gnd] (\xo-6,4) rectangle (\xo+6,-\c-4);
-    % ngón: thanh truyền AB + má kẹp
-    \draw[fill=black!30] ($(A)+(-1.5,1.5)$) rectangle ($(B)+(1.5,-6)$);
-    \draw[fill=black!30] ($(B)+(1.5,-6)$) -- ($(B)+(1.5,-10)$) -- (\fx+3,{-\ca-\c-10}) -- (\fx+3,{-\ca-\c-6}) -- cycle;
-    \draw[fill=black!55] (\fx,{-\ca-\c-6}) rectangle (\fx+3,{-\ca-\c-34});
-    \draw[line width=2.2pt] (O) -- (A); \draw[line width=2.2pt] (C) -- (B);
-    \node[pin] at (O) {}; \node[pin] at (C) {}; \node[pin] at (A) {}; \node[pin] at (B) {};
-  \end{scope}}
-  % vị trí đóng (alpha0) của ngón phải, nét đứt
-  \coordinate (A0) at ($(\xo,0)+(-90+\aO:\L)$);
-  \draw[dashed, gray, line width=1pt] (\xo,0) -- (A0);
-  \node[gray, right, font=\footnotesize] at (A0) {$A_0$ ($\alpha_0$)};
-  % nhãn ngón phải
-  \node[above right] at (\xo,0) {$O$}; \node[right] at (\xo+1,-\c) {$C$};
-  \coordinate (A) at ($(\xo,0)+(-90+\al:\L)$); \coordinate (B) at ($(\xo,-\c)+(-90+\al:\L)$);
-  \node[right] at ($(A)+(1.5,0)$) {$A$}; \node[right] at ($(B)+(1.5,0)$) {$B$};
-  \draw[densely dashed] (\xo,0) -- (\xo,-40);
-  \draw[->] (\xo,-30) arc[start angle=-90, end angle=-90+\al, radius=30]; \node at ($(\xo,0)+(-90+\al/2:34)$) {$\alpha$};
-  \node[above right] at ($(\xo,0)!0.45!(A)$) {$L$};
-  % kích thước khe hở d
-  \pgfmathsetmacro{\yd}{-\ca-\c-38}
-  \draw[|<->|] (-\fx,\yd) -- (\fx,\yd) node[midway, above]{$d = D - D_0$};
-  % chuyển vị Δy của điểm A khi mở từ alpha0 tới alpha
-  \draw[gray, thin] (A0) -- (82,{-\L*cos(\aO)}); \draw[gray, thin] (A) -- (82,-\ca);
-  \draw[<->] (80,{-\L*cos(\aO)}) -- (80,-\ca) node[midway, right]{$\Delta y$};
-  \node[align=left, font=\footnotesize, anchor=north west] at (-62,6) {Vẽ tại $\alpha = 30^\circ$,\\ $L = 57{,}15$~mm\\ ($OC$ minh hoạ)};
-\end{tikzpicture}}
 
-% ---- Sơ đồ vật thể tự do ----
-\newcommand{\hinhfbd}{%
-\begin{tikzpicture}[x=1mm,y=1mm,font=\small,>={Stealth[length=2.2mm]},line cap=round,
-  pin/.style={circle,fill=white,draw=black,inner sep=1.3pt}, fv/.style={->,very thick,blue!70!black}, fr/.style={->,very thick,red!75!black}]
-  \def\L{57.15}\def\al{30}\def\c{18}
-  % (a) khâu dẫn OA
-  \begin{scope}
-    \coordinate (O) at (0,0); \coordinate (A) at (-90+\al:\L);
-    \draw[line width=2.4pt] (O) -- (A); \node[pin] at (O) {}; \node[pin] at (A) {};
-    \node[left] at (O) {$O$}; \node[left] at (A) {$A$};
-    \draw[densely dashed] (O) -- (0,-35); \draw[->] (0,-24) arc[start angle=-90,end angle=-90+\al,radius=24]; \node at (-90+\al/2:28) {$\alpha$};
-    \draw[->,thick] (14,-4) arc[start angle=-40,end angle=60,radius=9] node[right]{$T_j$};
-    \draw[fr] ($(A)+(3,0)$) -- ++(90+\al:14) node[right]{$N$};
-    \draw[fr] (A) -- ++(18,0) node[right]{$F$};
-    \draw[->,thick,gray] (O) -- ++(-14,0) node[left]{$O_x$}; \draw[->,thick,gray] (O) -- ++(0,13) node[above]{$O_y$};
-    \node[font=\bfseries] at (10,-84) {(a) Khâu dẫn $OA$};
-  \end{scope}
-  % (b) khâu BC
-  \begin{scope}[xshift=56mm]
-    \coordinate (C) at (0,-\c); \coordinate (B) at ($(C)+(-90+\al:\L)$);
-    \draw[line width=2.4pt] (C) -- (B); \node[pin] at (C) {}; \node[pin] at (B) {};
-    \node[left] at (C) {$C$}; \node[left] at (B) {$B$};
-    \draw[fv] (B) -- ++(-90+\al:13) node[right]{$N$};
-    \draw[fv] (C) -- ++(90+\al:13) node[right]{$N$};
-    \node[font=\bfseries] at (8,-84) {(b) Khâu $BC$ (hai lực)};
-  \end{scope}
-  % (c) thanh truyền AB + má kẹp
-  \begin{scope}[xshift=116mm]
-    \coordinate (A) at (0,0); \coordinate (B) at (0,-\c);
-    \draw[fill=black!25] (-1.5,1.5) rectangle (1.5,-\c-6);
-    \draw[fill=black!25] (1.5,-\c-6) -- (1.5,-\c-10) -- (-14,-\c-10) -- (-14,-\c-6) -- cycle;
-    \draw[fill=black!50] (-17,-\c-6) rectangle (-14,-\c-36);
-    \node[pin] at (A) {}; \node[pin] at (B) {};
-    \node[right] at (1.5,0) {$A$}; \node[right] at (1.5,-\c) {$B$};
-    \coordinate (P) at (-17,-\c-22); \fill (P) circle (0.9); \node[left] at ($(P)+(-1,3)$) {$P$};
-    \draw[fr] (P) ++(-16,0) -- (P) node[pos=0.3,above]{$F$};
-    \draw[fv] (B) -- ++(90+\al:13) node[above]{$N$};
-    \draw[fr] (A) -- ++(-90+\al:14) node[right]{$N$};
-    \draw[fr] (A) -- ++(-18,0) node[above]{$F$};
-    \draw[<->,gray] (6,0) -- (6,-\c-22) node[midway,right]{$e$};
-    \draw[gray,thin] (1.5,-\c-22) -- (7,-\c-22);
-    \node[font=\bfseries] at (-4,-84) {(c) Thanh truyền $AB$ và má kẹp};
-  \end{scope}
-\end{tikzpicture}}
-% ---- Vận tốc ----
-\newcommand{\hinhvantoc}{%
-\begin{tikzpicture}[x=1.1mm,y=1.1mm,font=\small,>={Stealth[length=2.2mm]},line cap=round,
-  pin/.style={circle,fill=white,draw=black,inner sep=1.3pt}]
-  \def\L{57.15}\def\al{30}\def\c{18}
-  \coordinate (O) at (0,0); \coordinate (C) at (0,-\c);
-  \coordinate (A) at (-90+\al:\L); \coordinate (B) at ($(C)+(-90+\al:\L)$);
-  \draw[fill=black!12] (-6,4) rectangle (6,-\c-4);
-  \draw[line width=2.2pt] (O) -- (A); \draw[line width=2.2pt] (C) -- (B); \draw[line width=1.5pt, black!60] (A) -- (B);
-  \node[pin] at (O) {}; \node[pin] at (C) {}; \node[pin] at (A) {}; \node[pin] at (B) {};
-  \node[left] at (-6,0) {$O$}; \node[left] at (-6,-\c) {$C$}; \node[left] at (A) {$A$}; \node[left] at (B) {$B$};
-  \draw[densely dashed] (O) -- (0,-40); \draw[->] (0,-30) arc[start angle=-90,end angle=-90+\al,radius=30]; \node at (-90+\al/2:34) {$\alpha$};
-  \draw[->,thick] (9,-3) arc[start angle=-20,end angle=60,radius=8] node[right]{$\omega$};
-  \draw[->,very thick,blue!70!black] (A) -- ++(\al:24) node[above]{$\vec v_A$};
-  \draw[->,very thick,blue!70!black] (B) -- ++(\al:24) node[right]{$\vec v_B = \vec v_A$};
-  \draw[->,thick,red!75!black] (B) -- ++({24*cos(\al)},0) node[below right]{$v_x = \omega L\cos\alpha$};
-  \draw[->,thick,red!75!black] (B) -- ++(0,{24*sin(\al)}) node[midway,left]{$v_y = \omega L\sin\alpha$};
-  \draw[->,thick] (30,-90) -- (42,-90) node[right]{$x$}; \draw[->,thick] (30,-90) -- (30,-78) node[above]{$y$};
-\end{tikzpicture}}
 
 \begin{document}
 
@@ -321,34 +212,34 @@ Phạm Văn Bách
 \toprule
 \textbf{Ký hiệu} & \textbf{Ý nghĩa} & \textbf{Đơn vị} \\ \midrule
 \endhead
+$a$ & Khoảng cách trung vị giữa hai điểm đánh dấu kề nhau trên ảnh nắn ($\approx 40$~pixel $=$ 3~mm) & pixel \\
+$D$ & Độ mở hình học của cơ cấu, $D = 2L\sin\alpha$ & mm \\
+$D_0$ & Độ mở hình học khi hai mặt ngón chạm nhau (5~mm ngón cứng; 24~mm ngón xúc giác) & mm \\
+$D_k$ & Độ mở hình học có bảng lực: 23,2; 43,2; 53,2; 63,2~mm (ngón cứng, lần 5); 37,1; 47,1; 57,1~mm (ngón xúc giác). Khi so các lần hiệu chuẩn, $D_1$, $D_2$, $D_3$ là các độ mở của từng lần (Mục~\ref{sec:coskiem}) & mm \\
+$d$ & Khe hở thực giữa hai mặt ngón, $d = D - D_0$ & mm \\
 $F$ & Lực kẹp của mỗi ngón (hai ngón ép lên vật hai lực bằng nhau, ngược chiều) & N \\
 $F^{*}$, $F_0$ & Lực yêu cầu (lực đặt); lực đặt ban đầu ở chế độ C & N \\
 $F_{ep}$, $F_{giu}$ & Lực ép khi đang cấp PWM; lực giữ đo 1~s sau khi tắt PWM & N \\
 $\hat F$, $F_k$ & Lực giữ dự kiến theo~\eqref{eq:fhat}; bảng lực giữ đo tại độ mở hiệu chuẩn $D_k$ & N \\
-$T_{motor}$, $T_{stall}$ & Mô-men động cơ; mô-men khi rotor bị giữ đứng yên (datasheet) & N\,m \\
-$T_{out}$, $T_j$ & Mô-men trên bánh vít; mô-men cần tại khâu dẫn của một ngón & N\,m \\
+$f$, $k_1$, $k_2$ & Tiêu cự camera; hệ số méo xuyên tâm & pixel, -- \\
 $i$ & Tỷ số truyền trục vít -- bánh vít & -- \\
-$\eta$ & Hiệu suất truyền động (từ trục động cơ tới má kẹp) & -- \\
-$\lambda$, $\varphi$, $\mu$ & Góc nâng ren trục vít; góc ma sát; hệ số ma sát & $^\circ$, $^\circ$, -- \\
-$L$ & Chiều dài khâu dẫn của cơ cấu hình bình hành (57,15~mm; đổi sang m khi tính mô-men) & mm \\
-$\alpha$, $\alpha_0$ & Góc khâu dẫn so với phương thẳng đứng; góc khi hai mặt ngón chạm nhau & $^\circ$ \\
-$D$ & Độ mở hình học của cơ cấu, $D = 2L\sin\alpha$ & mm \\
-$D_0$ & Độ mở hình học khi hai mặt ngón chạm nhau (5~mm ngón cứng; 24~mm ngón xúc giác) & mm \\
-$d$ & Khe hở thực giữa hai mặt ngón, $d = D - D_0$ & mm \\
-$D_k$ & Độ mở hình học có bảng lực: 23,2; 43,2; 53,2; 63,2~mm (ngón cứng, lần 5); 37,1; 47,1; 57,1~mm (ngón xúc giác). Khi so các lần hiệu chuẩn, $D_1$, $D_2$, $D_3$ là các độ mở của từng lần (Mục~\ref{sec:coskiem}) & mm \\
-$\Delta y$ & Chuyển vị của má kẹp theo phương vuông góc với phương đóng/mở & mm \\
-$V_{in}$ & Điện áp nguồn cấp cho động cơ & V \\
-PWM & Giá trị thanh ghi Goal PWM của XL430, 0--885; PWM\% $=$ PWM$/885\times 100\%$ là duty cycle & --, \% \\
-$\omega$, $n$ & Vận tốc góc khâu dẫn (bánh vít); tốc độ trục động cơ & rad/s, vòng/phút \\
-$v$, $\dot d$ & Vận tốc một má kẹp theo phương đóng/mở; tốc độ thay đổi khe hở ($\dot d = \dot D = 2v$) & mm/s \\
+$k$ & Số khung hình (frame) của cửa sổ lấy hiệu trong thuật toán phát hiện trượt & khung hình \\
 $k_c(D, \mathrm{PWM})$ & Hệ số hiệu chỉnh của mô hình lực bán thực nghiệm & -- \\
+$L$ & Chiều dài khâu dẫn của cơ cấu hình bình hành (57,15~mm; đổi sang m khi tính mô-men) & mm \\
 $m_{max}$, $S$ & Khối lượng vật lớn nhất giữ được (tính toán); hệ số an toàn & kg, -- \\
 $\mathbf p_i$, $\mathbf u_i$ & Vị trí điểm đánh dấu $i$ trên ảnh nắn; dịch chuyển của điểm đánh dấu so với tham chiếu & pixel \\
-$k$ & Số khung hình (frame) của cửa sổ lấy hiệu trong thuật toán phát hiện trượt & khung hình \\
-$a$ & Khoảng cách trung vị giữa hai điểm đánh dấu kề nhau trên ảnh nắn ($\approx 40$~pixel $=$ 3~mm) & pixel \\
+PWM & Giá trị thanh ghi Goal PWM của XL430, 0--885; PWM\% $=$ PWM$/885\times 100\%$ là duty cycle & --, \% \\
 $R$ & Độ đồng hướng MRVL & -- \\
 $s$ & Điểm trượt sau lọc EMA & -- \\
-$f$, $k_1$, $k_2$ & Tiêu cự camera; hệ số méo xuyên tâm & pixel, -- \\ \bottomrule
+$T_{motor}$, $T_{stall}$ & Mô-men động cơ; mô-men khi rotor bị giữ đứng yên (datasheet) & N\,m \\
+$T_{out}$, $T_j$ & Mô-men trên bánh vít; mô-men cần tại khâu dẫn của một ngón & N\,m \\
+$v$, $\dot d$ & Vận tốc một má kẹp theo phương đóng/mở; tốc độ thay đổi khe hở ($\dot d = \dot D = 2v$) & mm/s \\
+$V_{in}$ & Điện áp nguồn cấp cho động cơ & V \\
+$\alpha$, $\alpha_0$ & Góc khâu dẫn so với phương thẳng đứng; góc khi hai mặt ngón chạm nhau & $^\circ$ \\
+$\Delta y$ & Chuyển vị của má kẹp theo phương vuông góc với phương đóng/mở & mm \\
+$\eta$ & Hiệu suất truyền động (từ trục động cơ tới má kẹp) & -- \\
+$\lambda$, $\varphi$, $\mu$ & Góc nâng ren trục vít; góc ma sát; hệ số ma sát & $^\circ$, $^\circ$, -- \\
+$\omega$, $n$ & Vận tốc góc khâu dẫn (bánh vít); tốc độ trục động cơ & rad/s, vòng/phút \\ \bottomrule
 \end{longtable}}
 
 \clearpage
@@ -739,7 +630,7 @@ Từ các phân tích trên, đồ án chọn tay gắp điện hai ngón song s
   \node[blk, below=1.6cm of fw] (tab) {Bảng PWM -- lực\\ tại các độ mở hiệu chuẩn};
   \node[blk, left=1.1cm of tab, dashed] (lc) {Cảm biến lực + HX711\\ (chỉ khi hiệu chuẩn)};
   \node[blk, below=1.6cm of obj] (ts) {Cảm biến xúc giác\\ (gel + điểm đánh dấu + camera)};
-  \node[blk, below=1.6cm of mech] (jet) {Jetson: theo dõi điểm đánh dấu,\\ phát hiện trượt};
+  \node[blk, left=1.3cm of ts] (jet) {Jetson: theo dõi điểm đánh dấu,\\ phát hiện trượt};
   \draw[->] (user) -- (fw);
   \draw[->] (fw) -- node[above]{PWM} (mech);
   \draw[->] (mech) -- node[above]{lực $F$} (obj);
@@ -747,7 +638,7 @@ Từ các phân tích trên, đồ án chọn tay gắp điện hai ngón song s
   \draw[->, dashed] (lc) -- (tab);
   \draw[->] (obj) -- node[right]{biến dạng gel} (ts);
   \draw[->] (ts) -- node[above]{ảnh} (jet);
-  \draw[->, thick] (jet.north) -- ++(0,0.5) -| node[pos=0.25, above]{báo trượt: tăng $F^{*}$ thêm 0,5~N} ([xshift=6mm]fw.south);
+  \draw[->, thick] (jet.north) -- ++(0,0.5) -| node[pos=0, above right]{báo trượt: tăng $F^{*}$ thêm 0,5~N} ([xshift=6mm]fw.south);
   \node[tag, anchor=south east] at (mech.north east) {Chương~\ref*{sec:thietke}, \ref*{sec:chetaoht}};
   \node[tag, anchor=south east] at (fw.north east) {Chương~\ref*{sec:dieukhien}};
   \node[tag, anchor=south east] at (tab.north east) {Chương~\ref*{sec:dieukhien}, \ref*{sec:thucnghiem}};
@@ -788,7 +679,7 @@ Tự hãm & Có & Giữ vật khi ngắt điện, động cơ không nóng & L�
 Độ song song má kẹp & Suốt hành trình & Mặt tiếp xúc ổn định với vật hai mặt phẳng & Động học lý tưởng (Mục~\ref{sec:mohinh}); thước cặp không tải (Mục~\ref{sec:vitri}) và dưới tải (Mục~\ref{sec:danhgia}) \\
 Nhận diện trượt & Có, tăng lực khi trượt & Không cần biết trước khối lượng, ma sát & Thử bằng ngón tay và trên tay gắp (Mục~\ref{sec:slipthu}, \ref{sec:modecthu}) \\
 Khối lượng & Nhỏ, không quy định số & Lắp lên cánh tay robot nhỏ & Cân điện tử (Mục~\ref{sec:chetao}) \\
-Chi phí & Linh kiện phổ biến, in 3D & Kinh phí đồ án sinh viên & Danh mục linh kiện ở Bảng~\ref{tab:bom}; chưa lập bảng chi phí \\ \midrule
+Chi phí & Linh kiện phổ biến, in 3D & Kinh phí đồ án sinh viên & Giá linh kiện chính ở Bảng~\ref{tab:bom}; chưa đủ số liệu giá vật liệu \\ \midrule
 \multicolumn{4}{l}{\emph{Tiêu chí bổ sung, xác lập sau khi chế tạo}} \\
 Sai số lực & Báo cáo độ lặp, độ trôi giữa các lần hiệu chuẩn và sai số so với cảm biến lực & Có quy trình hiệu chuẩn tự động & Mục~\ref{sec:coskiem}, \ref{sec:saiso}, \ref{sec:kiemchungluc} \\
 Độ trễ phát hiện trượt & Báo cáo theo thao tác thử & Có log đồng bộ của chương trình và phần mềm nhúng & Mục~\ref{sec:slipthu}, \ref{sec:modecthu} \\ \bottomrule
@@ -799,8 +690,8 @@ Sai số lực & Báo cáo độ lặp, độ trôi giữa các lần hiệu chu
 \label{sec:mohinh}
 \begin{figure}[H]
   \centering
-  \hinhcocau
-  \caption{Mô hình hoá cơ cấu kẹp: hai cơ cấu hình bình hành $OABC$ đối xứng qua đường tâm (nét chấm gạch); khâu dẫn $OA$ in liền bánh vít, khâu bị dẫn $BC$, thanh truyền $AB$ mang má kẹp. Hệ trục: $x$ theo phương mở, $y$ hướng lên; góc $\alpha$ của khâu dẫn tính từ phương thẳng đứng, dương khi mở. Nét đứt: khâu dẫn ở vị trí hai mặt ngón chạm nhau ($\alpha_0$); $\Delta y$: chuyển vị của má kẹp theo phương $y$ giữa hai vị trí}
+  \hinhanh{co_cau_song_song.png}{\textwidth}
+  \caption{Mô hình hoá cơ cấu kẹp song song: hai cơ cấu hình bình hành đối xứng $OABC$ và $O'A'_1B'C'$ (khâu dẫn $OA$, khâu bị dẫn $BC$, thanh truyền $AB$ mang má kẹp), vẽ tại $\alpha = -15^\circ$}
   \label{fig:cocau}
 \end{figure}
 
@@ -809,12 +700,12 @@ Mỗi ngón kẹp là một cơ cấu bốn khâu bản lề dạng hình bình 
 \begin{equation}
   OA = BC = L = 57{,}15~\text{mm}, \qquad AB = OC .
 \end{equation}
-Khi khâu dẫn $OA$ quay một góc $\alpha$, khâu bị dẫn $BC$ quay cùng góc $\alpha$; thanh truyền $AB$ (nơi gắn má kẹp) chuyển động tịnh tiến theo quỹ đạo tròn bán kính $L$ mà không đổi hướng. Nhờ đó hai má kẹp giữ phương song song trong suốt hành trình; đây là kết quả của động học lý tưởng (khâu cứng, khớp không khe hở); độ song song đo dưới tải lệch tâm được trình bày ở Mục~\ref{sec:danhgia}. Hình~\ref{fig:nhieudomo} vẽ một ngón ở ba góc khâu dẫn: má kẹp vừa dịch theo phương $x$ vừa dịch theo phương $y$ theo cung tròn của điểm $B$.
+Khi khâu dẫn $OA$ quay một góc $\alpha$, khâu bị dẫn $BC$ quay cùng góc $\alpha$; thanh truyền $AB$ (nơi gắn má kẹp) chuyển động tịnh tiến theo quỹ đạo tròn bán kính $L$ mà không đổi hướng. Nhờ đó hai má kẹp giữ phương song song trong suốt hành trình; đây là kết quả của động học lý tưởng (khâu cứng, khớp không khe hở); độ song song đo dưới tải lệch tâm được trình bày ở Mục~\ref{sec:danhgia}. Hình~\ref{fig:nhieudomo} vẽ một ngón ở ba góc khâu dẫn: hai điểm $A$, $B$ quay theo hai cung tròn bán kính $L$ quanh $O$ và $C$, nên má kẹp vừa dịch theo phương $x$ vừa dịch theo phương $y$.
 
 \begin{figure}[H]
   \centering
-  \hinhanh{co_cau_nhieu_do_mo.pdf}{0.6\textwidth}
-  \caption{Một ngón kẹp ở ba góc khâu dẫn $\alpha = 0^\circ$, $25^\circ$ và $52^\circ$ (vẽ theo $L = 57{,}15$~mm; khoảng cách $OC$ chỉ để minh hoạ): thanh truyền $AB$ và má kẹp tịnh tiến theo cung tròn bán kính $L$, má kẹp giữ phương thẳng đứng}
+  \hinhanh{co_cau_nhieu_do_mo.pdf}{0.9\textwidth}
+  \caption{Một ngón kẹp ở ba góc khâu dẫn $\alpha = 0^\circ$, $25^\circ$ và $52^\circ$, hướng vẽ như Hình~\ref{fig:cocau} ($L = 57{,}15$~mm; $OC$ lấy theo Hình~\ref{fig:cocau}): điểm $A$ quay theo cung tròn tâm $O$, điểm $B$ theo cung tròn tâm $C$, cùng bán kính $L$, nên thanh truyền $AB$ (mang má kẹp) tịnh tiến và giữ nguyên hướng}
   \label{fig:nhieudomo}
 \end{figure}
 
@@ -828,7 +719,7 @@ Vị trí $\alpha = 0$ ($D = 0$) là mốc tính toán; ngón được thiết k
   \alpha_0 = \arcsin\frac{D_0}{2L}, \qquad d = D - D_0,
   \label{eq:alpha0}
 \end{equation}
-với $d$ là \emph{khe hở thực} giữa hai mặt ngón. Với bộ ngón cứng $D_0 = 5$~mm, $\alpha_0 = 2{,}51^\circ$; khe hở làm việc lớn nhất $d = 85$~mm ứng với $D_{max} = 90$~mm và $\alpha_{max} = 51{,}9^\circ$. Bộ ngón xúc giác dày hơn, $D_0 = 24$~mm, $\alpha_0 = 12{,}1^\circ$; cơ cấu vẫn mở tới $D_{max} = 90$~mm nên khe hở lớn nhất là 66~mm. Mọi công thức lực và vận tốc dùng $D$ (để có đúng $\cos\alpha$), còn bề rộng vật và lệnh của người dùng dùng $d$. Phần mềm nhúng dùng đúng quy ước này: mốc encoder ứng với $\alpha = 0$, thủ tục về vị trí gốc (home) đóng tới khi hai mặt ngón chạm nhau rồi đặt vị trí đó ứng với $D = D_0$ (sau khi trừ phần động cơ quay quá lúc ép, Mục~\ref{sec:vitri}), và $D = 2L\sin(\theta_{motor}/i)$ với $\theta_{motor}$ là góc trục động cơ tính từ mốc (Mục~\ref{sec:thuattoanfw}).
+với $d$ là \emph{khe hở thực} giữa hai mặt ngón. Với bộ ngón cứng $D_0 = 5$~mm, $\alpha_0 = 2{,}51^\circ$; khe hở làm việc lớn nhất $d = 85$~mm ứng với $D_{max} = 90$~mm và $\alpha_{max} = 51{,}9^\circ$. Bộ ngón xúc giác dày hơn, $D_0 = 24$~mm, $\alpha_0 = 12{,}1^\circ$; cơ cấu vẫn mở tới $D_{max} = 90$~mm nên khe hở lớn nhất là 66~mm. Mọi công thức lực và vận tốc dùng $D$ (để có đúng $\cos\alpha$), còn bề rộng vật và lệnh của người dùng tính theo $d$. Phần mềm nhúng dùng đúng quy ước này: mốc encoder ứng với $\alpha = 0$, thủ tục về vị trí gốc (home) đóng tới khi hai mặt ngón chạm nhau rồi đặt vị trí đó ứng với $D = D_0$ (sau khi trừ phần động cơ quay quá lúc ép, Mục~\ref{sec:vitri}), và $D = 2L\sin(\theta_{motor}/i)$ với $\theta_{motor}$ là góc trục động cơ tính từ mốc (Mục~\ref{sec:thuattoanfw}).
 
 Hình~\ref{fig:domo}a cho thấy quan hệ $D(\alpha)$ gần tuyến tính ở góc nhỏ rồi cong dần: càng gần giới hạn cơ khí (giới hạn cơ khí, $D = 113{,}0$~mm, $\alpha \approx 81^\circ$, Mục~\ref{sec:kqcokhi}) thì mỗi độ quay của khâu dẫn càng làm độ mở thay đổi ít. Hệ số $1/\cos\alpha$, xuất hiện trong công thức lực ở Mục~\ref{sec:tinhtoan}, tăng từ 1 ở khe hở 0 lên khoảng 1,6 ở khe hở 85~mm (Hình~\ref{fig:domo}b). Đây là một lý do hành trình làm việc được giới hạn ở $D_{max} = 90$~mm: mở xa hơn thì lực và độ phân giải vị trí đổi nhanh theo độ mở.
 
@@ -926,36 +817,41 @@ Bộ truyền trục vít -- bánh vít được chọn vì cho tỷ số truy�
 \label{sec:tinhtoan}
 Mục này xác định mô-men cần tại khâu dẫn để má kẹp tác dụng lên vật lực $F$, rồi suy ra lực kẹp theo mô-men động cơ.
 
-\textbf{Giả thiết:} cơ cấu ở trạng thái cân bằng tĩnh; bỏ qua trọng lượng các khâu, ma sát ở các khớp bản lề và biến dạng của khâu; lực kẹp $F$ là phản lực của vật lên \emph{một} má kẹp, đặt tại điểm $P$ trên mặt má, phương $x$; tải hai ngón đối xứng. $F$ tính bằng N, $L$ đổi sang mét khi tính mô-men (N\,m).
+\textbf{Giả thiết:} cơ cấu ở trạng thái cân bằng tĩnh; bỏ qua trọng lượng các khâu, ma sát ở các khớp bản lề và biến dạng của khâu; lực kẹp $F$ là phản lực của vật lên \emph{một} má kẹp, phương ngang (phương đóng/mở); tải hai ngón đối xứng. $F$ tính bằng N, $L$ đổi sang mét khi tính mô-men (N\,m). Mô-men cần tại khâu dẫn không phụ thuộc vị trí điểm kẹp trên má (kiểm tra bằng công ảo ở mục dưới), nên lực kẹp được quy về đặt tại khớp $B$ và tác dụng lên khâu $BC$ ($F_{grip}$ trong Hình~\ref{fig:luc}). Khi đó thanh truyền $AB$ chỉ chịu lực tại hai chốt $A$, $B$ nên là khâu hai lực: lực giữa $AB$ với khâu dẫn $OA$ và với khâu $BC$ hướng dọc $AB$.
 
-\subsection{Sơ đồ vật thể tự do}
-Hình~\ref{fig:luc} tách ba khâu động của một ngón.
-\begin{itemize}
-  \item \textbf{Khâu $BC$} chỉ chịu lực tại hai chốt $B$, $C$ (không có tải ngoài, bỏ qua trọng lượng), nên là khâu hai lực: lực $N$ hướng dọc $BC$.
-  \item \textbf{Thanh truyền $AB$ cùng má kẹp} chịu lực kẹp $F$ tại $P$, lực $N$ từ $BC$ tại $B$ (dọc $BC$) và lực từ khâu dẫn tại $A$. Vì có tải ngoài $F$, $AB$ \emph{không} phải khâu hai lực. Lấy mô-men đối với $A$: $N\,c\sin\gamma = F\,e$, với $c = AB$, $\gamma$ là góc giữa $AB$ và $BC$ (trong Hình~\ref{fig:luc}, $\gamma = \alpha$), $e$ là cánh tay đòn của $F$ đối với $A$. Vậy $N = Fe/(c\sin\gamma)$ phụ thuộc vị trí điểm kẹp; cân bằng lực cho lực tại $A$ bằng $F$ (phương $x$) cộng $N$ (dọc $BC$, tức song song $OA$).
-  \item \textbf{Khâu dẫn $OA$} chịu mô-men dẫn $T_j$ từ bánh vít, phản lực chốt tại $O$ và lực từ $AB$ tại $A$, gồm $F$ và $N$. Thành phần $N$ song song với $OA$ nên đi qua $O$, không tạo mô-men. Lấy mô-men đối với $O$:
-\end{itemize}
-\begin{equation}
-  \sum M_O = 0 \;\Rightarrow\; T_j = F\cdot L\cos\alpha ,
-\end{equation}
-vì cánh tay đòn của $F$ (phương $x$) đối với $O$ là hình chiếu của $OA$ lên phương $y$, bằng $L\cos\alpha$.
-
+\subsection{Cân bằng mô-men các khâu}
+Trong Hình~\ref{fig:luc}, $l_1 = BC = L$; $\alpha_1$ là góc của $BC$ (cũng là của $OA$, vì $OA \parallel BC$) so với phương thẳng đứng; $\alpha_2$ là góc giữa $BC$ và đường vuông góc hạ từ $C$ xuống đường $AB$.
 \begin{figure}[H]
   \centering
-  \resizebox{\textwidth}{!}{\hinhfbd}
-  \caption{Sơ đồ vật thể tự do của các khâu một ngón tại $\alpha = 30^\circ$: (a) khâu dẫn $OA$ chịu mô-men $T_j$, phản lực chốt $O_x$, $O_y$ và lực từ thanh truyền ($F$ và $N$); (b) khâu $BC$ là khâu hai lực; (c) thanh truyền $AB$ và má kẹp chịu lực kẹp $F$ tại $P$ (cánh tay đòn $e$ đối với $A$), lực $N$ từ $BC$ và lực từ $OA$. Đỏ: lực giữa $OA$ và $AB$ và lực kẹp; xanh: lực của khâu $BC$}
+  \hinhanh{phan_tich_luc.png}{0.6\textwidth}
+  \caption{Sơ đồ phân tích lực trên một ngón (hướng vẽ như Hình~\ref{fig:cocau}): lực kẹp $F_{grip}$ ($= F$) quy về khớp $B$; $F_{BC}$, $F_{AO}$: lực dọc thanh truyền $AB$ tác dụng lên khâu $BC$ và khâu dẫn $OA$; nét đứt xanh: cánh tay đòn của hai lực này đối với $C$ và $O$; $l_1 = BC = L$}
   \label{fig:luc}
 \end{figure}
+\begin{itemize}
+  \item \textbf{Khâu $BC$} quay quanh $C$, chịu lực kẹp $F$ tại $B$ và lực $F_{BC}$ (dọc $AB$) từ thanh truyền. Cánh tay đòn của $F$ (phương ngang) đối với $C$ là $L\cos\alpha_1$, của $F_{BC}$ là $L\cos\alpha_2$:
+  \begin{equation}
+    \sum M_C = 0 \;\Rightarrow\; F\,L\cos\alpha_1 = F_{BC}\,L\cos\alpha_2 .
+  \end{equation}
+  \item \textbf{Khâu dẫn $OA$} quay quanh $O$, chịu mô-men dẫn $T_j$ từ bánh vít và lực $F_{AO}$ (dọc $AB$) từ thanh truyền. Vì $OA \parallel BC$ và $OA = BC$, khoảng cách từ $O$ tới đường $AB$ cũng bằng $L\cos\alpha_2$:
+  \begin{equation}
+    \sum M_O = 0 \;\Rightarrow\; T_j = F_{AO}\,L\cos\alpha_2 .
+  \end{equation}
+  \item \textbf{Thanh truyền $AB$} là khâu hai lực nên $F_{AO} = F_{BC}$. Thay vào hai phương trình trên:
+\end{itemize}
+\begin{equation}
+  T_j = F\cdot L\cos\alpha ,
+\end{equation}
+với $\alpha \equiv \alpha_1$ là góc khâu dẫn tại thời điểm kẹp.
 
 \subsection{Kiểm tra bằng nguyên lý công ảo}
-Cho khâu dẫn quay một góc ảo $\delta\alpha$; má kẹp tịnh tiến nên mọi điểm của nó, kể cả $P$, dịch theo phương $x$ một đoạn $\delta x = L\cos\alpha\,\delta\alpha$. Với các giả thiết trên, công ảo của mô-men dẫn bằng công ảo của lực kẹp:
+Cho khâu dẫn quay một góc ảo $\delta\alpha$; má kẹp tịnh tiến nên mọi điểm của nó dịch theo phương đóng/mở một đoạn $\delta x = L\cos\alpha\,\delta\alpha$. Với các giả thiết trên, công ảo của mô-men dẫn bằng công ảo của lực kẹp:
 \begin{equation}
   T_j\,\delta\alpha = F\,\delta x = F\,L\cos\alpha\,\delta\alpha
   \;\Rightarrow\;
   \boxed{T_j = F\cdot L\cos\alpha}
   \label{eq:Tj}
 \end{equation}
-cùng kết quả với sơ đồ vật thể tự do, và cho thấy $T_j$ không phụ thuộc vị trí điểm kẹp trên má (khác với lực $N$ trong khâu $BC$ và phản lực ở các chốt). $\alpha$ là góc khâu dẫn tại thời điểm kẹp, liên hệ với độ mở $D$ qua~\eqref{eq:D}.
+cùng kết quả với cân bằng mô-men ở trên, và cho thấy $T_j$ không phụ thuộc vị trí điểm kẹp trên má, nên việc quy lực kẹp về khớp $B$ không làm thay đổi $T_j$ (lực trong các khâu và phản lực ở các chốt thì phụ thuộc vị trí điểm kẹp). $\alpha$ là góc khâu dẫn tại thời điểm kẹp, liên hệ với độ mở $D$ qua~\eqref{eq:D}.
 
 \subsection{Lực kẹp theo mô-men động cơ}
 Một trục vít dẫn hai bánh vít, mỗi bánh vít chịu mô-men $T_j$ của một ngón; với tải đối xứng, kết hợp~\eqref{eq:Tout} và~\eqref{eq:Tj}:
@@ -993,8 +889,8 @@ Hình~\ref{fig:lucly} vẽ~\eqref{eq:F} theo khe hở của bộ ngón cứng �
 \label{sec:vantoc}
 \begin{figure}[H]
   \centering
-  \hinhvantoc
-  \caption{Véc-tơ vận tốc của một ngón tại $\alpha = 30^\circ$: khâu dẫn quay với vận tốc góc $\omega$; vì $AB$ tịnh tiến, $\vec v_B = \vec v_A$, vuông góc với $OA$, độ lớn $\omega L$; thành phần theo phương đóng/mở $v_x = \omega L\cos\alpha$}
+  \hinhanh{phan_tich_van_toc.png}{0.6\textwidth}
+  \caption{Sơ đồ véc-tơ vận tốc của một ngón (hướng vẽ như Hình~\ref{fig:cocau}): $\vec v_A$, $\vec v_B$ là vận tốc của điểm $A$, $B$, vuông góc với $OA$ và $BC$; $\vec v_{AB}$: phương của vận tốc tương đối giữa hai điểm của thanh truyền (vuông góc với $AB$); vì $AB$ tịnh tiến, vận tốc tương đối này bằng 0 và $\vec v_B = \vec v_A$}
   \label{fig:ptvantoc}
 \end{figure}
 \textbf{Giả thiết} (Hình~\ref{fig:ptvantoc})\textbf{:} khâu dẫn $OA$ quay với vận tốc góc $\omega$ (rad/s), không tải. Vì $AB$ tịnh tiến ($\omega_{AB} = 0$), theo định lý hợp vận tốc cho hai điểm cùng khâu:
@@ -1046,7 +942,7 @@ Mô-men 1,12--1,29~N\,m mỗi bánh vít bằng khoảng 19--22\% mô-men lớn 
 Các nhận định định tính: răng nhựa in FDM yếu nhất tại chân răng; nhựa mòn nhanh khi trượt khô trên nhau. Với bánh răng trụ in FDM bằng PLA, ABS và PETG ăn khớp với bánh răng thép, Tunalioglu và Agca tính độ mòn theo mô hình Archard và đo khối lượng mất đi trên máy thử mòn: mòn lớn nhất ở chân răng của bánh dẫn tại chỗ vào khớp, gần bằng không ở tâm ăn khớp; PETG mòn ít hơn ABS khoảng 30\% và ít hơn PLA khoảng 40\%, tuổi thọ dài hơn PLA 22\%~\cite{tunalioglu2022}. Nghiên cứu này không xét trục vít -- bánh vít và PET-CF, nên chỉ dùng để giải thích định tính vị trí mòn và ảnh hưởng của vật liệu. Giới hạn chịu tải của bộ truyền vì vậy được xác định bằng thực nghiệm (Mục~\ref{sec:truot}): lực bão hoà 17--23~N và giảm sau mỗi lần nhảy răng.
 
 \ketluanchuong
-Mỗi ngón là một cơ cấu hình bình hành một bậc tự do; toàn hệ hai ngón và trục vít cũng có một bậc tự do. Độ mở hình học $D = 2L\sin\alpha$, khe hở thực $d = D - D_0$, hai mặt ngón chạm nhau tại $\alpha_0 = \arcsin(D_0/2L)$; má kẹp đi theo cung tròn nên dịch theo phương vuông góc tới khoảng 22~mm trên toàn hành trình và 0,2--0,7~mm cho mỗi milimét siết thêm. Phân tích lực tĩnh bằng sơ đồ vật thể tự do và công ảo cho $T_j = FL\cos\alpha$ mỗi ngón và $F = T_{motor}\,i\,\eta/(2L\cos\alpha)$. Mô-men cần cho 20~N nằm trong mô-men kẹt của XL430, nhưng đòi hỏi PWM ở vùng mà bộ truyền in 3D đã trượt, nên lực lớn nhất bị giới hạn bởi bộ truyền; tính tự hãm và giới hạn bền được kiểm chứng bằng thực nghiệm ở Chương~\ref{sec:thucnghiem}, hệ số an toàn của răng cần thêm độ bền uốn của PET-CF in theo hướng in.
+Mỗi ngón là một cơ cấu hình bình hành một bậc tự do; toàn hệ hai ngón và trục vít cũng có một bậc tự do. Độ mở hình học $D = 2L\sin\alpha$, khe hở thực $d = D - D_0$, hai mặt ngón chạm nhau tại $\alpha_0 = \arcsin(D_0/2L)$; má kẹp đi theo cung tròn nên dịch theo phương vuông góc tới khoảng 22~mm trên toàn hành trình và 0,2--0,7~mm cho mỗi milimét siết thêm. Phân tích lực tĩnh bằng cân bằng mô-men các khâu và công ảo cho $T_j = FL\cos\alpha$ mỗi ngón và $F = T_{motor}\,i\,\eta/(2L\cos\alpha)$. Mô-men cần cho 20~N nằm trong mô-men kẹt của XL430, nhưng đòi hỏi PWM ở vùng mà bộ truyền in 3D đã trượt, nên lực lớn nhất bị giới hạn bởi bộ truyền; tính tự hãm và giới hạn bền được kiểm chứng bằng thực nghiệm ở Chương~\ref{sec:thucnghiem}, hệ số an toàn của răng cần thêm độ bền uốn của PET-CF in theo hướng in.
 
 
 % =====================================================================
@@ -1177,31 +1073,31 @@ Trục vít và hai bánh vít, mỗi bánh vít in liền với khâu dẫn c�
 
 Trình tự lắp: (1) lắp ổ bi vào các lỗ khớp của khâu dẫn -- bánh vít và các khâu; (2) lắp động cơ XL430 vào đế, lắp trục vít lên trục động cơ qua khớp nối, đặt hai ổ đỡ trục vít; (3) đặt hai bánh vít vào vỏ hộp hai bên trục vít; (4) lắp khâu bị dẫn, thanh truyền và má kẹp của từng ngón; (5) về vị trí gốc để kiểm tra hai ngón đóng đối xứng. Khoảng cách trục giữa trục vít và bánh vít không có cơ cấu điều chỉnh: nó do vị trí lỗ trục trên vỏ hộp quyết định, và được chọn qua các lần in lắp thử là mức khít nhất còn lắp được mà chưa gãy răng (Mục~\ref{sec:truot}).
 
-Bảng~\ref{tab:bom} liệt kê linh kiện và vật liệu của hệ thống. Bảng không ghi giá vì không thống kê được đầy đủ chi phí vật liệu đúc và các lần in thử.
+Bảng~\ref{tab:bom} liệt kê linh kiện và vật liệu của hệ thống. Cột giá chỉ ghi các linh kiện chính có số liệu: động cơ XL430-W250 và bo OpenRB-150 mua chung một bộ giá 1.500.000~đồng, camera IMX219 giá 367.000~đồng mỗi chiếc (734.000~đồng cho hai cảm biến); tổng các mục có giá là 2.234.000~đồng. Các mục còn lại (vật liệu in, silicone, ổ bi, LED, nguồn, cáp) không có số liệu giá đầy đủ nên không ghi, và Jetson Orin NX là thiết bị xử lý dùng chung, không tính vào chi phí tay gắp.
 \begin{table}[H]
 \centering
 \caption{Danh mục linh kiện và vật liệu (BOM) cho một tay gắp và hai cảm biến xúc giác}
 \label{tab:bom}
 \small
-\begin{tabular}{p{3.0cm}p{6.6cm}rp{3.6cm}}
+\begin{tabular}{p{2.5cm}p{5.4cm}rp{3.2cm}r}
 \toprule
-\textbf{Phân hệ} & \textbf{Linh kiện / vật liệu} & \textbf{SL} & \textbf{Ghi chú} \\ \midrule
-Dẫn động & Động cơ Dynamixel XL430-W250-T & 1 & ROBOTIS \\
-Điều khiển & Bo OpenRB-150 & 1 & ROBOTIS \\
-Nguồn & Bộ nguồn 12~V của ROBOTIS & 1 & Cấp cho động cơ qua OpenRB-150 \\
-Bộ truyền & Trục vít 1 mối; bánh vít 20 răng in liền khâu dẫn & 1 + 2 & PET-CF (Bambu Lab) \\
-Cơ cấu & Ổ bi MR63ZZ ($3\times 6\times 2{,}5$~mm) & 32 & Khớp và đỡ trục vít \\
- & Trục trơn $\varnothing 3$~mm dài 25~mm & 6 & Chốt khớp \\
- & Trục trơn $\varnothing 3$~mm dài 12,5~mm & 4 & Chốt khớp \\
- & Vít M3 & 14 & \\
- & Khâu, má kẹp, đế, vỏ hộp & -- & PLA Basic, PETG Basic \\
-Cảm biến xúc giác & Camera IMX219 & 2 & Một camera mỗi ngón \\
- & Dải LED COB 5~V & 2 & Lấy nguồn 5~V từ Jetson \\
- & Silicone Solaris (gel trong), Dragon Skin (điểm đánh dấu, lớp phủ), pigment đen và trắng, Novocs & -- & Smooth-On \\
- & Tấm acrylic (cửa sổ), khuôn đúc in resin & 2 & \\
-Xử lý ảnh & Jetson Orin NX 16~GB Developer Kit & 1 & Đặt ngoài tay gắp \\
-Kết nối & Cáp USB -- USB-C & 2 & Máy tính -- Jetson, Jetson -- OpenRB-150 \\
-Hiệu chuẩn & Cảm biến lực 10~kg, mạch HX711 & 1 & Chỉ dùng trên bàn đo \\ \bottomrule
+\textbf{Phân hệ} & \textbf{Linh kiện / vật liệu} & \textbf{SL} & \textbf{Ghi chú} & \textbf{Giá (đồng)} \\ \midrule
+Dẫn động & Động cơ Dynamixel XL430-W250-T & 1 & ROBOTIS & \multirow{2}{*}{1.500.000} \\
+Điều khiển & Bo OpenRB-150 & 1 & ROBOTIS &  \\
+Nguồn & Bộ nguồn 12~V của ROBOTIS & 1 & Cấp cho động cơ qua OpenRB-150 & -- \\
+Bộ truyền & Trục vít 1 mối; bánh vít 20 răng in liền khâu dẫn & 1 + 2 & PET-CF (Bambu Lab) & -- \\
+Cơ cấu & Ổ bi MR63ZZ ($3\times 6\times 2{,}5$~mm) & 32 & Khớp và đỡ trục vít & -- \\
+ & Trục trơn $\varnothing 3$~mm dài 25~mm & 6 & Chốt khớp & -- \\
+ & Trục trơn $\varnothing 3$~mm dài 12,5~mm & 4 & Chốt khớp & -- \\
+ & Vít M3 & 14 & & -- \\
+ & Khâu, má kẹp, đế, vỏ hộp & -- & PLA Basic, PETG Basic & -- \\
+Cảm biến xúc giác & Camera IMX219 & 2 & Một camera mỗi ngón & $2\times 367.000$ \\
+ & Dải LED COB 5~V & 2 & Lấy nguồn 5~V từ Jetson & -- \\
+ & Silicone Solaris (gel trong), Dragon Skin (điểm đánh dấu, lớp phủ), pigment đen và trắng, Novocs & -- & Smooth-On & -- \\
+ & Tấm acrylic (cửa sổ), khuôn đúc in resin & 2 & & -- \\
+Xử lý ảnh & Jetson Orin NX 16~GB Developer Kit & 1 & Đặt ngoài tay gắp & -- \\
+Kết nối & Cáp USB -- USB-C & 2 & Máy tính -- Jetson, Jetson -- OpenRB-150 & -- \\
+Hiệu chuẩn & Cảm biến lực 10~kg, mạch HX711 & 1 & Chỉ dùng trên bàn đo & -- \\ \bottomrule
 \end{tabular}
 \end{table}
 \begin{figure}[H]
@@ -1534,7 +1430,7 @@ trong đó $\hat F^{-1}$ là nghiệm của $\hat F(\mathrm{PWM}, D) = F^{*}$, t
   \draw[->] (mot2) -- (mech2);
   \draw[->] (mech2) -- node[above]{$F$} (obj);
   \node[blk, below=1.7cm of obj, font=\footnotesize] (cam) {Hai IMX219 + Jetson:\\ phát hiện trượt};
-  \node[blk, below=1.7cm of ol, font=\footnotesize] (inc) {Phần mềm nhúng: $\Delta F \mathrel{+}= 0{,}5$~N\\ rồi siết lại};
+  \node[blk, below=1.7cm of ol, xshift=1.1cm, font=\footnotesize] (inc) {Phần mềm nhúng: $\Delta F \mathrel{+}= 0{,}5$~N\\ rồi siết lại};
   \draw[->, thick] (obj) -- node[right, font=\footnotesize]{trường dịch chuyển điểm đánh dấu} (cam);
   \draw[->, thick] (cam) -- node[above, font=\footnotesize]{\texttt{T} (báo trượt)} (inc);
   \draw[->, thick] (inc.west) -| node[pos=0.85,left]{$\Delta F$} (sum.south);
@@ -1593,7 +1489,7 @@ Phần mềm nhúng trên OpenRB-150 nhận lệnh qua Serial (115\,200~baud) v�
 
 
 Hình~\ref{fig:luudokep} tóm tắt các bước trên dưới dạng lưu đồ.
-\begin{figure}[H]
+\begin{figure}[!tbp]
 \centering
 \resizebox{!}{0.82\textheight}{%
 \begin{tikzpicture}[font=\small, >={Stealth[length=2mm]}, node distance=0.75cm,
@@ -2081,7 +1977,7 @@ Chương trình theo dõi điểm đánh dấu có ID cố định trên ảnh �
 \label{sec:thucnghiem}
 
 Chương này trình bày các thực nghiệm theo phương pháp ở Chương~\ref{sec:dieukhien} và~\ref{sec:slip}, rồi đối chiếu với yêu cầu kỹ thuật. Bảng~\ref{tab:cacthunghiem} tóm tắt mục đích, thiết bị, điều kiện và nguồn dữ liệu của từng bài; các mục sau trình bày kết quả, sai số và thảo luận. Mỗi kết quả được ghi rõ là \emph{đo trực tiếp}, \emph{suy từ encoder}, hay \emph{tính toán}. Log thô và tệp xử lý của từng bài được liệt kê ở Phụ lục~\ref{app:mau}.
-\begin{table}[H]
+\begin{table}[!tbp]
 \centering
 \caption{Các thực nghiệm của đồ án}
 \label{tab:cacthunghiem}
@@ -2257,7 +2153,7 @@ $\max|e|$ (N) & 3,26 & \multicolumn{3}{c}{1,54} & \multicolumn{3}{c}{1,34} \\ \b
   \item Ở 8~N tại $D = 23{,}2$~mm ($-12\%$), PWM 168 nằm giữa hai mức mà bảng tăng vọt từ 6,7~N (PWM 160, ngưỡng ma sát nghỉ) lên 9,9~N (PWM 180); nội suy tuyến tính trên đoạn này cho lực cao hơn thực tế.
   \item Ở 5~N tại $D = 63{,}2$~mm ($-18\%$, độ lệch 0,54~N), PWM 112--114 nằm trong vùng kick start; lực giảm dần qua các lượt, từ 4,73 xuống 3,66~N. Hiện tượng giảm dần ở 5 và 8~N cũng thấy ở lần chạy với bảng lần 4.
 \end{itemize}
-Ở lần chạy tại $D = 63{,}2$~mm, phần mềm nhúng còn dùng phần bù biến dạng dạng đường thẳng, nên ở 15~N bề rộng đọc là 23,3~mm và bảng được tra tại $D = 66{,}3$~mm (ngoại suy theo $1/\cos\alpha$, chênh khoảng 3\%); sai số ở mức này vẫn chỉ $-1\%$. Kết luận: sau khi hiệu chuẩn lại, điều khiển lực vòng hở đặt lực với RMSE khoảng 0,6~N tại các độ mở có bảng, và hơi thiếu lực một cách có hệ thống; sai số lớn nhất (12--18\%) rơi vào vùng kick start và đoạn bảng tăng vọt quanh ngưỡng ma sát nghỉ. Sai số giữa hai độ mở có bảng (phần nội suy) của bảng ngón cứng chưa được kiểm chứng; với ngón xúc giác, phần nội suy được kiểm tra ở cuối mục này.
+Ở lần chạy tại $D = 63{,}2$~mm, phần mềm nhúng còn dùng phần bù biến dạng theo đường thẳng, nên ở 15~N bề rộng đọc là 23,3~mm và bảng được tra tại $D = 66{,}3$~mm (ngoại suy theo $1/\cos\alpha$, chênh khoảng 3\%); sai số ở mức này vẫn chỉ $-1\%$. Kết luận: sau khi hiệu chuẩn lại, điều khiển lực vòng hở đặt lực với RMSE khoảng 0,6~N tại các độ mở có bảng, và hơi thiếu lực một cách có hệ thống; sai số lớn nhất (12--18\%) rơi vào vùng kick start và đoạn bảng tăng vọt quanh ngưỡng ma sát nghỉ. Sai số giữa hai độ mở có bảng (phần nội suy) của bảng ngón cứng chưa được kiểm chứng; với ngón xúc giác, phần nội suy được kiểm tra ở cuối mục này.
 
 \textbf{Với ngón xúc giác.} Để kiểm tra bảng lực (đo bằng ngón cứng) khi kẹp bằng ngón xúc giác, phép thử được chạy lại với một ngón cứng (bộ 3~mm) gắn cảm biến lực và ngón đối diện là cảm biến xúc giác thứ hai, tức đúng cách mặt gel ấn vào vật ở chế độ \texttt{C}. Phép thử được làm tại ba độ mở: chồng cảm biến lực và gá dày 22,1~mm (đo bằng thước) cho độ mở cơ cấu khi chạm khoảng 37~mm, nằm giữa hai bảng 23,2 và 43,2~mm; thêm miếng đệm 10~mm hoặc 20~mm cho khoảng 47~mm (giữa 43,2 và 53,2~mm) và 57~mm (giữa 53,2 và 63,2~mm). Với ngón xúc giác, bề rộng đọc lúc ép giảm dần theo lực (tại độ mở 37~mm, từ 23,4--23,7~mm ở 2~N xuống 11,1~mm ở 15~N). Mặt gel chỉ lún khoảng 1~mm, nên phần giảm này chủ yếu là biến dạng đàn hồi của bộ truyền và các khâu, cùng hiện tượng đã đo và bù cho bộ ngón cứng ở trên. Vì vậy phép thử dùng ngưỡng kẹp hụt 30\% thay cho 50\% (lệnh \texttt{Q}, chỉ có trong phần mềm nhúng đo kiểm). Kết quả năm lượt mỗi độ mở ở Bảng~\ref{tab:kiemchungxucgiac}.
 \begin{table}[H]
@@ -2944,7 +2840,7 @@ Tải trọng gắp & $\approx 0{,}5$~kg & 0,17--0,7~kg tính theo~\eqref{eq:mma
 Vận tốc thay đổi khe hở & 10--75~mm/s & 6,6--34,8~mm/s tuỳ PWM; 2,66~s cho đoạn 80 $\to$ 3~mm ở PWM 100\% & E & Đạt một phần \\
 Nhận diện trượt, tăng lực & Có & Thử bằng ngón tay: 6/6 và 8/9 thao tác, 0,8--1,0 lần báo sai mỗi phút giữ yên; trên tay gắp, phản ứng 38--121~ms sau tín hiệu báo trượt; đối chứng trên miếng xốp (5 lượt mỗi phương án): A tụt 5/5, C giữ 5/5 ở 1,7--2,2~N, B giữ 5/5 ở 6,2~N; trên cốc nhựa (5 lượt mỗi phương án): A rơi 5/5 ở 4~N, B giữ 5/5 ở 8~N, C giữ 5/5 ở 4,5--6,5~N; cốc dán giấy nhám: A rơi 5/5, C giữ 5/5 ở 4,5--5,5~N; chai kẹp lệch tâm ở 4~N: giữ 5/5, xoay 3--18° rồi dừng; ở 1,6~N chai xoay 90° và có lượt không báo trượt & Đ & Hoạt động ở mức nguyên mẫu; lực thực trên vật chưa đo \\
 Khối lượng & Nhỏ & 222~g (ngón cứng, kể cả OpenRB-150); cấu hình ngón xúc giác chưa cân & Đ & -- \\
-Chi phí & Linh kiện phổ biến, in 3D & Có danh mục linh kiện (Bảng~\ref{tab:bom}), chưa có bảng chi phí & C & Chưa đánh giá \\ \midrule
+Chi phí & Linh kiện phổ biến, in 3D & Có danh mục và giá linh kiện chính (Bảng~\ref{tab:bom}); chưa đủ số liệu giá vật liệu & C & Chưa đánh giá \\ \midrule
 Sai số lực (bổ sung) & -- & Kiểm chứng độc lập bằng cảm biến lực tại các độ mở có bảng: RMSE 0,58--0,64~N (ngón cứng), 0,51--0,64~N (ngón xúc giác); ở độ mở giữa hai bảng (ngón xúc giác) RMSE 1,07~N; nội suy của bảng ngón cứng chưa thử & Đ & Đạt tại độ mở có bảng; giữa hai bảng sai số khoảng gấp đôi \\
 Độ trễ trượt (bổ sung) & -- & 1,57--2,33~s theo thao tác thử (gồm thời gian người thử); đầu -- cuối 92--171~ms khi tải tăng đột ngột và 162--379~ms khi vặn cốc (mỗi kiểu 3 lượt, quay chậm 240~khung hình/s) & Đ & Đo được \\ \bottomrule
 \end{tabular}
@@ -2985,7 +2881,7 @@ Các thực nghiệm cho thấy: bộ truyền PET-CF giới hạn lực ở 17-
 \label{sec:ketluan}
 Đồ án đặt mục tiêu thiết kế, chế tạo một tay gắp song song hai ngón từ linh kiện phổ biến và chi tiết in 3D, đặt được lực kẹp, giữ được vật khi ngắt điện và nhận diện được dấu hiệu trượt để tăng lực. Các kết quả đã đạt được:
 \begin{itemize}
-  \item \textbf{Thiết kế và chế tạo.} Tay gắp dùng hai cơ cấu hình bình hành và một trục vít dẫn hai bánh vít ($i = 20$) in 3D, động cơ XL430-W250 điều khiển PWM qua OpenRB-150; khối lượng 222~g ở cấu hình ngón cứng. Mô hình động học, lực tĩnh (sơ đồ vật thể tự do và công ảo) và vận tốc cho $F = T_{motor}\,i\,\eta/(2L\cos\alpha)$ và $\dot d = 2\omega L\cos\alpha$.
+  \item \textbf{Thiết kế và chế tạo.} Tay gắp dùng hai cơ cấu hình bình hành và một trục vít dẫn hai bánh vít ($i = 20$) in 3D, động cơ XL430-W250 điều khiển PWM qua OpenRB-150; khối lượng 222~g ở cấu hình ngón cứng. Mô hình động học, lực tĩnh (cân bằng mô-men các khâu và công ảo) và vận tốc cho $F = T_{motor}\,i\,\eta/(2L\cos\alpha)$ và $\dot d = 2\omega L\cos\alpha$.
   \item \textbf{Điều khiển lực vòng hở và hiệu chuẩn.} Bảng PWM -- lực được lập bằng quy trình hiệu chuẩn tự động tại bốn độ mở (lần 5). Trong điều kiện đo, lực giữ đặt được 1,1--16,8~N, độ lặp giữa ba lượt 0,02--0,35~N; kick start hạ lực nhỏ nhất từ khoảng 7--10~N xuống 1,1--1,3~N. Hiệu suất ước lượng 16--23\%. Quy luật $1/\cos\alpha$ không đủ: ở PWM 200--280 lực lệch dự báo từ $-18\%$ đến $+14\%$ tuỳ độ mở, nên phần mềm nhúng nội suy giữa bốn bảng đo. Kiểm chứng độc lập ngay sau khi hiệu chuẩn lại cho RMSE khoảng 0,6~N tại các độ mở có bảng.
   \item \textbf{Tự hãm.} Lực giữ 1~s sau khi tắt PWM bằng 98--100\% lực ép; sau 10 phút không siết lại còn khoảng 91--94\% (10 và 14~N, ba lượt, ngón cứng và ngón xúc giác).
   \item \textbf{Tải trọng gắp.} Với hai ngón cứng ở lực 15~N mỗi ngón, tay gắp giữ được cốc 0,5~kg quấn khăn sợi siêu mịn ở cả năm lượt (30--85~s, không phải siết lại); với thành cốc trơn, cốc tụt.
@@ -3116,6 +3012,7 @@ Phần mềm được tách thành ba nhóm: phần mềm nhúng \textbf{chạy 
 
 \begin{thebibliography}{99}
 \addcontentsline{toc}{chapter}{Tài liệu tham khảo}
+\item[]\hspace*{-\labelwidth}\hspace*{-\labelsep}\textbf{Tiếng Anh}
 \bibitem{hx711} Avia Semiconductor, \emph{HX711: 24-Bit Analog-to-Digital Converter (ADC) for Weigh Scales}, datasheet. \url{https://cdn.sparkfun.com/datasheets/Sensors/ForceFlex/hx711_english.pdf}
 \bibitem{bambupetcf} Bambu Lab, \emph{Bambu PET-CF Technical Data Sheet}, V3.0. \url{https://cdn.shopify.com/s/files/1/0224/5205/files/Bambu_PET-CF_Technical_Data_Sheet.pdf}
 
@@ -3131,11 +3028,10 @@ Phần mềm được tách thành ba nhóm: phần mềm nhúng \textbf{chạy 
 \bibitem{li2023mdm} M. Li, T. Li and Y. Jiang, ``Marker Displacement Method Used in Vision-Based Tactile Sensors---From 2D to 3D: A Review'', \emph{IEEE Sensors Journal}, Vol. 23, No. 8, 2023, pp. 8042--8059.
 \bibitem{lucas1981} B. D. Lucas and T. Kanade, ``An Iterative Image Registration Technique with an Application to Stereo Vision'', \emph{Proceedings of the 7th International Joint Conference on Artificial Intelligence (IJCAI)}, 1981, pp. 674--679.
 \bibitem{mardia2000} K. V. Mardia and P. E. Jupp, \emph{Directional Statistics}, John Wiley \& Sons, 2000.
-\bibitem{michaudA167} Michaud Chailly, \emph{Engrenage à vis cylindrique -- Montage carter, modèle A1-67 (entraxe 25~mm)}, fiche catalogue. \url{https://michaud-chailly.fr/custom/docs/modele/a1-67_tr/engrenage-vis-cylindrique-montage-carter-a1-67-a1_67-lmod1.pdf}
 \bibitem{muthusamy2020} R. Muthusamy, X. Huang, Y. Zweiri, L. Seneviratne and D. Gan, ``Neuromorphic Event-Based Slip Detection and Suppression in Robotic Grasping and Manipulation'', \emph{IEEE Access}, Vol. 8, 2020, pp. 153364--153384.
 \bibitem{nvgst} NVIDIA, ``Accelerated GStreamer'', \emph{NVIDIA Jetson Linux Developer Guide}, R35.6. \url{https://docs.nvidia.com/jetson/archives/r35.6.0/DeveloperGuide/SD/Multimedia/AcceleratedGstreamer.html}
-\bibitem{robotiq2f85} Robotiq, \emph{2F-85 and 2F-140 Adaptive Grippers}. \url{https://robotiq.com/products/2f85-140-adaptive-robot-gripper}
 \bibitem{orinnx} NVIDIA, \emph{Jetson Orin NX Series Modules Data Sheet} (DS-10712-001). \url{https://openzeka.com/wp-content/uploads/2022/03/Jetson-Orin-NX-Module-Series-Datasheet.pdf}
+\bibitem{robotiq2f85} Robotiq, \emph{2F-85 and 2F-140 Adaptive Grippers}. \url{https://robotiq.com/products/2f85-140-adaptive-robot-gripper}
 \bibitem{openrb150} ROBOTIS, \emph{OpenRB-150 e-Manual}. \url{https://emanual.robotis.com/docs/en/parts/controller/openrb-150/}
 \bibitem{xl430} ROBOTIS, \emph{XL430-W250-T e-Manual}. \url{https://emanual.robotis.com/docs/en/dxl/x/xl430-w250/}
 \bibitem{romeo2020} R. Romeo and L. Zollo, ``Methods and Sensors for Slip Detection in Robotics: A Survey'', \emph{IEEE Access}, Vol. 8, 2020, pp. 73027--73050.
@@ -3146,8 +3042,10 @@ Phần mềm được tách thành ba nhóm: phần mềm nhúng \textbf{chạy 
 \bibitem{tunalioglu2022} M. S. Tunalioglu and B. V. Agca, ``Wear and Service Life of 3-D Printed Polymeric Gears'', \emph{Polymers}, Vol. 14, No. 10, 2022, Art. 2064.
 \bibitem{umeyama1991} S. Umeyama, ``Least-Squares Estimation of Transformation Parameters Between Two Point Patterns'', \emph{IEEE Transactions on Pattern Analysis and Machine Intelligence}, Vol. 13, No. 4, 1991, pp. 376--380.
 \bibitem{wardcherrier2018} B. Ward-Cherrier, N. Pestell, L. Cramphorn, B. Winstone, M. Giannaccini, J. Rossiter and N. F. Lepora, ``The TacTip Family: Soft Optical Tactile Sensors with 3D-Printed Biomimetic Morphologies'', \emph{Soft Robotics}, Vol. 5, No. 2, 2018, pp. 216--227.
-\bibitem{gelsight} W. Yuan, S. Dong and E. H. Adelson, ``GelSight: High-Resolution Robot Tactile Sensors for Estimating Geometry and Force'', \emph{Sensors}, Vol. 17, No. 12, 2017, Article 2762.
+\bibitem{gelsight} W. Yuan, S. Dong and E. H. Adelson, ``GelSight: High-Resolution Robot Tactile Sensors for Estimating Geometry and Force'', \emph{Sensors}, Vol. 17, No. 12, 2017, Art. 2762.
 \bibitem{zhang2000} Z. Zhang, ``A Flexible New Technique for Camera Calibration'', \emph{IEEE Transactions on Pattern Analysis and Machine Intelligence}, Vol. 22, No. 11, 2000, pp. 1330--1334.
+\item[]\hspace*{-\labelwidth}\hspace*{-\labelsep}\textbf{Tiếng Pháp}
+\bibitem{michaudA167} Michaud Chailly, \emph{Engrenage à vis cylindrique -- Montage carter, modèle A1-67 (entraxe 25~mm)}, fiche catalogue. \url{https://michaud-chailly.fr/custom/docs/modele/a1-67_tr/engrenage-vis-cylindrique-montage-carter-a1-67-a1_67-lmod1.pdf}
 \end{thebibliography}
 
 \end{document}
