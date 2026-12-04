@@ -1640,7 +1640,7 @@ Khi tay gắp kẹp xong, vị trí các điểm đánh dấu được chốt l�
 \begin{equation}
   \mathbf u_i(t) = \mathbf p_i(t) - \mathbf p_i^{ref}, \qquad i = 1,\dots,N .
 \end{equation}
-Trường này gồm cả biến dạng tĩnh do lực ép lẫn chuyển động do trượt. Thuật toán kết hợp bốn thành phần để tách riêng phần trượt: tịnh tiến và xoay theo đa thang thời gian, dịch chuyển tích luỹ và góc xoay tích luỹ. Một bộ chặn ấn loại bỏ chuyển động do lực pháp tuyến thay đổi.
+Trường này gồm cả biến dạng tĩnh do lực ép lẫn chuyển động do trượt. Thuật toán kết hợp ba thành phần để tách riêng phần trượt: tịnh tiến và xoay theo đa thang thời gian, và dịch chuyển tích luỹ. Một bộ chặn ấn loại bỏ chuyển động do lực pháp tuyến thay đổi.
 
 \paragraph{Vùng tiếp xúc.}
 Gel được dán chặt vào cửa sổ acrylic nên chỉ phần gel nằm dưới vật bị biến dạng; các điểm đánh dấu ngoài vùng tiếp xúc gần như đứng yên. Nếu lấy trung bình trên cả lưới, tín hiệu trượt bị giảm theo tỷ lệ diện tích tiếp xúc trên diện tích gel. Vì vậy tịnh tiến, góc xoay và dịch chuyển tích luỹ chỉ được tính trên vùng tiếp xúc, lấy là 25\% số điểm đánh dấu có dịch chuyển lớn nhất trong cửa sổ đang xét (ít nhất 5 điểm đánh dấu). Trên một lần thử bằng ngón tay, lúc kéo, tịnh tiến trung bình của cả lưới chỉ đạt 0,5--1,3~pixel trong khi các điểm đánh dấu dưới ngón tay dịch chuyển 4,5--8~pixel.
@@ -1711,13 +1711,6 @@ Vật có thể trượt từng chút một: mỗi lần nhích dưới ngưỡn
 \end{equation}
 với $C$ là 25\% điểm đánh dấu có $\|\mathbf u_i(t) - \mathbf u_i^{base}\|$ lớn nhất và $a$ là khoảng cách trung vị giữa hai điểm đánh dấu kề nhau, tức tịnh tiến tích luỹ của vùng tiếp xúc bằng 5\% khoảng cách điểm đánh dấu (2~pixel, khoảng 0,15~mm) thì thành phần này đạt giá trị lớn nhất. Sau mỗi lần báo trượt, mốc được đặt lại về trường dịch chuyển hiện tại sau 2~s, để lần trượt tiếp theo được tính từ vị trí mới.
 
-\paragraph{Góc xoay tích luỹ.}
-Thành phần xoay theo cửa sổ chỉ đạt ngưỡng khi góc thay đổi $0{,}6^\circ$ trong khoảng 0,7~s, tức tốc độ xoay khoảng $0{,}8^\circ$/s; vật xoay chậm hơn không bao giờ đủ ngưỡng ở bất kỳ cửa sổ nào. Thành phần dịch chuyển tích luỹ cũng không bắt được trường hợp này, vì khi vùng tiếp xúc xoay quanh tâm của nó, các véc-tơ dịch chuyển hai phía triệt tiêu nhau và $\|\bar{\mathbf u}\|$ gần bằng 0. Vì vậy góc xoay của vùng tiếp xúc cũng được tích luỹ so với cùng mốc:
-\begin{equation}
-  s_{cum,rot} = \min\!\left(\frac{|\Delta\varphi_{base}|}{1{,}5^\circ},\, 1\right),
-\end{equation}
-trong đó $\Delta\varphi_{base}$ là góc xoay theo công thức Procrustes ở trên, tính giữa vị trí các điểm đánh dấu lúc đặt mốc và vị trí hiện tại, trên cùng tập $C$. Mốc được đặt lại sau mỗi lần siết hoặc 2~s sau lần báo trượt mà phần mềm nhúng không siết, nên khi vật tiếp tục xoay chậm, góc lại tích luỹ từ đầu và chương trình báo lần tiếp theo khi góc đạt $1{,}5^\circ$. Trên các lần thử bằng ngón tay, góc tích luỹ ở các pha giữ yên lớn nhất là $0{,}01$--$0{,}22^\circ$, riêng một pha giữ yên ngay sau khi vặn lên tới $0{,}93^\circ$ do gel tự xoay về; ở các pha vặn, góc đạt $2{,}6$--$4{,}1^\circ$; ngưỡng $1{,}5^\circ$ nằm giữa hai mức này. Thành phần này không giúp được khi vật trượt xoay đều trên mặt gel mà gel không xoay thêm (lớp gel đã bị cắt tới mức ứng với ma sát động và giữ nguyên): khi đó trường điểm đánh dấu đứng yên và không thành phần nào có tín hiệu.
-
 \paragraph{Bộ chặn ấn.}
 Khi lực pháp tuyến thay đổi, vùng tiếp xúc giãn ra hoặc co lại, và các điểm đánh dấu trong vùng dịch chuyển vài pixel dù vật không trượt. Nếu lực ép không đối xứng thì các điểm đánh dấu dịch chuyển nhiều nhất thường nằm về một phía, nên MRVL của vùng tiếp xúc không còn nhỏ như khi xét cả lưới. Trên lần thử bằng ngón tay, ấn mạnh thêm làm điểm đánh dấu dưới ngón tay dịch chuyển tới 4--8~pixel, tương đương lúc kéo. Điểm khác biệt là ấn làm gel giãn nở, còn trượt thì gần như không. Hệ số giãn nở giữa hai khung hình $t-k$ và $t$ được lấy từ phép biến đổi affine $\mathbf p(t) \approx \mathbf A\,\mathbf p(t-k) + \mathbf b$, ước lượng bằng bình phương tối thiểu trên mọi điểm đánh dấu hợp lệ:
 \begin{equation}
@@ -1729,7 +1722,7 @@ Nếu $\max_k |\varepsilon_k| > 0{,}004$, chương trình không tính điểm t
 \paragraph{Hợp nhất, làm mượt và quyết định.}
 Điểm thô lấy giá trị lớn nhất giữa các thành phần, sau đó được làm mượt bằng bộ lọc EMA bất đối xứng (tăng nhanh để phản ứng kịp, giảm chậm để không tắt cảnh báo quá sớm):
 \begin{equation}
-  s_{raw} = \max\!\left(\max_k s_k,\; \max_k s_{rot,k},\; s_{cum},\; s_{cum,rot}\right), \qquad
+  s_{raw} = \max\!\left(\max_k s_k,\; \max_k s_{rot,k},\; s_{cum}\right), \qquad
   s \leftarrow \alpha\, s_{raw} + (1-\alpha)\, s,
 \end{equation}
 với $\alpha = 0{,}6$ khi $s_{raw} \ge s$ và $\alpha = 0{,}15$ khi $s_{raw} < s$.
@@ -1785,7 +1778,7 @@ Hình~\ref{fig:luudotruot} là lưu đồ xử lý mỗi khung hình của chư�
   \node[proc, below=of xet] (gn) {Tính hệ số giãn nở $\varepsilon_k$ ($k = 1, 5, 12$) trên mọi điểm đánh dấu};
   \node[dec, below=of gn] (an) {$\max_k|\varepsilon_k| > 0{,}004$?};
   \node[side, right=1.2cm of an] (pr) {\texttt{PRESSING}: không tính điểm; hết giãn nở 0,6~s thì đặt lại mốc};
-  \node[proc, below=of an] (tp) {Trên vùng tiếp xúc (25\% điểm đánh dấu dịch chuyển nhiều nhất): tính $s_k$, $s_{rot,k}$, $s_{cum}$ và $s_{cum,rot}$};
+  \node[proc, below=of an] (tp) {Trên vùng tiếp xúc (25\% điểm đánh dấu dịch chuyển nhiều nhất): tính $s_k$, $s_{rot,k}$ và $s_{cum}$};
   \node[proc, below=of tp] (ema) {$s_{raw} = \max(\cdot)$; lọc EMA $\to s$};
   \node[dec, below=of ema] (bat) {$s > 0{,}6$ khi chưa trượt?};
   \node[side, right=1.2cm of bat] (gui) {\texttt{SLIPPING}: gửi \texttt{T} một lần, hẹn đặt lại mốc sau 2~s};
@@ -1856,7 +1849,7 @@ Theo dõi & Cửa sổ Lucas--Kanade; số tầng pyramid & $21\times 21$; 1 \\
 Phát hiện trượt & Thang thời gian $k$ & 1, 5, 12 khung hình \\
  & Vùng tiếp xúc & 25\% điểm đánh dấu dịch chuyển nhiều nhất (ít nhất 5) \\
  & Chuẩn hoá tịnh tiến; ngưỡng xoay & $\sqrt k$~pixel; $0{,}6^\circ\sqrt{k/12}$ \\
- & Ngưỡng dịch chuyển tích luỹ; ngưỡng góc xoay tích luỹ & $0{,}05a$; $1{,}5^\circ$ \\
+ & Ngưỡng dịch chuyển tích luỹ & $0{,}05a$ \\
  & Bộ chặn ấn: ngưỡng giãn nở; thời gian yên & 0,004; 0,6~s \\
  & Hệ số EMA tăng / giảm & 0,6 / 0,15 \\
  & Ngưỡng bật / tắt trượt & 0,6 / 0,3 \\
@@ -2940,6 +2933,7 @@ Tay gắp đạt các yêu cầu về đặt lực trong điều kiện đo và 
   \item \textbf{Tải trọng chỉ thử giữ tĩnh.} Tay gắp đặt cố định, không nâng vật; vật 0,5~kg chỉ giữ được khi bề mặt có ma sát cao, khả năng nâng tải có gia tốc chưa được thử.
   \item \textbf{Vị trí gốc và đo cơ khí.} Khi về vị trí gốc, động cơ quay quá điểm hai ngón chạm nhau $5{,}1^\circ$ ở khâu dẫn, làm khe hở báo lớn hơn thực 5--10~mm; sau khi bù, sai số vị trí với bộ ngón cứng còn RMSE 0,27~mm. Vận tốc và giới hạn cơ khí suy từ encoder (đã đo lại sau khi bù). Dưới lực kẹp 15~N, vật nhỏ kẹp sát một đầu má làm hai má nghiêng khoảng 4--5° (lệch 2,5--3~mm trên 35~mm), có thể do khe hở lắp ghép ở các khớp và biến dạng của các thanh in 3D.
   \item \textbf{Nhận diện trượt mới ở mức dấu hiệu, mẫu thử nhỏ.} Chương trình không tách được biến dạng cắt khi vật còn bám với trượt thật; độ trễ đầu -- cuối được đo ba lượt khi tải tăng đột ngột và ba lượt khi vặn cốc; mẫu thử chỉ gồm vài lần thử bằng ngón tay, hai vật thử tự do và hai vật đối chứng (xốp, cốc trơn và cốc dán giấy nhám, năm lượt mỗi phương án) và một vật lệch tâm trên tay gắp. Ở lực thấp, vật tròn có thể trượt xoay trên mặt gel mà gel gần như không biến dạng, khi đó chương trình không nhận ra trượt (chai kẹp gần điểm cân bằng ở 1,6~N).
+  \item \textbf{Trượt nhỏ hoặc chậm dưới ngưỡng chưa được đánh giá.} Chương trình chỉ báo khi chuyển động của vùng tiếp xúc vượt ngưỡng: tịnh tiến tích luỹ $0{,}05a$ (khoảng 0,15~mm) so với mốc, hoặc góc xoay $0{,}6^\circ$ trong cửa sổ 12 khung hình (khoảng 0,7~s). Với xoay quanh tâm vùng tiếp xúc, các véc-tơ dịch chuyển triệt tiêu nhau nên tịnh tiến tích luỹ gần bằng 0; vì vậy vật xoay chậm hơn khoảng $0{,}8^\circ$/s không đạt ngưỡng ở cửa sổ nào, và sau lần báo đầu tiên (mốc được đặt lại) có thể tiếp tục xoay mà không được báo. Chuyển động nhỏ do rung lắc hoặc trượt rất nhỏ, rất chậm cũng có thể nằm dưới ngưỡng. Ngưỡng phát hiện nhỏ nhất theo chuyển vị và tốc độ trượt chưa được đo, vì chưa có phép thử dịch chuyển có kiểm soát.
   \item \textbf{Tăng lực liên tục đến giới hạn khi vật lắc lư.} Khi vật được gắp lệch tâm và lắc lư, chương trình báo trượt liên tục và lực đặt tăng liên tục đến giới hạn. Giới hạn số lần tăng và lực tối đa theo vật đã được thêm vào phần mềm nhúng và thử đạt trên một miếng xốp, nhưng chưa có cách phân biệt lắc lư với trượt.
   \item \textbf{Nấc tăng lực cố định.} Mỗi lần báo trượt lực đặt chỉ tăng 0,5~N, nên người dùng phải đặt lực ban đầu gần lực cần; trong thử cốc, lực ban đầu 4~N gần lực cần (khoảng 4,5~N) và phản hồi cần một đến năm nấc. Trường hợp lực ban đầu xa lực cần chưa được thử. Với ngón xúc giác, lực nhỏ nhất đặt được ở bề rộng 40~mm là khoảng 1,7~N.
   \item \textbf{Tổn hao tăng theo độ mở chưa được giải thích.} Các nguyên nhân ở Mục~\ref{sec:saiso} mới là giả thuyết.
@@ -2972,6 +2966,7 @@ Các hướng dưới đây gắn với từng hạn chế ở Mục~\ref{sec:ha
   \item \textbf{Lực thực với hai ngón xúc giác:} đo lực giữ bằng gá đo lực có hai mặt tiếp xúc đặt giữa hai ngón xúc giác, ở các mức lực đặt khả thi và ít nhất hai độ mở, trong đó có độ mở dùng trong đối chứng cốc (khoảng 59--62~mm).
   \item \textbf{Đặc tính cảm biến xúc giác:} dùng bàn dịch chuyển có độ chính xác phù hợp để tạo chuyển vị tiếp tuyến chuẩn dưới tải pháp tuyến xác định, tăng rồi giảm qua nhiều chu kỳ; từ đó tính độ nhạy, độ lặp, hysteresis, độ phân giải và độ trôi.
   \item \textbf{Kiểm chứng phát hiện trượt:} mở rộng phép đối chiếu bằng camera ngoài (hiện mới có sáu lần trượt thật) với camera đồng bộ với log, đánh dấu trên vật và trên mặt gel để xác định mốc trượt quan sát được; thử các tình huống giữ yên, đổi tải pháp tuyến, kéo khi còn bám, trượt tịnh tiến và xoay với nhiều lượt mỗi tình huống, tính TP, FP, FN theo cửa sổ thời gian xác định trước trên dữ liệu tách khỏi dữ liệu chọn ngưỡng. Song song, giảm báo sai và phân biệt vật lắc lư với trượt, so sánh các nấc tăng lực trên cùng vật đối chứng.
+  \item \textbf{Phát hiện xoay chậm:} bổ sung thành phần góc xoay tích luỹ, tính góc Procrustes (cùng công thức với thành phần xoay) giữa vị trí điểm đánh dấu lúc đặt mốc và vị trí hiện tại trên vùng tiếp xúc, $s_{cum,rot} = \min(|\Delta\varphi_{base}|/\varphi_{ng},\,1)$, rồi đưa vào phép lấy max cùng ba thành phần hiện có. Ngưỡng $\varphi_{ng}$ đề xuất ban đầu khoảng $1{,}5^\circ$, lớn hơn ngưỡng $0{,}6^\circ$ của cửa sổ dài nhất; ngưỡng cần được chọn trên một tập thử xoay chậm riêng và kiểm chứng trên lần thử khác, cùng với việc đo số lần báo sai khi giữ yên.
   \item \textbf{Bảo vệ vật:} lặp phép đối chứng với vị trí kẹp theo chiều cao được cố định bằng cữ chặn để giảm chênh lệch giữa các lượt, với vật mềm có độ cứng biết trước (ví dụ xốp đã đo đường lực -- độ nén), đo biến dạng bằng thước cặp hoặc camera có thước chuẩn sau khi bộ ngón xúc giác đã được bù biến dạng khi ép, ghi cả bề rộng sau mỗi lần siết, cùng với lực thực nếu đo được.
   \item \textbf{Thiết kế lại cảm biến xúc giác:} các kích thước gel, lưới điểm đánh dấu và camera hiện được chọn định tính (Mục~\ref{sec:tactilehw}). Theo nguyên lý, lớp gel dày hoặc mềm hơn cho điểm đánh dấu dịch nhiều hơn ở cùng lực tiếp tuyến, dự kiến giúp nhận ra trượt sớm hơn ở lực thấp (trường hợp vật tròn xoay mà gel gần như không biến dạng), đổi lại má kẹp mềm hơn và gel dễ mòn; lưới dày hơn tăng độ phân giải vùng tiếp xúc nhưng khó theo dõi từng điểm hơn và tốn thời gian xử lý hơn; camera có tốc độ khung hình cao hơn 16,5~khung hình/s dự kiến giảm độ trễ phát hiện. Các dự đoán này cần được kiểm chứng bằng cách chế tạo và so sánh vài phương án.
   \item \textbf{Độ song song dưới tải lệch tâm:} tách phần do khe hở khớp và phần do biến dạng thanh; dùng khớp ổ bi và khâu cứng hơn.
