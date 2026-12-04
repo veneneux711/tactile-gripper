@@ -965,6 +965,9 @@ def main():
     ap.add_argument("--baud", type=int, default=115200)
     ap.add_argument("--log", default=None,
                     help="thư mục ghi log.csv từng frame; phím [p] lưu ảnh cửa sổ vào thư mục này")
+    ap.add_argument("--thoat-khi-m1", action="store_true",
+                    help="firmware báo đã chọn bộ ngón 1 (OK,BO_NGON=1, sau lệnh M1) thì thoát với mã 3 "
+                         "(dieu_khien_gripper.py dùng để tắt camera và quay về cửa sổ Serial)")
     args = ap.parse_args()
     log_dir = None
     snap_n = 0
@@ -1025,6 +1028,7 @@ def main():
     ON_USER_CMD.append(lambda cmd: [f.session.mark_rest() for f in fingers] if cmd[:1].upper() == "C" else None)
     lost_sent = False
     t_lost = None
+    da_chon_m1 = False
 
     print("=== HUONG DAN SU DUNG (cua so anh) ===")
     print("  [r] - Reset: Tim lai marker" + (" (ca hai ngon)" if multi else ""))
@@ -1078,6 +1082,11 @@ def main():
                 f.session.on_line(line, now)
             if line.startswith("STATE,"):
                 lost_sent = False
+            if args.thoat_khi_m1 and line.startswith("OK,BO_NGON=1"):
+                da_chon_m1 = True
+        if da_chon_m1:
+            print("Firmware da chon bo ngon 1 (2 ngon cung) -> tat camera.")
+            break
         # mất vật: mọi ngón về gần mốc nghỉ liên tục LOST_HOLD_S -> mở hết (firmware báo STATE,IDLE)
         if all(f.session.lost for f in fingers):
             t_lost = t_lost if t_lost is not None else now
@@ -1150,10 +1159,15 @@ def main():
         time.sleep(0.5)
     cv2.destroyAllWindows()
     print("Da thoat chuong trinh.")
+    return 3 if da_chon_m1 else 0
 
 
 if __name__ == '__main__':
     try:
-        main()
+        rc = main() or 0
     except KeyboardInterrupt:
-        pass
+        rc = 0
+    # Camera, log và cửa sổ đã đóng trong main(). Thoát ngay, bỏ bước dọn dẹp của trình thông dịch: luồng nền của
+    # thư viện camera đôi khi làm tiến trình bị abort ở bước này, làm sai mã thoát (dieu_khien_gripper.py cần mã 3).
+    sys.stdout.flush()
+    _os._exit(rc)

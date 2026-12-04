@@ -128,7 +128,7 @@ và `log.csv`; thêm `--record` thì ghi thêm video gốc (`raw.mjpg`, khoảng
 Công cụ quay màn hình và ghép video trình chiếu (`quay_man_hinh.sh`, `ghep_video.py`) và các script vẽ hình cho báo cáo
 không nằm trong thư mục mã nguồn này (để ở `~/do_an_ngoai_ban_nop/cong_cu_bao_cao/`). Các công cụ kiểm tra không dùng trong báo cáo
 (`xem_cam.py` xem camera, `do_net.py` lấy nét) để ở `~/do_an_ngoai_ban_nop/cong_cu_khac/`.
-Cửa sổ Serial chọn bộ ngón (`M2` tự chạy `chay_mode_c.sh`): `python3 ~/do_an/dieu_khien_gripper.py`.
+Cửa sổ Serial chọn bộ ngón (`M2` tự chạy `chay_mode_c.sh --thoat-khi-m1`, gõ lại `M1` thì tắt camera): `python3 ~/do_an/dieu_khien_gripper.py`.
 
 Lỗi `NvBufSurfaceFromFd Failed`: reboot Jetson (chỉ phiên camera đầu tiên sau khởi động chạy được).
 Video gốc khoảng 1,5 GB/phút.

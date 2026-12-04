@@ -25,7 +25,8 @@ class JetsonStream:
         self.lock = threading.Lock()
         self.cond = threading.Condition(self.lock)
         self.alive = True
-        threading.Thread(target=self._reader, daemon=True).start()
+        self._th = threading.Thread(target=self._reader, daemon=True)
+        self._th.start()
 
     def _reader(self):
         buf = bytearray()
@@ -84,9 +85,14 @@ class JetsonStream:
     def release(self):
         self.alive = False
         try:
+            self.sock.shutdown(socket.SHUT_RDWR)   # đánh thức recv() đang chờ trong luồng đọc
+        except OSError:
+            pass
+        try:
             self.sock.close()
         except OSError:
             pass
+        self._th.join(timeout=2.0)   # chờ luồng đọc đóng file ghi video (raw.mjpg) trước khi chương trình thoát
 
 
 class RecordedStream:

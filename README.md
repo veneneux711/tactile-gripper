@@ -18,6 +18,7 @@ python3 ~/do_an/dieu_khien_gripper.py            # thêm --record để ghi vide
 
 Mở cửa sổ Serial tới `gripper_grip` (cổng `/dev/ttyACM0`). Gõ `M1` (hai ngón cứng) rồi các lệnh `G`, `F`, `W`, `R`, `O`…;
 gõ `M2` (hai ngón tactile) thì chương trình tự chạy `tactile/chay_mode_c/chay_mode_c.sh` (hai camera, ghi log), gõ tiếp `C <N> <mm>` trong cùng terminal.
+Đang bật camera mà gõ `M1` thì chương trình camera tự tắt và quay về cửa sổ Serial thường; `q` trên cửa sổ ảnh để thoát hẳn.
 Trước khi home (sau `M1`/`M2`), kiểm tra giữa hai ngón không có vật.
 
 ## Cấu trúc thư mục
