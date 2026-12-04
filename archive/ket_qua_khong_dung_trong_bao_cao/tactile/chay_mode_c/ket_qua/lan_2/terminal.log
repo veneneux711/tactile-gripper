@@ -1,0 +1,321 @@
+0.358	Ngon 1: calibration calib_gel2.json: sua meo ong kinh + nan ve mat gel, 13.33 px/mm, anh 779x588 (sai so luc calib 0.064 mm)
+0.381	Ngon 1: Da phat hien 155 marker trong vung da nan thang (khoang cach 39.7 px, ban kinh ghep 15.9 px).
+0.796	Ngon 2: calibration calib_gel.json: sua meo ong kinh + nan ve mat gel, 13.33 px/mm, anh 800x689 (sai so luc calib 0.079 mm)
+0.827	Ngon 2: Da phat hien 158 marker trong vung da nan thang (khoang cach 39.5 px, ban kinh ghep 15.8 px).
+0.827	========================================
+0.827	
+0.836	Serial /dev/ttyACM0: tu chot tham chieu khi firmware bao STATE,HOLD; bao truot -> gui T.
+0.836	Firmware se tu home sau 3 s. Go lenh firmware (vd: G 12) trong console nay.
+0.836	Hai ngon: ngon nao bao truot cung gui T; hai lan bao cach nhau duoi 0.5 s chi gui mot T.
+0.836	=== HUONG DAN SU DUNG (cua so anh) ===
+0.836	  [r] - Reset: Tim lai marker (ca hai ngon)
+0.836	  [s] - Set Reference: Chot frame tham chieu bang tay (khi khong dung Serial)
+0.836	  [q] - Thoat
+0.836	========================
+0.836	
+1.006	Man hinh 1368x768: hien thi thu nho 0.42 lan (xu ly van o do phan giai day du).
+54.297	>> M2
+54.350	<< OK,BO_NGON=2 (2 ngon tactile),offset=24.00mm,khe_ho_max=66.0mm
+123.135	>> C 2.5 48
+123.239	<< # Chay nhanh toi khe ho 53.0 mm...
+124.041	<< OK,khe ho = 53.2 mm
+124.041	<< # KEP: luc 2.50 N, tien vao o PWM 90
+130.162	<< # Da tien vao o PWM 90
+131.165	<< OK,GRIP: be rong vat = 44.7 mm, PWM = 93, Vin = 12.0 V, luc giu ~ 2.50 N
+131.165	<< STATE,HOLD
+131.765	[HYBRID] Chốt tham chiếu: 155 marker, ngưỡng tích luỹ 2.0 px
+131.775	[HYBRID] Chốt tham chiếu: 157 marker, ngưỡng tích luỹ 2.0 px
+135.558	>> T
+135.586	<< WARN,cam bien bao truot -> tang luc len 3.00 N
+135.586	<< SQZ,START
+136.293	<< SQZ,END
+136.293	<< # Siet lai (truot): luc giu ~ 3.04 N
+138.002	>> T
+138.101	<< WARN,cam bien bao truot -> tang luc len 3.50 N
+138.101	<< SQZ,START
+138.703	<< SQZ,END
+138.703	<< # Siet lai (truot): luc giu ~ 3.50 N
+140.888	>> T
+140.908	<< WARN,cam bien bao truot -> tang luc len 4.00 N
+141.009	<< SQZ,START
+141.611	<< SQZ,END
+141.611	<< # Siet lai (truot): luc giu ~ 3.96 N
+143.284	>> T
+143.316	<< WARN,cam bien bao truot -> tang luc len 4.50 N
+143.316	<< SQZ,START
+144.017	<< SQZ,END
+144.017	<< # Siet lai (truot): luc giu ~ 4.41 N
+145.744	>> T
+145.823	<< WARN,cam bien bao truot -> tang luc len 5.00 N
+145.823	<< SQZ,START
+146.425	<< SQZ,END
+146.425	<< # Siet lai (truot): luc giu ~ 5.00 N
+161.812	>> O
+161.893	<< STATE,IDLE
+164.703	<< OK,khe ho = 65.8 mm
+202.932	>> CC 3.5 33
+202.953	<< ERR,vd: C 2 30  (2 N, vat rong 30 mm)
+222.830	>> C 2.5 30
+222.915	<< # Chay nhanh toi khe ho 35.0 mm...
+224.319	<< OK,khe ho = 35.3 mm
+224.319	<< # KEP: luc 2.50 N, tien vao o PWM 93
+229.036	<< # Da tien vao o PWM 93
+230.039	<< OK,GRIP: be rong vat = 28.0 mm, PWM = 90, Vin = 12.0 V, luc giu ~ 2.48 N
+230.039	<< STATE,HOLD
+230.664	[HYBRID] Chốt tham chiếu: 155 marker, ngưỡng tích luỹ 2.0 px
+230.672	[HYBRID] Chốt tham chiếu: 157 marker, ngưỡng tích luỹ 2.0 px
+234.927	>> T
+234.966	<< WARN,cam bien bao truot -> tang luc len 3.00 N
+234.966	<< SQZ,START
+235.668	<< SQZ,END
+235.668	<< # Siet lai (truot): luc giu ~ 3.00 N
+237.069	>> T
+237.171	<< WARN,cam bien bao truot -> tang luc len 3.50 N
+237.171	<< SQZ,START
+237.773	<< SQZ,END
+237.773	<< # Siet lai (truot): luc giu ~ 3.54 N
+239.717	>> T
+239.785	<< WARN,cam bien bao truot -> tang luc len 4.00 N
+239.786	<< SQZ,START
+240.387	<< SQZ,END
+240.387	<< # Siet lai (truot): luc giu ~ 4.00 N
+241.981	>> T
+241.997	<< WARN,cam bien bao truot -> tang luc len 4.50 N
+242.098	<< SQZ,START
+242.701	<< SQZ,END
+242.701	<< # Siet lai (truot): luc giu ~ 4.47 N
+244.713	>> T
+244.813	<< WARN,cam bien bao truot -> tang luc len 5.00 N
+244.813	<< SQZ,START
+245.422	<< SQZ,END
+245.422	<< # Siet lai (truot): luc giu ~ 4.93 N
+248.623	>> T
+248.643	<< WARN,cam bien bao truot -> tang luc len 5.50 N
+248.743	<< SQZ,START
+249.345	<< SQZ,END
+249.345	<< # Siet lai (truot): luc giu ~ 5.56 N
+250.217	>> T
+250.252	<< WARN,cam bien bao truot -> tang luc len 6.00 N
+250.252	<< SQZ,START
+250.954	<< SQZ,END
+250.954	<< # Siet lai (truot): luc giu ~ 6.03 N
+251.986	>> T
+252.058	<< WARN,cam bien bao truot -> tang luc len 6.50 N
+252.058	<< SQZ,START
+252.662	<< SQZ,END
+252.662	<< # Siet lai (truot): luc giu ~ 6.48 N
+253.859	>> T
+253.968	<< WARN,cam bien bao truot -> tang luc len 7.00 N
+253.968	<< SQZ,START
+254.570	<< SQZ,END
+254.570	<< # Siet lai (truot): luc giu ~ 7.04 N
+255.315	>> T
+255.372	<< WARN,cam bien bao truot -> tang luc len 7.50 N
+255.372	<< SQZ,START
+255.974	<< SQZ,END
+256.074	<< # Siet lai (truot): luc giu ~ 7.49 N
+262.119	>> O
+262.192	<< STATE,IDLE
+266.512	<< OK,khe ho = 65.8 mm
+383.129	>> C 2 33
+383.188	<< # Chay nhanh toi khe ho 38.0 mm...
+384.392	<< OK,khe ho = 38.2 mm
+384.492	<< # KEP: luc 2.00 N, tien vao o PWM 85
+391.222	<< # Da tien vao o PWM 85
+392.224	<< OK,GRIP: be rong vat = 29.0 mm, PWM = 83, Vin = 12.0 V, luc giu ~ 1.98 N
+392.225	<< STATE,HOLD
+392.842	[HYBRID] Chốt tham chiếu: 155 marker, ngưỡng tích luỹ 2.0 px
+392.855	[HYBRID] Chốt tham chiếu: 157 marker, ngưỡng tích luỹ 2.0 px
+397.647	>> T
+397.747	<< WARN,cam bien bao truot -> tang luc len 2.50 N
+397.747	<< SQZ,START
+398.348	<< SQZ,END
+398.349	<< # Siet lai (truot): luc giu ~ 2.53 N
+399.091	>> T
+399.153	<< WARN,cam bien bao truot -> tang luc len 3.00 N
+399.154	<< SQZ,START
+399.755	<< SQZ,END
+399.755	<< # Siet lai (truot): luc giu ~ 2.99 N
+400.492	>> T
+400.557	<< WARN,cam bien bao truot -> tang luc len 3.50 N
+400.557	<< SQZ,START
+401.160	<< SQZ,END
+401.160	<< # Siet lai (truot): luc giu ~ 3.54 N
+401.756	[HYBRID] Sau khi siet: marker ve gan moc nghi (0.14 px, luc kep 1.06 px) -> nghi mat vat
+401.772	[HYBRID] Sau khi siet: marker ve gan moc nghi (0.26 px, luc kep 1.50 px) -> nghi mat vat
+401.787	[HYBRID] MAT VAT (moi ngon ve moc nghi sau khi siet) -> gui O: mo het
+401.788	>> O
+401.861	<< STATE,IDLE
+405.975	<< OK,khe ho = 65.8 mm
+436.033	>> C 3 52
+436.106	<< # Chay nhanh toi khe ho 57.0 mm...
+436.908	<< OK,khe ho = 57.2 mm
+436.908	<< # KEP: luc 3.00 N, tien vao o PWM 95
+439.816	<< # Da tien vao o PWM 95
+440.920	<< OK,GRIP: be rong vat = 53.3 mm, PWM = 98, Vin = 12.0 V, luc giu ~ 3.01 N
+440.920	<< STATE,HOLD
+441.513	[HYBRID] Chốt tham chiếu: 155 marker, ngưỡng tích luỹ 2.0 px
+441.518	[HYBRID] Chốt tham chiếu: 156 marker, ngưỡng tích luỹ 2.0 px
+444.527	>> T
+444.631	<< WARN,cam bien bao truot -> tang luc len 3.50 N
+444.631	<< SQZ,START
+445.232	<< SQZ,END
+445.232	<< # Siet lai (truot): luc giu ~ 3.46 N
+446.459	>> T
+446.535	<< WARN,cam bien bao truot -> tang luc len 4.00 N
+446.535	<< SQZ,START
+447.137	<< SQZ,END
+447.137	<< # Siet lai (truot): luc giu ~ 3.95 N
+448.647	>> T
+448.750	<< WARN,cam bien bao truot -> tang luc len 4.50 N
+448.751	<< SQZ,START
+449.355	<< SQZ,END
+449.355	<< # Siet lai (truot): luc giu ~ 4.45 N
+450.835	>> T
+450.861	<< WARN,cam bien bao truot -> tang luc len 5.00 N
+450.862	<< SQZ,START
+451.565	<< SQZ,END
+451.565	<< # Siet lai (truot): luc giu ~ 4.93 N
+453.871	>> T
+453.971	<< WARN,cam bien bao truot -> tang luc len 5.50 N
+453.971	<< SQZ,START
+454.573	<< SQZ,END
+454.573	<< # Siet lai (truot): luc giu ~ 5.40 N
+455.477	>> T
+455.577	<< WARN,cam bien bao truot -> tang luc len 6.00 N
+455.578	<< SQZ,START
+456.179	<< SQZ,END
+456.179	<< # Siet lai (truot): luc giu ~ 6.03 N
+456.949	>> T
+456.984	<< WARN,cam bien bao truot -> tang luc len 6.50 N
+456.984	<< SQZ,START
+457.688	<< SQZ,END
+457.688	<< # Siet lai (truot): luc giu ~ 6.41 N
+458.484	>> T
+458.497	<< WARN,cam bien bao truot -> tang luc len 7.00 N
+458.600	<< SQZ,START
+459.202	<< SQZ,END
+459.202	<< # Siet lai (truot): luc giu ~ 6.91 N
+460.022	>> T
+460.104	<< WARN,cam bien bao truot -> tang luc len 7.50 N
+460.104	<< SQZ,START
+460.706	<< SQZ,END
+460.706	<< # Siet lai (truot): luc giu ~ 7.42 N
+462.076	>> T
+462.109	<< WARN,cam bien bao truot -> tang luc len 8.00 N
+462.110	<< SQZ,START
+462.815	<< SQZ,END
+462.815	<< # Siet lai (truot): luc giu ~ 7.89 N
+463.621	>> T
+463.717	<< WARN,cam bien bao truot -> tang luc len 8.50 N
+463.717	<< SQZ,START
+464.319	<< SQZ,END
+464.319	<< # Siet lai (truot): luc giu ~ 8.39 N
+465.201	>> T
+465.223	<< WARN,cam bien bao truot -> tang luc len 9.00 N
+465.323	<< SQZ,START
+465.926	<< SQZ,END
+465.926	<< # Siet lai (truot): luc giu ~ 8.94 N
+466.744	>> T
+466.828	<< WARN,cam bien bao truot -> tang luc len 9.50 N
+466.828	<< SQZ,START
+467.431	<< SQZ,END
+467.431	<< # Siet lai (truot): luc giu ~ 9.50 N
+469.348	>> T
+469.439	<< WARN,cam bien bao truot -> tang luc len 10.00 N
+469.440	<< SQZ,START
+470.044	<< SQZ,END
+470.044	<< # Siet lai (truot): luc giu ~ 9.91 N
+472.360	>> O
+472.452	<< STATE,IDLE
+475.163	<< OK,khe ho = 65.8 mm
+494.020	>> C 4 52
+494.035	<< # Chay nhanh toi khe ho 57.0 mm...
+494.639	<< OK,khe ho = 57.2 mm
+494.639	<< # KEP: luc 4.00 N, tien vao o PWM 103
+503.568	<< # Da tien vao o PWM 103
+504.673	<< OK,GRIP: be rong vat = 44.8 mm, PWM = 107, Vin = 12.0 V, luc giu ~ 4.00 N
+504.673	<< STATE,HOLD
+505.254	[HYBRID] Chốt tham chiếu: 157 marker, ngưỡng tích luỹ 2.0 px
+505.267	[HYBRID] Chốt tham chiếu: 155 marker, ngưỡng tích luỹ 2.0 px
+506.817	>> T
+506.882	<< WARN,cam bien bao truot -> tang luc len 4.50 N
+506.882	<< SQZ,START
+507.486	<< SQZ,END
+507.487	<< # Siet lai (truot): luc giu ~ 4.46 N
+508.820	>> T
+508.891	<< WARN,cam bien bao truot -> tang luc len 5.00 N
+508.892	<< SQZ,START
+509.495	<< SQZ,END
+509.495	<< # Siet lai (truot): luc giu ~ 4.92 N
+512.760	>> T
+512.817	<< WARN,cam bien bao truot -> tang luc len 5.50 N
+512.818	<< SQZ,START
+513.421	<< SQZ,END
+513.421	<< # Siet lai (truot): luc giu ~ 5.54 N
+514.669	>> T
+514.726	<< WARN,cam bien bao truot -> tang luc len 6.00 N
+514.726	<< SQZ,START
+515.332	<< SQZ,END
+515.332	<< # Siet lai (truot): luc giu ~ 6.01 N
+516.810	>> T
+516.840	<< WARN,cam bien bao truot -> tang luc len 6.50 N
+516.840	<< SQZ,START
+517.542	<< SQZ,END
+517.542	<< # Siet lai (truot): luc giu ~ 6.42 N
+518.929	>> T
+518.947	<< WARN,cam bien bao truot -> tang luc len 7.00 N
+519.048	<< SQZ,START
+519.657	<< SQZ,END
+519.657	<< # Siet lai (truot): luc giu ~ 6.90 N
+520.473	>> T
+520.560	<< WARN,cam bien bao truot -> tang luc len 7.50 N
+520.560	<< SQZ,START
+521.162	<< SQZ,END
+521.162	<< # Siet lai (truot): luc giu ~ 7.48 N
+522.172	>> T
+522.267	<< WARN,cam bien bao truot -> tang luc len 8.00 N
+522.267	<< SQZ,START
+522.870	<< SQZ,END
+522.870	<< # Siet lai (truot): luc giu ~ 7.94 N
+524.508	>> T
+524.576	<< WARN,cam bien bao truot -> tang luc len 8.50 N
+524.576	<< SQZ,START
+525.178	<< SQZ,END
+525.179	<< # Siet lai (truot): luc giu ~ 8.47 N
+527.610	>> O
+527.694	<< STATE,IDLE
+530.812	<< OK,khe ho = 65.8 mm
+550.682	>> C 4 33
+550.779	<< # Chay nhanh toi khe ho 38.0 mm...
+552.085	<< OK,khe ho = 38.2 mm
+552.085	<< # KEP: luc 4.00 N, tien vao o PWM 108
+559.819	>> O
+565.938	<< # Da tien vao o PWM 108
+567.041	<< OK,GRIP: be rong vat = 2.2 mm, PWM = 107, Vin = 12.0 V, luc giu ~ 3.97 N
+567.041	<< STATE,HOLD
+567.628	[HYBRID] Chốt tham chiếu: 157 marker, ngưỡng tích luỹ 2.0 px
+567.629	[HYBRID] Chốt tham chiếu: 155 marker, ngưỡng tích luỹ 2.0 px
+570.378	>> O
+570.459	<< STATE,IDLE
+576.476	<< OK,khe ho = 65.8 mm
+584.240	>> xC 4 33
+584.303	<< # Dung
+594.889	>> C 4 33
+594.947	<< # Chay nhanh toi khe ho 38.0 mm...
+596.656	<< ERR,ket / vuong vat tai khe ho = 39.6 mm
+615.403	>> O
+618.732	<< OK,khe ho = 65.8 mm
+620.516	>> M2
+620.537	<< OK,BO_NGON=2 (2 ngon tactile),offset=24.00mm,khe_ho_max=66.0mm
+631.567	>> C 4 33
+631.577	<< # Chay nhanh toi khe ho 38.0 mm...
+633.381	<< ERR,ket / vuong vat tai khe ho = 39.5 mm
+651.840	>> O
+655.075	<< OK,khe ho = 65.8 mm
+655.676	>> H
+655.779	<< # HOME: dong toi khi 2 ngon cham nhau (KHONG de vat giua 2 ngon)...
+671.344	<< # HOME: 2 ngon cham nhau tai D co cau = 24.0 mm (khe ho 0)
+677.671	<< OK,khe ho = 65.8 mm
+677.671	<< OK,HOME xong
+683.618	Da thoat chuong trinh.

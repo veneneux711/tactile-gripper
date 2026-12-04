@@ -1,0 +1,46 @@
+0.315	Ngon 1: calibration calib_gel2.json: sua meo ong kinh + nan ve mat gel, 13.33 px/mm, anh 800x606 (sai so luc calib 0.072 mm)
+0.337	Ngon 1: Da phat hien 159 marker trong vung da nan thang (khoang cach 39.0 px, ban kinh ghep 15.6 px).
+0.690	Ngon 2: calibration calib_gel.json: sua meo ong kinh + nan ve mat gel, 13.33 px/mm, anh 800x689 (sai so luc calib 0.079 mm)
+0.709	Ngon 2: Da phat hien 165 marker trong vung da nan thang (khoang cach 39.2 px, ban kinh ghep 15.7 px).
+0.709	========================================
+0.710	
+0.716	Serial /dev/ttyACM0: tu chot tham chieu khi firmware bao STATE,HOLD; bao truot -> gui T.
+0.716	Firmware moi cap nguon: gui M1/M2, firmware tu home sau 3 s. Go lenh firmware (vd: C 2 30) trong console nay.
+0.716	Hai ngon: ngon nao bao truot cung gui T; hai lan bao cach nhau duoi 0.5 s chi gui mot T.
+0.716	=== HUONG DAN SU DUNG (cua so anh) ===
+0.717	  [r] - Reset: Tim lai marker (ca hai ngon)
+0.717	  [s] - Set Reference: Chot frame tham chieu bang tay (khi khong dung Serial)
+0.717	  [q] - Thoat
+0.717	========================
+0.717	
+0.867	Man hinh 1368x768: hien thi thu nho 0.41 lan (xu ly van o do phan giai day du).
+56.376	>> M2
+56.434	<< OK,BO_NGON=2 (2 ngon tactile),offset=24.00mm,khe_ho_max=66.0mm
+104.652	>> S
+104.739	<< STATUS,RANH,khe_ho=49.9mm,load=0.0%,Vin=12.1V,temp=43C
+113.035	>> H
+113.062	<< # HOME: dong toi khi 2 ngon cham nhau (KHONG de vat giua 2 ngon)...
+126.518	<< # HOME: ket tai khe ho = -7.9 mm (da bu bien dang; diem cham that = khe ho 0)
+133.245	<< OK,khe ho = 65.8 mm
+133.245	<< OK,HOME xong
+183.868	>> C 4 41 8
+183.909	<< # Chay nhanh toi khe ho 46.0 mm...
+185.011	<< OK,khe ho = 46.2 mm
+185.011	<< # KEP: luc 4.00 N, tien vao o PWM 105
+191.831	<< # Da tien vao o PWM 105
+192.835	<< OK,GRIP: be rong vat = 39.3 mm, PWM = 110, Vin = 12.0 V, luc giu ~ 3.98 N
+192.835	<< STATE,HOLD
+193.444	[HYBRID] Chốt tham chiếu: 158 marker, ngưỡng tích luỹ 2.0 px
+193.452	[HYBRID] Chốt tham chiếu: 164 marker, ngưỡng tích luỹ 2.0 px
+406.108	>> T
+406.134	<< WARN,SLIP_FORCE_UP: tactile slip -> force raised to 4.50 N
+406.234	<< SQZ,START
+406.837	<< SQZ,END
+406.837	<< # Siet lai (truot): luc giu ~ 4.52 N
+462.751	>> S
+462.868	<< STATUS,DANG_GIU,khe_ho=39.3mm,F_dat=4.50N,F_uoc_tinh=4.52N,PWM=121,keep=1,load=0.0%,Vin=12.0V,temp=43C
+602.814	>> R
+602.843	<< STATE,IDLE
+604.953	<< OK,khe ho = 49.1 mm
+605.820	>> O
+608.073	<< OK,khe ho = 65.8 mm

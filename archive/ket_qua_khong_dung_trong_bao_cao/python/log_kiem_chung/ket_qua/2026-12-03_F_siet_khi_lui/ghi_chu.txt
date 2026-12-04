@@ -1,0 +1,7 @@
+Kiem chung ban sua che do F (chi siet lai khi ngon lui ra > 0,02 vong, kiem tra moi 5 s).
+Firmware: gripper_kiem_chung 73248 B. Bo ngon do: ngon cung 3 mm + loadcell + dem 5 mm, 1 ngon tactile; M2 15 0.152.
+Home khong gan loadcell -> gan loadcell -> D 36 -> U (tare, -0.002 N) -> F 10 27.1 -> doc N moi 5 s trong 95 s -> R.
+GRIP: be rong vat do = 27.9 mm, PWM 184.
+Luc: 8.357 N (t~10 s) -> 7.899 N (t~95 s), giam deu 94.5 %, khong co WARN,FINGER_BACKOFF, khong siet lai.
+So voi ban cu (siet dinh ky): 9.1 -> 11.6 N (tang 16 %).
+Luu y: luc ban dau 8.36 N thap hon luc dat 10 N (~16 %) va thap hon lan F truoc (9.1 N); be rong do 27.9 mm (lan truoc 27.1 dat). Chua tim nguyen nhan (co the do thay ngon / truot bang).

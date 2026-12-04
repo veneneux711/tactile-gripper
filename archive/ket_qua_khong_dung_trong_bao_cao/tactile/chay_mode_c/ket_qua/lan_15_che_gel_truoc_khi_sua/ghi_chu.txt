@@ -1,0 +1,10 @@
+Thử che gel (tắt LED ngón 1 - ngón trái) khi đang giữ cốc PETG trơn, chế độ C: C 4 41 8.
+Chương trình CŨ (trước khi sửa phần mất ảnh gel).
+- Kẹp: bề rộng 39,3 mm, ~3,98 N; chốt tham chiếu 158 / 164 marker.
+- Tắt LED ngón trái (~t = 221 s): marker còn bám 0-18 / 159. <5 marker -> TRACKING_LOST; 5-18 marker -> PRESSING;
+  không báo trượt trong lúc tối.
+- Bật lại LED: ảnh gel sáng, thấy đủ chấm, nhưng chương trình chỉ còn bám ~10 marker (bám nhầm), không tìm lại được.
+- t = 406 s: báo trượt SAI 1 lần từ ~12 marker (không ai chạm cốc) -> firmware tăng lực 4,0 -> 4,5 N.
+- Lệnh S: STATUS,DANG_GIU, khe 39,3 mm, F_dat 4,50 N -> tay gắp vẫn giữ cốc.
+Kết luận: lỗi chương trình (dự đoán marker mất từ vài điểm bám nhầm; xét trượt khi còn quá ít marker) -> đã sửa,
+thử lại ở lần chạy sau. Kết quả lần này là dữ liệu trước khi sửa, không dùng trong báo cáo.

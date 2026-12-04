@@ -1,0 +1,71 @@
+0.545	# GRIPPER GRIP (luc vong ho theo bang calib) - OpenRB-150 + XL430
+0.545	# Che do: W=do be rong vat | G <N>=kep vat chua biet kich co | F <N> <mm>=kep vat biet kich co | C <N> <mm>=kep + sua sai bang cam bien xuc giac
+0.546	# Lenh:   H=home | D <mm> [mm/s]=toi khe ho (tuy chon van toc) | R=nha | O=mo het
+0.546	#         K 0|1=tat/bat siet lai | T=gia lap truot | S=trang thai | L=dai luc
+0.546	#         M1 | M2 [mm]=chon bo ngon (M1 = 2 ngon cung, M2 = 2 ngon tactile) | Z=dong ve diem 0 encoder de do offset ngon
+0.546	#         B=reboot motor | X=dung khan | ?=tro giup
+0.546	# [FIRMWARE DO KIEM CHUNG - chi dung tren ban thu co loadcell] V <be rong> [n]=kiem chung luc | Y <N> <be rong> [s]=luc theo thoi gian | N=doc loadcell | U=tare
+0.546	# Bo ngon 1, offset 5.00 mm
+0.747	RANGE,khe_ho=18.2mm: luc kep duoc 1.60 - 14.28 N (moi ngon)
+0.747	# CHON BO NGON: gui M1 = 2 ngon cung | M2 = 2 ngon tactile (? = danh sach lenh)
+3.949	>> M1 3
+3.952	OK,BO_NGON=1 (2 ngon cung),offset=3.00mm,khe_ho_max=87.0mm
+3.952	# Tu dong HOME sau 3 s (gui x de bo qua)...
+5.451	>> H
+7.158	# HOME: dong toi khi 2 ngon cham nhau (KHONG de vat giua 2 ngon)...
+18.379	# HOME: ket tai khe ho = -10.2 mm (da bu bien dang; diem cham that = khe ho 0)
+26.995	OK,khe ho = 86.8 mm
+26.995	OK,HOME xong
+34.098	>> N
+34.208	ERR,HX711
+330.217	>> N
+330.745	LUC,-6.164
+333.218	>> N
+333.751	LUC,-6.164
+341.238	>> U
+343.369	OK,tare
+344.239	>> N
+344.772	LUC,-0.001
+346.242	>> N
+346.775	LUC,-0.000
+348.244	>> N
+348.779	LUC,0.001
+356.236	>> W
+356.393	# DO BE RONG: tien vao nhe toi khi cham...
+375.026	WIDTH,8.4,pwm_tien_vao=160,luc_cham~9.6N
+378.232	OK,khe ho = 86.7 mm
+418.680	>> N
+419.305	LUC,-0.006
+620.892	>> V 23.2 3
+621.074	# KIEM CHUNG LUC: be rong 23.2 mm, 3 luot x 6 muc luc (gui x de dung)
+621.074	VFHDR,luot,F_dat_N,be_rong_mm,D_mm,pwm,vin_V,F_bang_N,F_ep_N,F_giu_N,so_mau_ep,nhiet_do_C
+626.685	OK,khe ho = 28.4 mm
+627.887	# KEP: luc 2.00 N, tien vao o PWM 72
+637.906	# Da tien vao o PWM 72
+638.908	OK,GRIP: be rong vat = 15.3 mm, PWM = 66, Vin = 12.1 V, luc giu ~ 2.00 N
+640.310	VF,1,2.00,15.26,18.26,66,12.00,1.998,2.046,2.021,5,42
+644.922	OK,khe ho = 27.9 mm
+646.124	# KEP: luc 5.00 N, tien vao o PWM 117
+651.534	# Da tien vao o PWM 117
+652.739	OK,GRIP: be rong vat = 10.9 mm, PWM = 125, Vin = 12.0 V, luc giu ~ 4.99 N
+652.739	ERR,CHUA GAP DUOC VAT: be rong do 10.9 mm <= 50% khai bao 23.2 mm -> mo het
+659.551	OK,khe ho = 86.8 mm
+659.552	ERR,kep that bai -> dung
+665.362	OK,khe ho = 28.5 mm
+665.365	VFEND
+722.637	>> U
+724.642	>> G 10
+724.673	OK,tare
+724.873	# KEP: luc 10.00 N, tien vao o PWM 160
+730.283	# Da tien vao o PWM 160
+731.285	OK,GRIP: be rong vat = 7.9 mm, PWM = 164, Vin = 12.0 V, luc giu ~ 10.03 N
+733.707	>> N
+734.291	LUC,7.037
+745.520	>> R
+746.914	OK,khe ho = 17.3 mm
+750.522	>> N
+751.121	LUC,0.519
+761.405	>> D 40
+763.744	OK,khe ho = 39.7 mm
+765.407	>> N
+765.948	LUC,-0.001

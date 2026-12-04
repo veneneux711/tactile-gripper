@@ -1,0 +1,18 @@
+1,A,C 1.2 42 1.2,tut o 150 g va 350 g
+2,B,C 6.2 42 6.2,truot o 350 g (1 lan bao truot sau do do nhac qua can len)
+3,C,C 1.2 42,truot 1 lan o 350 g (+1 bao truot khi nhac can)
+4,A,C 1.2 42 1.2,tut o 150 g, roi o 350 g
+5,B,C 6.2 42 6.2,truot o 350 g (khong bao truot khi nhac can)
+6,C,C 1.2 42,truot 1 lan o 350 g (+1 bao truot khi nhac can)
+7,A,BO (khong dung),C 1.2 42 1.2,TRINH TU TAI KHAC (nguoi thu xac nhan): tut nhieu lan tu khoang 200 g + 1 lan khi nhac can; 6 lan bao truot; khong roi
+8,B,C 6.2 42 6.2,truot o 350 g (khong bao truot khi nhac can)
+9,C,BO (khong dung),C 1.2 42,xop nghieng, nguoi thu phai giu nhe khi dat ta; truot o 350 g
+9b,C,C 1.2 42,truot 1 lan o 350 g (+1 bao truot khi nhac can) [log lan_8]
+10,A,BO (khong dung),C 1.2 42 1.2,nguoi thu tì tay vao coc can luc dat 150 g (bao truot 512 s); sau do khong thay tut/roi [log lan_8]
+11,B,C 6.2 42 6.2,giu, khong truot, khong bao truot nao [log lan_8]
+12,C,C 1.2 42,truot 2 lan o 350 g -> 1.7 -> 2.2 N, giu; +1 bao truot khi nhac can (2.7 N) [log lan_8]
+13,A,C 1.2 42 1.2,tut o 350 g (khong roi); +1 bao truot khi nhac can [log lan_8]
+14,B,C 6.2 42 6.2,giu, khong truot, khong bao truot nao [log lan_8]
+15,C,C 1.2 42,truot 1 lan o 350 g -> 1.7 N, giu; khong bao truot khi nhac can [log lan_8]
+16,A,C 1.2 42 1.2,tut o 350 g (bu luot 7) [log lan_8]
+17,A,C 1.2 42 1.2,truot o 350 g (bu luot 10) [log lan_8]

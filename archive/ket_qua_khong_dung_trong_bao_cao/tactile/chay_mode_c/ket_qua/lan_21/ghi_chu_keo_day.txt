@@ -1,0 +1,9 @@
+KEO DAY (video keo_4, keo_5, keo_6; day buoc vao coc, keo len):
+  khung LED bat dau tien: keo_4 570 (T 873.343), keo_5 898 (T 1251.045), keo_6 4206 (T 1317.231);
+  khoang cach giua cac lan LED khop log.
+  Theo doi mep tren coc so voi oc tren ngon. Den luc LED bat, mep coc va oc ngon cung dich len
+  gan bang nhau (2-10 px, nhieu kha nang do dien thoai/ban rung khi keo); chenh lech coc - ngon
+  chi ~1 px (~0,2-0,25 mm), nam trong sai so (anh nhoe, goc nhin), khong ket luan duoc chieu.
+  => Den luc LED bat chua thay coc truot len so voi ngon qua ~1 px; khong do duoc do tre theo cach nay.
+  (Ngoai cua so quanh LED, tay/day di ngang qua dai do nen so lieu nhieu.)
+  keo_6: dien thoai bi xe dich, mo chon lai template tu khung 3500.

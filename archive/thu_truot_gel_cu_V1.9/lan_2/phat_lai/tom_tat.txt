@@ -1,0 +1,22 @@
+Thu muc: /home/jetson/đồ án - cần hiệu chỉnh/tactile_jetson_chua_kiem_chung/thu_truot/lan_3/phat_lai
+Thoi gian ghi 160.0 s, 4803 frame, 30.0 frame/s
+Marker theo doi (sau khi chot tham chieu): it nhat 133, trung vi 144 / 148
+So lan bao truot: 3
+
+pha         bat dau  dai (s)  so lan bao  diem max  bao sau (s)
+chưa chọn pha      0.0     30.6           0      0.06            -
+giữ yên        30.7     17.1           0      0.08            -
+vặn            47.8      8.9           0      0.31            -
+giữ yên        56.8      7.9           0      0.26            -
+kéo            64.7      3.3           1      0.84         0.80
+giữ yên        68.1      9.8           0      0.32            -
+thả tay        77.9     20.4           0      0.31            -
+giữ yên        98.3     13.4           0      0.05            -
+vặn           111.8     17.7           0      0.58            -
+giữ yên       129.5     12.7           1      0.66         0.56
+kéo           142.2      5.8           1      0.98         1.48
+giữ yên       148.0      9.3           0      0.47            -
+thả tay       157.3      2.8           0      0.47            -
+
+Giu yen: tong 70.1 s, 1 lan bao nham, diem truot lon nhat 0.66 (nguong bat 0.6)
+Van/keo: phat hien 2/4 pha; kéo 0.80, 1.48 s

@@ -1,0 +1,47 @@
+1796094252.75 >> M1
+1796094252.75 << OK,BO_NGON=1 (2 ngon cung),offset=5.00mm,khe_ho_max=85.0mm
+1796094252.75 << # Tu dong HOME sau 3 s (gui x de bo qua)...
+1796094254.25 >> H
+1796094255.76 << # HOME: dong toi khi 2 ngon cham nhau (KHONG de vat giua 2 ngon)...
+1796094273.23 << # HOME: 2 ngon cham nhau tai D co cau = 5.0 mm (khe ho 0)
+1796094280.93 << OK,khe ho = 84.8 mm
+1796094280.93 << OK,HOME xong
+1796094289.10 >> D 25
+1796094294.91 << OK,khe ho = 25.3 mm
+1796094295.15 >> D 10
+1796094296.79 << OK,khe ho = 10.3 mm
+1796094388.26 >> S
+1796094388.28 << STATUS,RANH,khe_ho=10.2mm,load=0.0%,Vin=12.0V,temp=37C
+1796094413.13 >> D 30
+1796094415.07 << OK,khe ho = 29.7 mm
+1796094417.13 >> S
+1796094417.16 << STATUS,RANH,khe_ho=29.8mm,load=0.0%,Vin=12.0V,temp=37C
+1796094525.90 >> H
+1796094525.92 << # HOME: dong toi khi 2 ngon cham nhau (KHONG de vat giua 2 ngon)...
+1796094536.29 << # HOME: 2 ngon cham nhau tai D co cau = 5.0 mm (khe ho 0)
+1796094544.00 << OK,khe ho = 84.8 mm
+1796094544.00 << OK,HOME xong
+1796094544.03 >> D 85
+1796094544.07 << OK,khe ho = 84.8 mm
+1796094548.03 >> S
+1796094548.05 << STATUS,RANH,khe_ho=84.8mm,load=0.0%,Vin=12.0V,temp=38C
+1796094637.32 >> D 45
+1796094641.56 << OK,khe ho = 45.3 mm
+1796094641.86 >> D 30
+1796094643.59 << OK,khe ho = 30.3 mm
+1796094813.49 >> D 22
+1796094814.60 << OK,khe ho = 22.3 mm
+1796094815.01 >> D 30
+1796094816.08 << OK,khe ho = 29.7 mm
+1796094972.95 >> D 30
+1796094972.99 << OK,khe ho = 29.8 mm
+1796094973.46 >> D 15
+1796094975.05 << OK,khe ho = 15.2 mm
+1796095107.71 >> D 65
+1796095112.15 << OK,khe ho = 64.8 mm
+1796095112.25 >> D 50
+1796095114.07 << OK,khe ho = 50.3 mm
+1796095175.45 >> D 85
+1796095179.32 << OK,khe ho = 84.8 mm
+1796095179.49 >> D 70
+1796095181.66 << OK,khe ho = 70.2 mm

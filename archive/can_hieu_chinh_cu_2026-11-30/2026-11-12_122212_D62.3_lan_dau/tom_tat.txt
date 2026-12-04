@@ -1,0 +1,59 @@
+Thư mục kết quả: C:\Users\venen\OneDrive\Desktop\đồ án\python\calib_results\2026-11-12_122212
+Chỉ dùng vùng tin cậy PWM <= 300: 24/24 điểm
+
+ PWM raw   PWM %   Load %   Lực ép TB (N)   Lệch lượt (N)   Lực giữ PWM=0 (N)   Lực tiến vào (N)   số điểm
+     160   18.1%    17.9%         10.278           1.151              10.261              9.915        3
+     180   20.3%    20.3%         11.884           0.163              11.756             11.841        3
+     200   22.6%    22.5%         12.545           0.350              12.403             12.287        3
+     220   24.9%    24.8%         12.920           0.290              12.803             12.965        3
+     240   27.1%    27.0%         14.634           0.676              14.471             14.319        3
+     260   29.4%    29.3%         15.156           1.030              14.984             14.832        3
+     280   31.6%    31.6%         16.113           0.273              16.225             14.954        3
+     300   33.9%    33.6%         17.270           0.077              17.264             15.389        3
+
+Lực worm giữ / lực lúc ép: TB 99.4 %  (min 98.5 %, max 104.8 %)
+
+Hiệu suất truyền động ước lượng: η = 16.9 % (từng điểm 14.9–19.6 %)
+Lực tối đa theo mô hình ở PWM 100 % (nếu không nhảy răng): 52.9 N
+
+Lực = f(PWM%):  F = -5.4e-05x² + 0.4223x + 2.912   (x = PWM %)
+                RMSE = 0.683 N, R² = 0.9099
+Lực = f(Load):  RMSE = 0.736 N, R² = 0.8754   (20 điểm motor đứng yên)
+Load ~ PWM%:    hệ số bậc 1 = 1.122 (1.0 = Load bằng đúng PWM%)
+Dải hợp lệ: PWM 160–300, lực 8.65–17.35 N, Vin ≈ 12.0 V, 3 lượt, 24 điểm
+
+// ===== Dán vào gripper_control.ino (thay khối bảng calib cũ) =====
+// Calib loadcell tại D = 62 mm, Vin ~ 12.0 V, 3 lượt, 2026-11-12 12:27
+const float CAL_D_MM = 62.3;
+const int   CAL_N = 8;
+const int   CAL_PWM[CAL_N]  = {160, 180, 200, 220, 240, 260, 280, 300};
+const float CAL_LOAD[CAL_N] = {17.85, 20.27, 22.5, 24.8, 27.0, 29.3, 31.55, 33.6};
+const float CAL_F[CAL_N]    = {10.28, 11.88, 12.54, 12.92, 14.63, 15.16, 16.11, 17.27};
+// Lực worm CÒN GIỮ sau khi tắt PWM (lực thật trên vật khi ST_HOLDING)
+const float CAL_F_HOLD[CAL_N] = {10.26, 11.76, 12.4, 12.8, 14.47, 14.98, 16.22, 17.26};
+
+Đã lưu vào C:\Users\venen\OneDrive\Desktop\đồ án\python\calib_results\2026-11-12_122212:
+  raw_data.csv
+  bang_ket_qua.csv
+  results.json
+  firmware_table.txt
+  tom_tat.txt
+  hinh1_luc_theo_pwm.png
+  hinh1_luc_theo_pwm.pdf
+  hinh1_luc_theo_pwm.svg
+  hinh2_luc_ep_va_luc_giu.png
+  hinh2_luc_ep_va_luc_giu.pdf
+  hinh2_luc_ep_va_luc_giu.svg
+  hinh3_luc_theo_load.png
+  hinh3_luc_theo_load.pdf
+  hinh3_luc_theo_load.svg
+  hinh4_load_theo_pwm.png
+  hinh4_load_theo_pwm.pdf
+  hinh4_load_theo_pwm.svg
+  hinh5_luc_va_van_toc_toan_dai.png
+  hinh5_luc_va_van_toc_toan_dai.pdf
+  hinh5_luc_va_van_toc_toan_dai.svg
+  hinh6_mo_hinh_va_thuc_nghiem.png
+  hinh6_mo_hinh_va_thuc_nghiem.pdf
+  hinh6_mo_hinh_va_thuc_nghiem.svg
+  tong_quan.png

@@ -1,0 +1,32 @@
+0.332	Ngon 1: calibration calib_gel2.json: sua meo ong kinh + nan ve mat gel, 13.33 px/mm, anh 800x606 (sai so luc calib 0.072 mm)
+0.351	Ngon 1: Da phat hien 158 marker trong vung da nan thang (khoang cach 39.0 px, ban kinh ghep 15.6 px).
+0.700	Ngon 2: calibration calib_gel.json: sua meo ong kinh + nan ve mat gel, 13.33 px/mm, anh 800x689 (sai so luc calib 0.079 mm)
+0.720	Ngon 2: Da phat hien 163 marker trong vung da nan thang (khoang cach 39.3 px, ban kinh ghep 15.7 px).
+0.720	========================================
+0.720	
+0.724	Serial /dev/ttyACM0: tu chot tham chieu khi firmware bao STATE,HOLD; bao truot -> gui T.
+0.724	Firmware moi cap nguon: gui M1/M2, firmware tu home sau 3 s. Go lenh firmware (vd: C 2 30) trong console nay.
+0.724	Hai ngon: ngon nao bao truot cung gui T; hai lan bao cach nhau duoi 0.5 s chi gui mot T.
+0.725	=== HUONG DAN SU DUNG (cua so anh) ===
+0.725	  [r] - Reset: Tim lai marker (ca hai ngon)
+0.725	  [s] - Set Reference: Chot frame tham chieu bang tay (khi khong dung Serial)
+0.725	  [q] - Thoat
+0.725	========================
+0.725	
+0.877	Man hinh 1368x768: hien thi thu nho 0.41 lan (xu ly van o do phan giai day du).
+14.115	>> S
+14.167	<< STATUS,RANH,khe_ho=65.9mm,load=0.0%,Vin=12.0V,temp=42C
+51.465	>> C 4 41 8
+51.473	<< # Chay nhanh toi khe ho 46.0 mm...
+52.576	<< OK,khe ho = 46.2 mm
+52.576	<< # KEP: luc 4.00 N, tien vao o PWM 105
+60.401	<< # Da tien vao o PWM 105
+61.505	<< OK,GRIP: be rong vat = 38.3 mm, PWM = 111, Vin = 12.0 V, luc giu ~ 3.99 N
+61.505	<< STATE,HOLD
+62.146	[HYBRID] Chốt tham chiếu: 162 marker, ngưỡng tích luỹ 2.0 px
+62.147	[HYBRID] Chốt tham chiếu: 157 marker, ngưỡng tích luỹ 1.9 px
+388.980	>> R
+389.033	<< STATE,IDLE
+391.039	<< OK,khe ho = 48.1 mm
+391.982	>> O
+394.350	<< OK,khe ho = 65.8 mm

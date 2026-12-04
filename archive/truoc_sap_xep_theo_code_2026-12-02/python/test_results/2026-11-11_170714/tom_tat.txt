@@ -1,0 +1,18 @@
+TEST THÔNG SỐ CƠ KHÍ - 2026-11-11 17:14 (cột lý thuyết tính lại với 61 vòng/phút không tải ở 12 V)
+HÀNH TRÌNH thực tế (mở tới cữ cơ khí): D_max = 113.7 mm (4.67 vòng motor từ điểm 0); firmware giới hạn 85 mm.
+ĐỘ LẶP LẠI ĐIỂM 0: 5 lần home, lệch tối đa 2 tick (SD 0.9 tick) = 0.02 mm độ mở (SD 0.008 mm).
+
+VẬN TỐC ĐÓNG/MỞ: 15 lần đo; 5463 mẫu; Vin TB 12.0 V
+
+  PWM     % |   t đóng (s)  v TB đóng   v max    rpm |     t mở (s)   v TB mở |   v LT rpm LT
+  200  22.6 |  12.89±0.01         6.4     7.6   11.5 |  12.37±0.02        6.4 |    7.6   13.8
+  350  39.5 |   6.58±0.00        12.4    14.2   22.6 |   6.37±0.00       12.6 |   13.2   24.1
+  500  56.5 |   4.43±0.00        18.4    20.7   33.7 |   4.32±0.02       18.7 |   18.9   34.5
+  650  73.4 |   3.36±0.02        24.4    27.3   44.7 |   3.31±0.01       24.7 |   24.6   44.8
+  885 100.0 |   2.45±0.00        33.6    37.9   62.1 |   2.42±0.00       34.3 |   33.4   61.0
+
+Ở PWM 885 (100 %): đóng hết hành trình trong 2.45 s, mở trong 2.42 s;
+  vận tốc trung bình đoạn 15-70 mm: đóng 33.6 mm/s, mở 34.3 mm/s; cực đại 37.9 mm/s;
+  motor quay 62.1 vòng/phút so với 61.0 vòng/phút không tải theo datasheet (= 102 %); tổn hao còn lại là ma sát trục vít / khớp.
+
+Hình: hinh_v1_D_t.png, hinh_v1_D_t.pdf, hinh_v1_D_t.svg, hinh_v2_v_D.png, hinh_v2_v_D.pdf, hinh_v2_v_D.svg, hinh_v3_v_pwm.png, hinh_v3_v_pwm.pdf, hinh_v3_v_pwm.svg

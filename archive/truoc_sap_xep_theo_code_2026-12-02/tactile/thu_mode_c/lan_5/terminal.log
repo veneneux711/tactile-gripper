@@ -1,0 +1,25 @@
+0.347	Ngon 1: calibration calib_gel2.json: sua meo ong kinh + nan ve mat gel, 13.33 px/mm, anh 800x606 (sai so luc calib 0.072 mm)
+0.364	Ngon 1: Da phat hien 156 marker trong vung da nan thang (khoang cach 39.4 px, ban kinh ghep 15.7 px).
+0.784	Ngon 2: calibration calib_gel.json: sua meo ong kinh + nan ve mat gel, 13.33 px/mm, anh 800x689 (sai so luc calib 0.079 mm)
+0.806	Ngon 2: Da phat hien 165 marker trong vung da nan thang (khoang cach 39.1 px, ban kinh ghep 15.6 px).
+0.806	========================================
+0.806	
+0.815	Serial /dev/ttyACM1: tu chot tham chieu khi firmware bao STATE,HOLD; bao truot -> gui T.
+0.815	Firmware moi cap nguon: gui M1/M2, firmware tu home sau 3 s. Go lenh firmware (vd: C 2 30) trong console nay.
+0.815	Hai ngon: ngon nao bao truot cung gui T; hai lan bao cach nhau duoi 0.5 s chi gui mot T.
+0.815	=== HUONG DAN SU DUNG (cua so anh) ===
+0.815	  [r] - Reset: Tim lai marker (ca hai ngon)
+0.816	  [s] - Set Reference: Chot frame tham chieu bang tay (khi khong dung Serial)
+0.816	  [q] - Thoat
+0.816	========================
+0.816	
+0.979	Man hinh 1368x768: hien thi thu nho 0.41 lan (xu ly van o do phan giai day du).
+1.361	<< # GRIPPER GRIP (luc vong ho theo bang calib) - OpenRB-150 + XL430
+1.361	<< # Che do: W=do be rong vat | G <N>=kep vat chua biet kich co | F <N> <mm>=kep vat biet kich co | C <N> <mm>=kep + sua sai bang cam bien xuc giac
+1.361	<< # Lenh:   H=home | D <mm> [mm/s]=toi khe ho (tuy chon van toc) | R=nha | O=mo het
+1.361	<< #         K 0|1=tat/bat siet lai | T=gia lap truot | S=trang thai | L=dai luc
+1.361	<< #         M1 | M2 [mm]=chon bo ngon (M1 = 2 ngon cung, M2 = 2 ngon tactile) | Z=dong ve diem 0 encoder de do offset ngon
+1.462	<< #         B=reboot motor | X=dung khan | ?=tro giup
+1.462	<< # Bo ngon 1, offset 5.00 mm
+1.462	<< RANGE,khe_ho=18.2mm: luc kep duoc 1.26 - 14.38 N (moi ngon)
+1.463	<< # CHON BO NGON: gui M1 = 2 ngon cung | M2 = 2 ngon tactile (? = danh sach lenh)

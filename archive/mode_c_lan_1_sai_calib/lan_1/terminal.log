@@ -1,0 +1,30 @@
+0.417	Ngon 1: calibration calib_gel.json: sua meo ong kinh + nan ve mat gel, 13.33 px/mm, anh 800x689 (sai so luc calib 0.079 mm)
+0.448	Ngon 1: Da phat hien 131 marker trong vung da nan thang (khoang cach 37.0 px, ban kinh ghep 14.8 px).
+0.789	Ngon 2: calibration calib_gel2.json: sua meo ong kinh + nan ve mat gel, 13.33 px/mm, anh 779x588 (sai so luc calib 0.064 mm)
+0.806	Ngon 2: Da phat hien 161 marker trong vung da nan thang (khoang cach 42.2 px, ban kinh ghep 16.9 px).
+0.807	========================================
+0.807	
+0.811	Serial /dev/ttyACM0: tu chot tham chieu khi firmware bao STATE,HOLD; bao truot -> gui T.
+0.811	Firmware se tu home sau 3 s. Go lenh firmware (vd: G 12) trong console nay.
+0.812	Hai ngon: ngon nao bao truot cung gui T; hai lan bao cach nhau duoi 0.5 s chi gui mot T.
+0.812	=== HUONG DAN SU DUNG (cua so anh) ===
+0.812	  [r] - Reset: Tim lai marker (ca hai ngon)
+0.812	  [s] - Set Reference: Chot frame tham chieu bang tay (khi khong dung Serial)
+0.812	  [q] - Thoat
+0.812	========================
+0.812	
+0.978	Man hinh 1368x768: hien thi thu nho 0.42 lan (xu ly van o do phan giai day du).
+2.319	<< # HOME: dong toi khi 2 ngon cham nhau (KHONG de vat giua 2 ngon)...
+18.597	<< # HOME: 2 ngon cham nhau tai D co cau = 24.0 mm (khe ho 0)
+24.932	<< OK,khe ho = 65.8 mm
+24.932	<< OK,HOME xong
+65.722	>> r
+65.792	<< OK,khe ho = 65.9 mm
+330.423	>> F 3.25 47
+330.506	<< # Chay nhanh toi khe ho 52.0 mm...
+331.309	<< OK,khe ho = 52.2 mm
+331.309	<< # KEP: luc 3.25 N, tien vao o PWM 101
+337.332	<< # Da tien vao o PWM 101
+338.336	<< OK,GRIP: be rong vat = 44.8 mm, PWM = 102, Vin = 12.0 V, luc giu ~ 3.20 N
+389.134	>> O
+391.863	<< OK,khe ho = 65.8 mm

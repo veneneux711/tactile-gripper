@@ -1,0 +1,59 @@
+Thư mục kết quả: /home/jetson/do_an/python/calib_results/2026-11-30_075311
+Chỉ dùng vùng tin cậy PWM <= 300: 24/24 điểm
+
+ PWM raw   PWM %   Load %   Lực ép TB (N)   Lệch lượt (N)   Lực giữ PWM=0 (N)   Lực tiến vào (N)   số điểm
+     160   18.1%    18.0%         10.649           0.026              10.625             10.691        3
+     180   20.3%    20.3%         11.836           0.422              11.807             11.867        3
+     200   22.6%    22.5%         13.532           0.743              13.463             13.543        3
+     220   24.9%    24.8%         14.710           0.457              14.592             14.755        3
+     240   27.1%    27.0%         15.946           0.387              15.760             15.995        3
+     260   29.4%    29.1%         16.544           0.035              16.259             15.991        3
+     280   31.6%    31.6%         16.702           0.081              16.395             16.278        3
+     300   33.9%    33.8%         16.744           0.105              16.422             16.244        3
+
+Lực worm giữ / lực lúc ép: TB 98.9 %  (min 98.0 %, max 99.9 %)
+
+Hiệu suất truyền động ước lượng: η = 20.7 % (từng điểm 18.4–23.7 %)
+Lực tối đa theo mô hình ở PWM 100 % (nếu không nhảy răng): 55.6 N
+
+Lực = f(PWM%):  F = -0.02706x² + 1.814x - 13.55   (x = PWM %)
+                RMSE = 0.414 N, R² = 0.9659
+Lực = f(Load):  RMSE = 0.420 N, R² = 0.9649   (24 điểm motor đứng yên)
+Load ~ PWM%:    hệ số bậc 1 = 0.960 (1.0 = Load bằng đúng PWM%)
+Dải hợp lệ: PWM 160–300, lực 10.61–16.88 N, Vin ≈ 12.0 V, 3 lượt, 24 điểm
+
+// ===== Dán vào gripper_control.ino (thay khối bảng calib cũ) =====
+// Calib loadcell tại D = 23 mm, Vin ~ 12.0 V, 3 lượt, 2026-11-30 07:53
+const float CAL_D_MM = 23.2;
+const int   CAL_N = 8;
+const int   CAL_PWM[CAL_N]  = {160, 180, 200, 220, 240, 260, 280, 300};
+const float CAL_LOAD[CAL_N] = {18.0, 20.3, 22.5, 24.8, 27.0, 29.13, 31.6, 33.8};
+const float CAL_F[CAL_N]    = {10.65, 11.84, 13.53, 14.71, 15.95, 16.54, 16.7, 16.74};
+// Lực worm CÒN GIỮ sau khi tắt PWM (lực thật trên vật khi ST_HOLDING)
+const float CAL_F_HOLD[CAL_N] = {10.63, 11.81, 13.46, 14.59, 15.76, 16.26, 16.4, 16.42};
+
+Đã lưu vào /home/jetson/do_an/python/calib_results/2026-11-30_075311:
+  raw_data.csv
+  bang_ket_qua.csv
+  results.json
+  firmware_table.txt
+  tom_tat.txt
+  hinh1_luc_theo_pwm.png
+  hinh1_luc_theo_pwm.pdf
+  hinh1_luc_theo_pwm.svg
+  hinh2_luc_ep_va_luc_giu.png
+  hinh2_luc_ep_va_luc_giu.pdf
+  hinh2_luc_ep_va_luc_giu.svg
+  hinh3_luc_theo_load.png
+  hinh3_luc_theo_load.pdf
+  hinh3_luc_theo_load.svg
+  hinh4_load_theo_pwm.png
+  hinh4_load_theo_pwm.pdf
+  hinh4_load_theo_pwm.svg
+  hinh5_luc_va_van_toc_toan_dai.png
+  hinh5_luc_va_van_toc_toan_dai.pdf
+  hinh5_luc_va_van_toc_toan_dai.svg
+  hinh6_mo_hinh_va_thuc_nghiem.png
+  hinh6_mo_hinh_va_thuc_nghiem.pdf
+  hinh6_mo_hinh_va_thuc_nghiem.svg
+  tong_quan.png

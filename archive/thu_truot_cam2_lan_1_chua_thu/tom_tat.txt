@@ -1,0 +1,9 @@
+Thu muc: /home/jetson/do_an/tactile/thu_truot/cam2_lan_1
+Thoi gian ghi 122.5 s, 3508 frame, 28.6 frame/s
+So lan bao truot: 0
+
+pha         bat dau  dai (s)  so lan bao  diem max  bao sau (s)
+chưa chọn pha      0.5    122.5           0      0.00            -
+
+Giu yen: tong 0.0 s, 0 lan bao nham
+Van/keo: phat hien 0/0 pha

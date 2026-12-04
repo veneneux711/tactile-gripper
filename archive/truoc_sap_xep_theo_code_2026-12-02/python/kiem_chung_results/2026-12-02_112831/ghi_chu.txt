@@ -1,0 +1,3 @@
+Y ngón xúc giác, độ mở thực ≈57 mm (cứng 3 mm + loadcell + đệm 20 mm, cảm biến 2), Y 46, Q 0.3.
+yt_1, yt_2: KHÔNG DÙNG (HX711 lỗi đọc: lực -1,2 N đứng yên / nhảy lung tung; 10 N không tare được).
+yt_3 (5 N), yt_4 (10 N), yt_5 (14 N): lần chạy lại sau khi cắm lại dây HX711. yt_3 chạy sau lượt lỗi có kẹp 14 N thật khoảng 8 phút.

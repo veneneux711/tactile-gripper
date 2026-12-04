@@ -1,0 +1,219 @@
+{
+  "calib_D_mm": 23.2,
+  "n_cycles": 1,
+  "n_points": 8,
+  "force_vs_pwm": {
+    "model": "force_N = polyval(coeffs, pwm_raw)",
+    "coeffs": [
+      -0.0007224196428571414,
+      0.4071913690476189,
+      -41.05018452380958
+    ],
+    "rmse": 0.9878995773712199,
+    "r2": 0.9327105907761601
+  },
+  "force_vs_pwm_pct": {
+    "model": "force_N = polyval(coeffs, pwm_pct)",
+    "coeffs": [
+      -0.05658171247767888,
+      3.603643616071445,
+      -41.05018452380978
+    ],
+    "rmse": 0.9878995773712199,
+    "r2": 0.9327105907761601
+  },
+  "force_vs_load": {
+    "model": "force_N = polyval(coeffs, load_pct)",
+    "coeffs": [
+      -0.1067963270579547,
+      5.918027409999795,
+      -66.95392104780576
+    ],
+    "rmse": 0.8560064345303239,
+    "r2": 0.9465819715330597
+  },
+  "load_vs_pwm_pct": {
+    "model": "load_pct = polyval(coeffs, pwm_pct)",
+    "coeffs": [
+      4.226890451397487e-18,
+      0.9975214285714282,
+      -0.019999999999999216
+    ],
+    "rmse": 0.02390457218668779,
+    "r2": 0.9999614485699829
+  },
+  "pwm_range": [
+    160,
+    300
+  ],
+  "force_range_N": [
+    4.2369,
+    16.8069
+  ],
+  "vin_mean": 12.0,
+  "table": [
+    {
+      "pwm": 160,
+      "pwm_pct": 18.08,
+      "load_pct": 18.0,
+      "force_mean_N": 4.2369,
+      "force_std_N": 0.0,
+      "force_hold_N": 4.2121,
+      "force_hold_std_N": 0.0,
+      "force_approach_N": 4.291,
+      "n": 1
+    },
+    {
+      "pwm": 180,
+      "pwm_pct": 20.34,
+      "load_pct": 20.3,
+      "force_mean_N": 10.2853,
+      "force_std_N": 0.0,
+      "force_hold_N": 10.1403,
+      "force_hold_std_N": 0.0,
+      "force_approach_N": 10.1987,
+      "n": 1
+    },
+    {
+      "pwm": 200,
+      "pwm_pct": 22.6,
+      "load_pct": 22.5,
+      "force_mean_N": 12.8304,
+      "force_std_N": 0.0,
+      "force_hold_N": 12.6421,
+      "force_hold_std_N": 0.0,
+      "force_approach_N": 12.7561,
+      "n": 1
+    },
+    {
+      "pwm": 220,
+      "pwm_pct": 24.86,
+      "load_pct": 24.8,
+      "force_mean_N": 12.7202,
+      "force_std_N": 0.0,
+      "force_hold_N": 12.6037,
+      "force_hold_std_N": 0.0,
+      "force_approach_N": 12.7396,
+      "n": 1
+    },
+    {
+      "pwm": 240,
+      "pwm_pct": 27.12,
+      "load_pct": 27.0,
+      "force_mean_N": 14.9217,
+      "force_std_N": 0.0,
+      "force_hold_N": 14.6064,
+      "force_hold_std_N": 0.0,
+      "force_approach_N": 14.5826,
+      "n": 1
+    },
+    {
+      "pwm": 260,
+      "pwm_pct": 29.38,
+      "load_pct": 29.3,
+      "force_mean_N": 15.1506,
+      "force_std_N": 0.0,
+      "force_hold_N": 14.8893,
+      "force_hold_std_N": 0.0,
+      "force_approach_N": 14.8383,
+      "n": 1
+    },
+    {
+      "pwm": 280,
+      "pwm_pct": 31.64,
+      "load_pct": 29.4,
+      "force_mean_N": 16.014,
+      "force_std_N": 0.0,
+      "force_hold_N": 16.0738,
+      "force_hold_std_N": 0.0,
+      "force_approach_N": 14.9982,
+      "n": 1
+    },
+    {
+      "pwm": 300,
+      "pwm_pct": 33.9,
+      "load_pct": 32.3,
+      "force_mean_N": 16.8069,
+      "force_std_N": 0.0,
+      "force_hold_N": 16.529,
+      "force_hold_std_N": 0.0,
+      "force_approach_N": 14.682,
+      "n": 1
+    }
+  ],
+  "lookup": {
+    "pwm": [
+      160,
+      180,
+      200,
+      220,
+      240,
+      260,
+      280,
+      300
+    ],
+    "load_pct": [
+      18.0,
+      20.3,
+      22.5,
+      24.8,
+      27.0,
+      29.3,
+      29.4,
+      32.3
+    ],
+    "force_N": [
+      4.2369,
+      10.2853,
+      12.8304,
+      12.8354,
+      14.9217,
+      15.1506,
+      16.014,
+      16.8069
+    ],
+    "force_hold_N": [
+      4.2121,
+      10.1403,
+      12.6421,
+      12.6471,
+      14.6064,
+      14.8893,
+      16.0738,
+      16.529
+    ]
+  },
+  "force_vs_veff": {
+    "model": "force_N = polyval(coeffs, v_eff)",
+    "coeffs": [
+      -3.9280742285037906,
+      30.022608758581306,
+      -41.03769937978995
+    ],
+    "rmse": 0.9858344747155504,
+    "r2": 0.932991619942569
+  },
+  "force_hold_vs_pwm_pct": {
+    "model": "force_hold_N = polyval(coeffs, pwm_pct)",
+    "coeffs": [
+      -0.055062232667410914,
+      3.518525316964297,
+      -40.063749404762085
+    ],
+    "rmse": 0.9577148052639275,
+    "r2": 0.935109678107941
+  },
+  "hold_ratio_mean": 0.9881295432581031,
+  "model": {
+    "formula": "F = PWM%/100*T_stall*Vin/12*i*eta/(N_finger*L*cos(alpha))",
+    "L_mm": 57.15,
+    "i": 20,
+    "T_stall_Nm": 1.5,
+    "N_finger": 2,
+    "cos_alpha_at_D": 0.9791839971724671,
+    "eta_fit": 0.18714520080447702,
+    "eta_points_min": 0.08743006167020678,
+    "eta_points_max": 0.21180819245267454,
+    "F_max_model_pwm100_N": 50.16368263636364
+  }
+}

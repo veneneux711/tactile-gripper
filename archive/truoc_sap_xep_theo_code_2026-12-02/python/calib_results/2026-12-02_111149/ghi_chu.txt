@@ -1,0 +1,1 @@
+KHÔNG DÙNG: bảng D 47.1 lần này thấp bất thường ở PWM 60-140 (HX711 chập chờn ngay sau đó); đã đo lại ở 2026-12-02_144918.

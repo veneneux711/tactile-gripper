@@ -1,0 +1,5 @@
+Bảng lần 5. vf.csv gồm 2 lần chạy V liên tiếp, đã tách:
+- vf_D63.2.csv: hàng 1-30, ngón D 63,2 mm (offset 43,0 mm), bù biến dạng khi ép dạng đường thẳng.
+- vf_D23.2_truoc_gay_bien_dang.csv: hàng 31-60, ngón D 23,2 mm (offset 3,0 mm), bù biến dạng đường thẳng
+  (ở PWM 280 đọc bề rộng 23,6 mm so với 20,2 mm thực -> sửa thành đường gãy, chạy lại ở 2026-12-01_164001).
+Bề rộng thực (loadcell) 20,2 mm ở cả hai.

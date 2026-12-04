@@ -1,0 +1,2 @@
+V ngón xúc giác, D≈47 mm, bảng xúc giác MỚI (47.1 đo lại 144918), M2 15 0.152, V 32.1 5.
+Cùng logger với V 47 (vf.csv gồm V 47 rồi V 57): hàng 1-30 = D≈47 mm (bảng mới), hàng 31-60 = D≈57 mm (đệm 20 mm, V 42.1 5).

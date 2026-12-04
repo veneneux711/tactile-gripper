@@ -1,0 +1,18 @@
+61 đoạn ổn định: 28 đoạn trống (điểm 0), 33 đoạn có tải dùng được
+
+K (qua gốc) = 201.1006 count/g;  K (có hệ số tự do) = 201.1574 count/g, hệ số tự do -100.2 count = -0.50 g
+K cũ (quả cân tới 350 g) = 200.8892 count/g -> chênh -0.11 %
+Phi tuyến (phần dư lớn nhất so với đường qua gốc): 2.16 g = 0.088 % toàn thang 2462 g
+
+Mức (g) | F (N) | n | TB đo (g) | sai số (g) | SD lặp (g)
+   200.0 |  1.961 | 6 |    199.44 |   -0.56 |   0.56
+   907.0 |  8.895 | 6 |    906.45 |   -0.55 |   0.17
+  1229.0 | 12.052 | 6 |   1230.18 |   +1.18 |   0.13
+  1819.5 | 17.843 | 6 |   1817.96 |   -1.54 |   0.46
+  2136.0 | 20.947 | 6 |   2136.41 |   +0.41 |   0.15
+  2461.7 | 24.141 | 3 |   2462.58 |   +0.88 |   0.28
+
+Độ trễ (TB lên - TB xuống): 907 g: +0.25 g, 1229 g: +0.16 g, 1820 g: +0.21 g, 2136 g: +0.10 g; lớn nhất 0.010 % toàn thang
+Nhiễu điểm 0 (SD trong đoạn trống): 40.4 count = 0.201 g = 0.0020 N
+Trôi điểm 0 trong cả phiên (1616 s): -869 count = -4.32 g
+Độ phân giải (1 count) = 0.0050 g; lấy mẫu ~10.4 Hz

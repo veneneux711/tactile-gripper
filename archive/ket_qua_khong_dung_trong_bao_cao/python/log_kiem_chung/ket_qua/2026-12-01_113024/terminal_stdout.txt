@@ -1,0 +1,54 @@
+Thu muc log: /home/jetson/do_an/python/kiem_chung_results/2026-12-01_113024
+Go lenh firmware, "q" de ket thuc va tom tat.
+<< # GRIPPER GRIP (luc vong ho theo bang calib) - OpenRB-150 + XL430
+<< # Che do: W=do be rong vat | G <N>=kep vat chua biet kich co | F <N> <mm>=kep vat biet kich co | C <N> <mm>=kep + sua sai bang cam bien xuc giac
+<< # Lenh:   H=home | D <mm> [mm/s]=toi khe ho (tuy chon van toc) | R=nha | O=mo het
+<< #         K 0|1=tat/bat siet lai | T=gia lap truot | S=trang thai | L=dai luc
+<< #         M1 | M2 [mm]=chon bo ngon (M1 = 2 ngon cung, M2 = 2 ngon tactile) | Z=dong ve diem 0 encoder de do offset ngon
+<< #         B=reboot motor | X=dung khan | ?=tro giup
+<< # [FIRMWARE DO KIEM CHUNG - chi dung tren ban thu co loadcell] V <be rong> [n]=kiem chung luc | Y <N> <be rong> [s]=luc theo thoi gian | N=doc loadcell | U=tare
+<< # Bo ngon 1, offset 5.00 mm
+<< RANGE,khe_ho=18.2mm: luc kep duoc 1.60 - 14.28 N (moi ngon)
+<< # CHON BO NGON: gui M1 = 2 ngon cung | M2 = 2 ngon tactile (? = danh sach lenh)
+<< OK,BO_NGON=1 (2 ngon cung),offset=3.00mm,khe_ho_max=87.0mm
+<< # Tu dong HOME sau 3 s (gui x de bo qua)...
+<< # HOME: dong toi khi 2 ngon cham nhau (KHONG de vat giua 2 ngon)...
+<< # HOME: ket tai khe ho = -10.2 mm (da bu bien dang; diem cham that = khe ho 0)
+<< OK,khe ho = 86.8 mm
+<< OK,HOME xong
+<< ERR,HX711
+<< LUC,-6.164
+<< LUC,-6.164
+<< OK,tare
+<< LUC,-0.001
+<< LUC,-0.000
+<< LUC,0.001
+<< # DO BE RONG: tien vao nhe toi khi cham...
+<< WIDTH,8.4,pwm_tien_vao=160,luc_cham~9.6N
+<< OK,khe ho = 86.7 mm
+<< LUC,-0.006
+<< # KIEM CHUNG LUC: be rong 23.2 mm, 3 luot x 6 muc luc (gui x de dung)
+<< VFHDR,luot,F_dat_N,be_rong_mm,D_mm,pwm,vin_V,F_bang_N,F_ep_N,F_giu_N,so_mau_ep,nhiet_do_C
+<< OK,khe ho = 28.4 mm
+<< # KEP: luc 2.00 N, tien vao o PWM 72
+<< # Da tien vao o PWM 72
+<< OK,GRIP: be rong vat = 15.3 mm, PWM = 66, Vin = 12.1 V, luc giu ~ 2.00 N
+<< VF,1,2.00,15.26,18.26,66,12.00,1.998,2.046,2.021,5,42
+<< OK,khe ho = 27.9 mm
+<< # KEP: luc 5.00 N, tien vao o PWM 117
+<< # Da tien vao o PWM 117
+<< OK,GRIP: be rong vat = 10.9 mm, PWM = 125, Vin = 12.0 V, luc giu ~ 4.99 N
+<< ERR,CHUA GAP DUOC VAT: be rong do 10.9 mm <= 50% khai bao 23.2 mm -> mo het
+<< OK,khe ho = 86.8 mm
+<< ERR,kep that bai -> dung
+<< OK,khe ho = 28.5 mm
+<< VFEND
+<< OK,tare
+<< # KEP: luc 10.00 N, tien vao o PWM 160
+<< # Da tien vao o PWM 160
+<< OK,GRIP: be rong vat = 7.9 mm, PWM = 164, Vin = 12.0 V, luc giu ~ 10.03 N
+<< LUC,7.037
+<< OK,khe ho = 17.3 mm
+<< LUC,0.519
+<< OK,khe ho = 39.7 mm
+<< LUC,-0.001

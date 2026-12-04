@@ -1,0 +1,12 @@
+0.325	Ngon 1: calibration calib_gel2.json: sua meo ong kinh + nan ve mat gel, 13.33 px/mm, anh 764x576 (sai so luc calib 0.064 mm)
+0.345	Ngon 1: Da phat hien 156 marker trong vung da nan thang (khoang cach 39.5 px, ban kinh ghep 15.8 px).
+0.345	========================================
+0.345	
+0.345	=== HUONG DAN SU DUNG (cua so anh) ===
+0.346	  [r] - Reset: Tim lai marker
+0.346	  [s] - Set Reference: Chot frame tham chieu bang tay (khi khong dung Serial)
+0.346	  [q] - Thoat
+0.346	========================
+0.346	
+0.491	Man hinh 1368x768: hien thi thu nho 0.86 lan (xu ly van o do phan giai day du).
+123.529	Da thoat chuong trinh.

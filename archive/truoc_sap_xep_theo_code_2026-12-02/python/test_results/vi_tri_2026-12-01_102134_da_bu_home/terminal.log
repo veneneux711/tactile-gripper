@@ -1,0 +1,93 @@
+1796095297.98 << # GRIPPER GRIP (luc vong ho theo bang calib) - OpenRB-150 + XL430
+1796095297.98 << # Che do: W=do be rong vat | G <N>=kep vat chua biet kich co | F <N> <mm>=kep vat biet kich co | C <N> <mm>=kep + sua sai bang cam bien xuc giac
+1796095297.98 << # Lenh:   H=home | D <mm> [mm/s]=toi khe ho (tuy chon van toc) | R=nha | O=mo het
+1796095297.98 << #         K 0|1=tat/bat siet lai | T=gia lap truot | S=trang thai | L=dai luc
+1796095297.98 << #         M1 | M2 [mm]=chon bo ngon (M1 = 2 ngon cung, M2 = 2 ngon tactile) | Z=dong ve diem 0 encoder de do offset ngon
+1796095297.98 << #         B=reboot motor | X=dung khan | ?=tro giup
+1796095297.98 << # Bo ngon 1, offset 5.00 mm
+1796095297.98 << RANGE,khe_ho=18.2mm: luc kep duoc 1.60 - 14.28 N (moi ngon)
+1796095298.00 << # CHON BO NGON: gui M1 = 2 ngon cung | M2 = 2 ngon tactile (? = danh sach lenh)
+1796095301.40 >> M1
+1796095301.40 << OK,BO_NGON=1 (2 ngon cung),offset=5.00mm,khe_ho_max=85.0mm
+1796095301.40 << # Tu dong HOME sau 3 s (gui x de bo qua)...
+1796095302.90 >> H
+1796095304.42 << # HOME: dong toi khi 2 ngon cham nhau (KHONG de vat giua 2 ngon)...
+1796095319.84 << # HOME: ket tai khe ho = -10.2 mm (da bu bien dang; diem cham that = khe ho 0)
+1796095328.27 << OK,khe ho = 84.8 mm
+1796095328.27 << OK,HOME xong
+1796095649.23 >> D 77
+1796095650.68 << OK,khe ho = 77.2 mm
+1796095650.75 >> D 85
+1796095652.17 << OK,khe ho = 84.8 mm
+1796095909.01 >> D 77
+1796095910.45 << OK,khe ho = 77.2 mm
+1796095910.53 >> D 85
+1796095911.95 << OK,khe ho = 84.8 mm
+1796095948.83 >> D 77
+1796095950.27 << OK,khe ho = 77.2 mm
+1796095950.35 >> D 85
+1796095951.77 << OK,khe ho = 84.8 mm
+1796095971.79 >> D 85
+1796095971.83 << OK,khe ho = 84.9 mm
+1796095972.30 >> D 70
+1796095974.40 << OK,khe ho = 70.2 mm
+1796095995.41 >> D 62
+1796095996.76 << OK,khe ho = 62.2 mm
+1796095996.93 >> D 70
+1796095998.19 << OK,khe ho = 69.8 mm
+1796096035.33 >> D 85
+1796096037.49 << OK,khe ho = 84.8 mm
+1796096037.86 >> D 70
+1796096039.96 << OK,khe ho = 70.2 mm
+1796096299.13 >> D 62
+1796096300.48 << OK,khe ho = 62.2 mm
+1796096300.64 >> D 70
+1796096301.89 << OK,khe ho = 69.8 mm
+1796096336.90 >> D 65
+1796096337.84 << OK,khe ho = 65.2 mm
+1796096337.91 >> D 50
+1796096339.80 << OK,khe ho = 50.2 mm
+1796096407.27 >> D 42
+1796096408.43 << OK,khe ho = 42.3 mm
+1796096408.79 >> D 50
+1796096409.91 << OK,khe ho = 49.8 mm
+1796096434.34 >> D 65
+1796096436.21 << OK,khe ho = 64.8 mm
+1796096436.36 >> D 50
+1796096438.22 << OK,khe ho = 50.2 mm
+1796096473.72 >> D 42
+1796096474.87 << OK,khe ho = 42.3 mm
+1796096475.23 >> D 50
+1796096476.36 << OK,khe ho = 49.8 mm
+1796096509.31 >> D 45
+1796096510.15 << OK,khe ho = 45.2 mm
+1796096510.33 >> D 30
+1796096512.10 << OK,khe ho = 30.3 mm
+1796096547.61 >> D 22
+1796096548.73 << OK,khe ho = 22.3 mm
+1796096549.13 >> D 30
+1796096550.22 << OK,khe ho = 29.7 mm
+1796096579.76 >> D 45
+1796096581.46 << OK,khe ho = 44.7 mm
+1796096581.78 >> D 30
+1796096583.52 << OK,khe ho = 30.3 mm
+1796096616.48 >> D 22
+1796096617.61 << OK,khe ho = 22.3 mm
+1796096618.00 >> D 30
+1796096619.09 << OK,khe ho = 29.7 mm
+1796096663.15 >> D 30
+1796096663.19 << OK,khe ho = 29.8 mm
+1796096663.66 >> D 15
+1796096665.26 << OK,khe ho = 15.2 mm
+1796096697.80 >> D 7
+1796096698.93 << OK,khe ho = 7.2 mm
+1796096699.32 >> D 15
+1796096700.39 << OK,khe ho = 14.7 mm
+1796096728.38 >> D 30
+1796096730.01 << OK,khe ho = 29.7 mm
+1796096730.41 >> D 15
+1796096732.00 << OK,khe ho = 15.3 mm
+1796096763.26 >> D 7
+1796096764.38 << OK,khe ho = 7.3 mm
+1796096764.78 >> D 15
+1796096765.85 << OK,khe ho = 14.7 mm

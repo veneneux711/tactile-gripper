@@ -1,0 +1,35 @@
+
+=== THU TRUOT -> thu_truot/lan_2 ===
+Bam phim khi cua so anh dang duoc chon (click vao cua so truoc):
+  1. Gel khong cham gi, doi cua so hien du marker.
+  2. An ngon tay len gel (luc vua phai) va GIU NGUYEN, bam [s] chot tham chieu -> trang thai STABLE.
+  3. Bam [1] (giu yen), giu ~15 s.
+  4. Bam [2] roi VAN ngon tay (xoay tai cho) cham ~1-2 s, dung lai, bam [1] giu yen ~10 s.
+  5. Bam [3] roi KEO ngon tay truot cham sang ngang ~1 s, dung lai, bam [1] giu yen ~10 s.
+     (keo ngang hoac len tren: hang marker duoi cung dang sat mep anh)
+  6. Bam [4] roi nhac tay.
+  Lap lai buoc 2-6 them 1 vong. [p] luu anh cua so, [q] thoat -> tu phan tich.
+
+Calibration calib_gel.json: sua meo ong kinh + nan ve mat gel, 13.33 px/mm, anh 784x661 (sai so luc calib 0.104 mm)
+Da phat hien 157 marker trong vung da nan thang (khoang cach 39.1 px, ban kinh ghep 15.6 px).
+========================================
+
+=== HUONG DAN SU DUNG (cua so anh) ===
+  [r] - Reset: Tim lai marker
+  [s] - Set Reference: Chot frame tham chieu bang tay (khi khong dung Serial)
+  [q] - Thoat
+========================
+
+Man hinh 1368x768: hien thi thu nho 0.83 lan (xu ly van 784x661).
+Da thoat chuong trinh.
+
+Thu muc: /home/jetson/đồ án - cần hiệu chỉnh/tactile_jetson_chua_kiem_chung/thu_truot/lan_2
+Thoi gian ghi 455.1 s, 13046 frame, 28.7 frame/s
+So lan bao truot: 0
+
+pha         bat dau  dai (s)  so lan bao  diem max  bao sau (s)
+chưa chọn pha      0.5    455.1           0      0.00            -
+
+Giu yen: tong 0.0 s, 0 lan bao nham
+Van/keo: phat hien 0/0 pha
+Da luu tom_tat.txt, ket_qua.png, ket_qua.pdf trong thu_truot/lan_2

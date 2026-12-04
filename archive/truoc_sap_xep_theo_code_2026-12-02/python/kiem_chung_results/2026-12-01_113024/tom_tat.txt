@@ -1,0 +1,11 @@
+KIEM CHUNG DOC LAP LUC DAT (1 diem)
+
+== luc giu 1 s sau tat PWM: e = F_do - F_dat ==
+  F_dat    n    TB_do     bias       SD   max|e|     RMSE
+   2.00    1    2.021    0.021    0.000    0.021    0.021
+TOAN BO: MAE 0.021 N, RMSE 0.021 N, bias 0.021 N, max|e| 0.021 N
+
+== luc khi ep: e = F_do - F_dat ==
+  F_dat    n    TB_do     bias       SD   max|e|     RMSE
+   2.00    1    2.046    0.046    0.000    0.046    0.046
+TOAN BO: MAE 0.046 N, RMSE 0.046 N, bias 0.046 N, max|e| 0.046 N

@@ -1,0 +1,33 @@
+0.547	# GRIPPER GRIP (luc vong ho theo bang calib) - OpenRB-150 + XL430
+0.547	# Che do: W=do be rong vat | G <N>=kep vat chua biet kich co | F <N> <mm>=kep vat biet kich co | C <N> <mm>=kep + sua sai bang cam bien xuc giac
+0.547	# Lenh:   H=home | D <mm> [mm/s]=toi khe ho (tuy chon van toc) | R=nha | O=mo het
+0.547	#         K 0|1=tat/bat siet lai | T=gia lap truot | S=trang thai | L=dai luc
+0.547	#         M1 | M2 [mm]=chon bo ngon (M1 = 2 ngon cung, M2 = 2 ngon tactile) | Z=dong ve diem 0 encoder de do offset ngon
+0.548	#         B=reboot motor | X=dung khan | ?=tro giup
+0.548	# [FIRMWARE DO KIEM CHUNG - chi dung tren ban thu co loadcell] V <be rong> [n]=kiem chung luc | Y <N> <be rong> [s]=luc theo thoi gian | N=doc loadcell | U=tare
+0.548	# Bo ngon 1, offset 5.00 mm
+0.748	RANGE,khe_ho=18.2mm: luc kep duoc 1.26 - 14.38 N (moi ngon)
+0.748	# CHON BO NGON: gui M1 = 2 ngon cung | M2 = 2 ngon tactile (? = danh sach lenh)
+5.951	>> M2 13.5
+5.957	OK,BO_NGON=2 (2 ngon tactile),offset=13.50mm,khe_ho_max=76.5mm
+5.957	# Tu dong HOME sau 3 s (gui x de bo qua)...
+9.162	# HOME: dong toi khi 2 ngon cham nhau (KHONG de vat giua 2 ngon)...
+29.595	# HOME: ket tai khe ho = 0.0 mm (da bu bien dang; diem cham that = khe ho 0)
+36.606	OK,khe ho = 76.3 mm
+36.606	OK,HOME xong
+86.006	>> U
+88.092	OK,tare
+89.008	>> N
+89.494	LUC,0.001
+90.510	>> N
+91.097	LUC,0.002
+92.012	>> N
+92.499	LUC,0.001
+93.514	>> N
+94.102	LUC,-0.001
+95.016	>> N
+95.504	LUC,-0.002
+106.856	>> D 51 10
+110.128	OK,khe ho = 51.3 mm
+114.857	>> N
+115.336	LUC,0.007

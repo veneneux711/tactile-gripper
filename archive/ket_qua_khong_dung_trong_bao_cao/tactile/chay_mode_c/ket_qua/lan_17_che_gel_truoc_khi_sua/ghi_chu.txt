@@ -1,0 +1,3 @@
+Thử che gel, chương trình sửa bước 2 (thêm kiểm tra độ sáng). Lượt 1: không báo trượt, nhưng tắt ~100 s rồi bật lại chỉ
+bám lại 41/158 marker (nhiều marker gán nhầm ID). Đã sửa tiếp (tìm lại quanh vị trí frame tốt gần nhất) -> lan_18.
+Không dùng trong báo cáo.

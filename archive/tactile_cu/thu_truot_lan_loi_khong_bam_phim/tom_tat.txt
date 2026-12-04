@@ -1,0 +1,11 @@
+Thu muc: /home/jetson/đồ án - cần hiệu chỉnh/tactile_jetson_chua_kiem_chung/thu_truot/lan_1
+Thoi gian ghi 166.6 s, 3711 frame, 22.3 frame/s
+Marker theo doi (sau khi chot tham chieu): it nhat 117, trung vi 154 / 155
+So lan bao truot: 4
+
+pha         bat dau  dai (s)  so lan bao  diem max  bao sau (s)
+chưa chọn pha      0.5    166.6           4      0.90       148.84
+
+Giu yen: tong 0.0 s, 0 lan bao nham
+Van/keo: phat hien 0/0 pha
+Bao truot trong pha khac (tha tay / chua chon pha): 4 lan, tai 149.4 s, 152.0 s, 155.6 s, 160.2 s

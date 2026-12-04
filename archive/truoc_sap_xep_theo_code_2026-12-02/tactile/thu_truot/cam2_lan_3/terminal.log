@@ -1,0 +1,21 @@
+0.317	Ngon 1: calibration calib_gel2.json: sua meo ong kinh + nan ve mat gel, 13.33 px/mm, anh 779x588 (sai so luc calib 0.064 mm)
+0.333	Ngon 1: Da phat hien 149 marker trong vung da nan thang (khoang cach 39.6 px, ban kinh ghep 15.9 px).
+0.334	========================================
+0.334	
+0.334	=== HUONG DAN SU DUNG (cua so anh) ===
+0.334	  [r] - Reset: Tim lai marker
+0.334	  [s] - Set Reference: Chot frame tham chieu bang tay (khi khong dung Serial)
+0.334	  [q] - Thoat
+0.334	========================
+0.334	
+0.480	Man hinh 1368x768: hien thi thu nho 0.84 lan (xu ly van o do phan giai day du).
+11.533	[HYBRID] Chốt tham chiếu: 149 marker, ngưỡng tích luỹ 2.0 px
+13.158	[  13.13 s] PHA: GIU_YEN
+23.802	[  23.77 s] PHA: VAN_XOAY
+29.269	[  29.23 s] PHA: GIU_YEN
+38.555	[  38.52 s] PHA: VAN_XOAY
+44.607	[  44.57 s] PHA: GIU_YEN
+64.638	[  64.61 s] PHA: VAN_XOAY
+70.121	[  70.09 s] PHA: GIU_YEN
+77.396	[  77.36 s] PHA: THA_TAY
+82.811	Da thoat chuong trinh.

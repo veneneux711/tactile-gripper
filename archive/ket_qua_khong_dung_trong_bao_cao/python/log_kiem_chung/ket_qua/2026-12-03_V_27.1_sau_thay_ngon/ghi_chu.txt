@@ -1,0 +1,4 @@
+V 27.1 3 sau khi thay ngon (cung 3 mm + loadcell + dem 5 mm, 1 ngon tactile; M2 15 0.152), bang luc tactile cu.
+Luc giu TB: 2->1.10 | 5->5.65 | 8->8.12 | 10->8.26 | 12->10.27 | 15(14.63)->13.92 N. RMSE 1.15 N (18 diem).
+So voi V 27.1 5 ngay 02/12 (RMSE 1.01 N): cung muc sai so; 10 N: 8.13-8.40 hom nay vs 8.66-9.34 truoc.
+Ket luan: bang khong doi ro ret; luc F 10 = 8.36 N la sai so noi suy da biet o D ~42 mm. KHONG dua vao bao cao (theo yeu cau).

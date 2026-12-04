@@ -1,0 +1,16 @@
+0.325	Ngon 1: calibration calib_gel2.json: sua meo ong kinh + nan ve mat gel, 13.33 px/mm, anh 800x606 (sai so luc calib 0.072 mm)
+0.342	Ngon 1: Da phat hien 158 marker trong vung da nan thang (khoang cach 39.0 px, ban kinh ghep 15.6 px).
+0.697	Ngon 2: calibration calib_gel.json: sua meo ong kinh + nan ve mat gel, 13.33 px/mm, anh 800x689 (sai so luc calib 0.079 mm)
+0.716	Ngon 2: Da phat hien 164 marker trong vung da nan thang (khoang cach 39.2 px, ban kinh ghep 15.7 px).
+0.716	========================================
+0.716	
+0.721	Serial /dev/ttyACM0: tu chot tham chieu khi firmware bao STATE,HOLD; bao truot -> gui T.
+0.721	Firmware moi cap nguon: gui M1/M2, firmware tu home sau 3 s. Go lenh firmware (vd: C 2 30) trong console nay.
+0.721	Hai ngon: ngon nao bao truot cung gui T; hai lan bao cach nhau duoi 0.5 s chi gui mot T.
+0.721	=== HUONG DAN SU DUNG (cua so anh) ===
+0.721	  [r] - Reset: Tim lai marker (ca hai ngon)
+0.721	  [s] - Set Reference: Chot frame tham chieu bang tay (khi khong dung Serial)
+0.721	  [q] - Thoat
+0.721	========================
+0.721	
+0.874	Man hinh 1368x768: hien thi thu nho 0.41 lan (xu ly van o do phan giai day du).

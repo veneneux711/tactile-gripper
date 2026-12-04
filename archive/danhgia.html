@@ -1,0 +1,16 @@
+<section id="danhgia">
+<p class="eyebrow">6. Đánh giá</p>
+<h2>So sánh với yêu cầu kỹ thuật</h2>
+<table class="eval">
+<tr><th style="width:20%;">Tiêu chí</th><th style="width:15%;">Yêu cầu</th><th style="width:45%;">Kết quả</th><th style="width:20%;">Đánh giá</th></tr>
+<tr><td>Hành trình</td><td>85 mm</td><td>84,65–85,0 mm đo bằng thước cặp; sai số vị trí RMSE 0,27 mm (sau khi bù vị trí gốc)</td><td>Đạt</td></tr>
+<tr><td>Má kẹp song song</td><td>Suốt hành trình</td><td>Không tải: mép trên = mép dưới (thước cặp); dưới tải chưa đo</td><td>Đạt khi không tải</td></tr>
+<tr><td>Đặt lực</td><td>Có</td><td>1,1–16,8 N tại 4 độ mở; thử độc lập 2–15 N sau khi hiệu chuẩn lại: RMSE 0,58–0,64 N (ngón cứng); ngón xúc giác: 0,93–1,71 N với bảng ngón cứng → 0,51–0,64 N với bảng riêng (3 độ mở)</td><td>Đặt được; bảng trôi, cần hiệu chuẩn định kỳ</td></tr>
+<tr><td>Tự hãm</td><td>Có</td><td>98–100% sau 1 s; sau 10 phút không siết lại ≈ 94% (ngón cứng, 3 lượt), ≈ 91% (ngón xúc giác, 3 độ mở)</td><td>Đạt (tĩnh)</td></tr>
+<tr><td>Lực kẹp tối đa</td><td>≈ 20 N</td><td>14,4 / 16,8 / 15,3 / 14,7 N ở PWM 280</td><td>Đạt một phần (72–84%)</td></tr>
+<tr><td>Tải trọng gắp</td><td>≈ 0,5 kg</td><td>0,17–0,7 kg tính với μ giả định 0,25–0,5</td><td>Chưa kiểm chứng</td></tr>
+<tr><td>Vận tốc khe hở</td><td>10–75 mm/s</td><td>6,6–34,8 mm/s (encoder)</td><td>Đạt một phần</td></tr>
+<tr><td>Nhận diện trượt</td><td>Tăng lực khi trượt</td><td>Ngón tay: 6/6 và 8/9 thao tác; trên tay gắp, siết lại 38–121 ms sau báo trượt; đối chứng trên xốp: 1,2 N cố định tụt 5/5, phản hồi trượt giữ 5/5 ở 1,7–2,2 N</td><td>Mức nguyên mẫu</td></tr>
+</table>
+<aside>Đối chiếu với yêu cầu kỹ thuật, em tách rõ kết quả đo, suy từ encoder và tính toán. Tự hãm đạt trong điều kiện đo; giữ mười phút không siết lại thì còn khoảng 94 phần trăm lực ở 10 và 14 newton, ba lượt gần như trùng nhau; với ngón xúc giác còn khoảng 91 phần trăm, do lớp silicone từ biến thêm; phần mất nhiều khả năng do từ biến của nhựa, nên phần mềm nhúng siết lại mỗi 5 giây. Lực đặt được: phép thử độc lập cho thấy bảng trôi theo thời gian, sai số tới 32 phần trăm với bảng cũ; sau khi hiệu chuẩn lại, RMSE khoảng 0,6 newton với ngón cứng; với ngón xúc giác, ở độ mở 47 và 57 milimét sai số gần bằng ngón cứng nhưng ở 37 milimét thiếu tới 32 phần trăm, và mức 5 newton thiếu khoảng 30 phần trăm ở cả ba độ mở, nên em hiệu chuẩn riêng ngón xúc giác ở ba độ mở; với bảng riêng, RMSE ở cả ba độ mở còn 0,51 đến 0,64 newton, ngang ngón cứng. Hành trình và độ song song không tải đạt khi đo bằng thước cặp, sau khi em phát hiện và bù sai lệch vị trí gốc: lúc về gốc động cơ ép quá điểm chạm khoảng 5 độ, làm khe hở báo lớn hơn thực 5 đến 10 milimét; sau khi bù, sai số vị trí còn 0,27 milimét RMSE. Lực tối đa đạt một phần, 72 đến 84 phần trăm mục tiêu 20 newton, vì bộ truyền in 3D nhảy răng chứ không phải do động cơ. Vận tốc chỉ phủ phần thấp của dải. Độ song song dưới tải và tải trọng gắp chưa đo. Nhận diện trượt và tăng lực hoạt động ở mức nguyên mẫu: trong phép đối chứng trên miếng xốp với tải 350 gam, lực thấp cố định 1,2 newton để vật tụt ở cả năm lượt, còn phản hồi trượt siết lên khoảng 1,7 newton rồi giữ được cả năm lượt, bằng khoảng một phần tư lực cố định cao 6,2 newton; mới thử một vật và lực thực chưa đo.</aside>
+</section>

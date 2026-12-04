@@ -1,0 +1,28 @@
+Thu muc: /home/jetson/do_an/tactile/thu_truot/lan_4/phat_lai
+Thoi gian ghi 916.2 s, 27490 frame, 30.0 frame/s
+Marker theo doi (sau khi chot tham chieu): it nhat 154, trung vi 154 / 155
+So lan bao truot: 15
+
+pha         bat dau  dai (s)  so lan bao  diem max  bao sau (s)
+chưa chọn pha      0.1    677.4           0      0.21            -
+giữ yên       677.5     21.5           0      0.50            -
+vặn           699.0      5.7           3      1.00         1.73
+giữ yên       704.8     13.6           1      0.92         0.73
+kéo           718.4     14.0           2      0.98         2.23
+giữ yên       732.4     13.9           0      0.49            -
+thả tay       746.3     21.0           0      0.04            -
+giữ yên       767.4     19.8           0      0.57            -
+vặn           787.2      6.9           3      1.00         1.47
+giữ yên       794.1     19.4           0      0.09            -
+kéo           813.5      6.2           2      1.00         2.03
+giữ yên       819.8     16.8           0      0.04            -
+thả tay       836.6     16.1           0      0.21            -
+giữ yên       852.7     14.5           0      0.31            -
+vặn           867.2      6.7           2      1.00         1.87
+giữ yên       874.0     14.6           0      0.37            -
+kéo           888.6      9.8           2      0.98         2.10
+giữ yên       898.4     14.7           0      0.15            -
+thả tay       913.1      3.1           0      0.10            -
+
+Giu yen: tong 148.7 s, 1 lan bao nham, diem truot lon nhat 0.92 (nguong bat 0.6)
+Van/keo: phat hien 6/6 pha; vặn 1.73, 1.47, 1.87 s; kéo 2.23, 2.03, 2.10 s

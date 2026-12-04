@@ -1,0 +1,4 @@
+Ngón gá loadcell: bộ ngón cứng có offset cơ cấu D0 = 3 mm; loadcell dày ~20 mm. Người dùng đo bằng thước ĐỘ MỞ CƠ CẤU:
+- tại chỗ tì loadcell: D = 23,2 mm (khe hở giữa hai mặt ngón 20,2 mm);
+- lúc mở hết sau home (có bù 0,285 vòng): D = 89,2 mm, firmware tính 89,8 mm -> lệch 0,6 mm, bù home 0,285 vòng dùng được cho bộ ngón này.
+Hệ số biến dạng khi ép khớp lại với D = 23,2 mm: windup(p) = 0,0006 + 0,002094 p vòng. Lần chạy V này dùng hệ số khớp tạm (0,0873 + 0,002085 p, sai chỗ đo) nên khe hở đọc lúc ép lớn hơn thực 2-3 mm; ảnh hưởng tới tra bảng < 1 %.

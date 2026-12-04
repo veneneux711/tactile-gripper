@@ -1,0 +1,2 @@
+5 lần home, mỗi lần tiếp cận lệnh 30 mm từ phía mở: 30.00, 29.90, 30.00, 30.10, 30.00 mm
+TB 30.00 mm, SD 0.071 mm, max-min 0.20 mm, sai số TB so với lệnh +0.00 mm

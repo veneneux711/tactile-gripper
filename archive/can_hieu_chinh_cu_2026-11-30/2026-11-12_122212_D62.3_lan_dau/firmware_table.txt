@@ -1,0 +1,9 @@
+// ===== Dán vào gripper_control.ino (thay khối bảng calib cũ) =====
+// Calib loadcell tại D = 62 mm, Vin ~ 12.0 V, 3 lượt, 2026-11-12 12:27
+const float CAL_D_MM = 62.3;
+const int   CAL_N = 8;
+const int   CAL_PWM[CAL_N]  = {160, 180, 200, 220, 240, 260, 280, 300};
+const float CAL_LOAD[CAL_N] = {17.85, 20.27, 22.5, 24.8, 27.0, 29.3, 31.55, 33.6};
+const float CAL_F[CAL_N]    = {10.28, 11.88, 12.54, 12.92, 14.63, 15.16, 16.11, 17.27};
+// Lực worm CÒN GIỮ sau khi tắt PWM (lực thật trên vật khi ST_HOLDING)
+const float CAL_F_HOLD[CAL_N] = {10.26, 11.76, 12.4, 12.8, 14.47, 14.98, 16.22, 17.26};

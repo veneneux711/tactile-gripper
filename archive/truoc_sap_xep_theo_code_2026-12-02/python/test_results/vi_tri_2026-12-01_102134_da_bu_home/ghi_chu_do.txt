@@ -1,0 +1,3 @@
+Thước cặp cơ, du xích 0,05 mm. Ảnh 39/40 trong thư mục images của phiên = lệnh 85 lần 1 (mép trên/mép dưới). Người dùng xác nhận điểm 70 mm trước khi bù = 62,8 mm.
+Kế hoạch: 85 mm x4 lần đều tiếp cận từ phía đóng (không mở quá 85); 15/30/50/70 x4 xen kẽ mở/đóng.
+Người dùng gõ số theo cm (8.48 = 84,8 mm); một số = cả hai mép bằng nhau.

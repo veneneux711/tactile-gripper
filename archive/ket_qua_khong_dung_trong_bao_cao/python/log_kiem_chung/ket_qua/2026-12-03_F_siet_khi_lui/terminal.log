@@ -1,0 +1,84 @@
+1796284004.182 # GRIPPER GRIP (luc vong ho theo bang calib) - OpenRB-150 + XL430
+1796284004.183 # Che do: W=do be rong vat | G <N>=kep vat chua biet kich co | F <N> <mm>=kep vat biet kich co | C <N> <mm>=kep + sua sai bang cam bien xuc giac
+1796284004.183 # Lenh:   H=home | D <mm> [mm/s]=toi khe ho (tuy chon van toc) | R=nha | O=mo het
+1796284004.184 #         K 0|1=tat/bat siet lai | T=gia lap truot | S=trang thai | L=dai luc
+1796284004.185 #         M1 | M2 [mm]=chon bo ngon (M1 = 2 ngon cung, M2 = 2 ngon tactile) | Z=dong ve diem 0 encoder de do offset ngon
+1796284004.185 #         B=reboot motor | X=dung khan | ?=tro giup
+1796284004.186 # [FIRMWARE DO KIEM CHUNG - chi dung tren ban thu co loadcell] V <be rong> [n]=kiem chung luc | Y <N> <be rong> [s]=luc theo thoi gian | N=doc loadcell | U=tare
+1796284004.186 # Bo ngon 1, offset 5.00 mm
+1796284004.187 RANGE,khe_ho=18.2mm: luc kep duoc 1.26 - 14.38 N (moi ngon)
+1796284004.187 # CHON BO NGON: gui M1 = 2 ngon cung | M2 = 2 ngon tactile (? = danh sach lenh)
+1796284005.645 >> S
+1796284005.645 ERR,gui M1 hoac M2
+1796284006.646 >> S
+1796284006.647 ERR,gui M1 hoac M2
+1796284007.647 >> M2 15 0.152
+1796284007.649 OK,BO_NGON=2 (2 ngon tactile),offset=15.00mm,khe_ho_max=75.0mm
+1796284007.649 # Tu dong HOME sau 3 s (gui x de bo qua)...
+1796284010.664 # HOME: dong toi khi 2 ngon cham nhau (KHONG de vat giua 2 ngon)...
+1796284015.137 >> S
+1796284021.254 # HOME: ket tai khe ho = -8.0 mm (da bu bien dang; diem cham that = khe ho 0)
+1796284028.687 OK,khe ho = 74.8 mm
+1796284028.687 OK,HOME xong
+1796284039.001 >> S
+1796284039.025 STATUS,RANH,khe_ho=74.9mm,load=0.0%,Vin=12.1V,temp=41C
+1796284266.194 >> H
+1796284266.211 # HOME: dong toi khi 2 ngon cham nhau (KHONG de vat giua 2 ngon)...
+1796284284.440 # HOME: ket tai khe ho = -8.0 mm (da bu bien dang; diem cham that = khe ho 0)
+1796284291.801 OK,khe ho = 74.8 mm
+1796284291.801 OK,HOME xong
+1796284292.139 >> S
+1796284292.163 STATUS,RANH,khe_ho=74.9mm,load=0.0%,Vin=12.0V,temp=43C
+1796284372.475 >> D 36
+1796284376.547 OK,khe ho = 36.2 mm
+1796284378.477 >> U
+1796284380.519 OK,tare
+1796284381.479 >> N
+1796284381.957 LUC,-0.002
+1796284389.462 >> F 10 27.1
+1796284389.469 # Chay nhanh toi khe ho 32.1 mm...
+1796284389.935 OK,khe ho = 32.3 mm
+1796284389.977 # KEP: luc 10.00 N, tien vao o PWM 174
+1796284394.467 >> N
+1796284394.574 # Da tien vao o PWM 174
+1796284395.625 OK,GRIP: be rong vat = 27.9 mm, PWM = 184, Vin = 12.0 V, luc giu ~ 10.06 N
+1796284399.471 >> N
+1796284399.889 LUC,8.357
+1796284404.477 >> N
+1796284404.971 LUC,8.267
+1796284409.481 >> N
+1796284409.957 LUC,8.201
+1796284414.485 >> N
+1796284414.943 LUC,8.159
+1796284419.486 >> N
+1796284419.929 LUC,8.121
+1796284424.489 >> N
+1796284424.916 LUC,8.092
+1796284429.492 >> N
+1796284429.902 LUC,8.068
+1796284434.498 >> N
+1796284434.984 LUC,8.046
+1796284439.502 >> N
+1796284439.970 LUC,8.026
+1796284444.506 >> N
+1796284444.956 LUC,8.005
+1796284449.510 >> N
+1796284449.943 LUC,7.988
+1796284454.513 >> N
+1796284454.929 LUC,7.973
+1796284459.514 >> N
+1796284460.013 LUC,7.958
+1796284464.519 >> N
+1796284465.000 LUC,7.948
+1796284469.522 >> N
+1796284469.986 LUC,7.934
+1796284474.527 >> N
+1796284474.973 LUC,7.923
+1796284479.531 >> N
+1796284479.959 LUC,7.908
+1796284484.534 >> N
+1796284484.945 LUC,7.899
+1796284494.610 >> R
+1796284496.870 OK,khe ho = 37.6 mm
+1796284497.612 >> N
+1796284498.083 LUC,-0.006
