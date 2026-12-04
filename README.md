@@ -10,6 +10,16 @@ hai ngón cứng, hoặc hai ngón tactile sensor (gel silicone có lưới 13×
 
 Bảng đối chiếu từng kết quả trong báo cáo với thư mục dữ liệu, phần mềm nhúng đã nạp, cấu hình cơ khí và ngày đo: [`BANG_DOI_CHIEU_DU_LIEU.md`](BANG_DOI_CHIEU_DU_LIEU.md).
 
+## Chạy nhanh
+
+```bash
+python3 ~/do_an/dieu_khien_gripper.py            # thêm --record để ghi video khi dùng hai ngón tactile
+```
+
+Mở cửa sổ Serial tới `gripper_grip` (cổng `/dev/ttyACM0`). Gõ `M1` (hai ngón cứng) rồi các lệnh `G`, `F`, `W`, `R`, `O`…;
+gõ `M2` (hai ngón tactile) thì chương trình tự chạy `tactile/chay_mode_c/chay_mode_c.sh` (hai camera, ghi log), gõ tiếp `C <N> <mm>` trong cùng terminal.
+Trước khi home (sau `M1`/`M2`), kiểm tra giữa hai ngón không có vật.
+
 ## Cấu trúc thư mục
 
 Mỗi chương trình nằm trong một thư mục riêng cùng tên; kết quả các lần chạy của chương trình đó nằm trong `ket_qua/` ngay bên cạnh (mỗi lần chạy một thư mục con, đặt tên theo thời gian hoặc `lan_N`).
@@ -22,6 +32,7 @@ Mỗi chương trình nằm trong một thư mục riêng cùng tên; kết qu�
 | `python/` | Ghi log và xử lý số liệu calibration lực kẹp và đo thông số cơ khí, mỗi script một thư mục (xem bảng dưới) | 4, 6 |
 | `matlab/` | Mô hình lực kẹp theo góc và theo PWM, mặt lực F(PWM, khe hở) | 2, 6 |
 | `slw_part/` | Thiết kế CAD SolidWorks: gripper (`dynamixel_ver_slw/`, lắp ráp `gripper dynamixel 6.SLDASM`) và tactile sensor (`tactile_slw/`, lắp ráp `Assem3.SLDASM`) | 3 |
+| `dieu_khien_gripper.py` | Cửa sổ Serial chọn bộ má kẹp `M1` / `M2` (mục Chạy nhanh) | Phụ lục |
 | `archive/` | Số liệu, log, hình và kết quả của các lần đo, chạy thử và phiên bản cũ không dùng trong báo cáo (không gồm video); xem `archive/README.md` | không dùng |
 
 ### firmware/

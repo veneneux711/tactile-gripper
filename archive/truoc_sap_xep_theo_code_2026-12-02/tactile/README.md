@@ -109,7 +109,7 @@ Phím trong cửa sổ ảnh: `r` tìm lại marker, `s` chốt tham chiếu b�
 Mặc định chương trình không ghi video. Mọi lần chạy có `--log <thư mục>` ghi `terminal.log` (mỗi dòng console kèm thời điểm)
 và `log.csv`; thêm `--record` thì ghi thêm video gốc (`raw.mjpg`, khoảng 1,5 GB/phút) và ảnh cửa sổ (`gui.mjpg` + `gui.ts`, khoảng 2 MB/s).
 Công cụ quay màn hình và ghép video trình chiếu (`quay_man_hinh.sh`, `ghep_video.py`) và các script vẽ hình cho báo cáo
-không nằm trong thư mục mã nguồn này (để ở `~/đồ án - ngoài bản nộp/cong_cu_bao_cao/`).
+không nằm trong thư mục mã nguồn này (để ở `~/do_an_ngoai_ban_nop/cong_cu_bao_cao/`).
 
 Lỗi `NvBufSurfaceFromFd Failed`: reboot Jetson (chỉ phiên camera đầu tiên sau khởi động chạy được).
 Video gốc khoảng 1,5 GB/phút.

@@ -2975,7 +2975,7 @@ Mã nguồn phần mềm nhúng và Python, mô hình CAD, dữ liệu thô củ
 \section{Hướng dẫn tái lập}
 \begin{enumerate}
   \item Nạp \texttt{openrb150\_grip\_calib.ino}, gắn cảm biến lực vào một ngón như Hình~\ref{fig:botri}, chạy \texttt{log\_and\_fit.py} để đo ba lượt tại mỗi độ mở; dán bảng sinh ra vào \texttt{CAL\_D}, \texttt{CAL\_F} của \texttt{gripper\_grip.ino}.
-  \item Nạp \texttt{gripper\_grip.ino}; chọn bộ ngón (\texttt{M1}/\texttt{M2}), về vị trí gốc, dùng các lệnh \texttt{G}, \texttt{F}, \texttt{C} ở Chương~\ref{sec:dieukhien}.
+  \item Nạp \texttt{gripper\_grip.ino}; trên Jetson chạy \texttt{dieu\_khien\_gripper.py}, chọn bộ ngón (\texttt{M1}/\texttt{M2}), về vị trí gốc, dùng các lệnh \texttt{G}, \texttt{F}, \texttt{C} ở Chương~\ref{sec:dieukhien}.
   \item Trên Jetson, bật service camera, chạy \texttt{calib\_gel\_grid.py} cho từng cảm biến, rồi chạy \texttt{chay\_mode\_c.sh} để dùng chế độ C; \texttt{thu\_truot.sh} và \texttt{phan\_tich\_thu\_truot.py} để lặp lại thử nghiệm phát hiện trượt.
 \end{enumerate}
 
@@ -2993,6 +2993,7 @@ Phần mềm được tách thành ba nhóm: phần mềm nhúng \textbf{chạy 
 \multicolumn{3}{l}{\emph{Chạy thực tế}} \\
 \texttt{gripper\_grip.ino} & OpenRB-150 & Điều khiển gắp: về vị trí gốc, điều khiển lực vòng hở theo bảng hiệu chuẩn, giám sát nhảy răng/trượt, nhận tín hiệu cảm biến xúc giác (Chương~\ref{sec:dieukhien}) \\
 \texttt{tactile\_slip\_detection.py} \newline\texttt{run\_tactile.sh}, \newline\texttt{chay\_mode\_c.sh} & Jetson, Python/\allowbreak OpenCV & Phát hiện trượt từ ảnh camera của ngón xúc giác, giao tiếp Serial với phần mềm nhúng, giao diện và ghi log; khởi động chế độ C hai ngón (Chương~\ref{sec:slip}) \\
+\texttt{dieu\_khien\_gripper.py} & Jetson, Python & Cửa sổ Serial để gõ lệnh cho phần mềm nhúng; khi chọn bộ ngón xúc giác (\texttt{M2}) thì tự chạy \texttt{chay\_mode\_c.sh} (hai camera, ghi log) \\
 \texttt{imx219-stream.service}, \newline\texttt{imx219-stream-\allowbreak 2cam.service}, \newline\texttt{jetson\_stream.py} & Jetson & Lấy ảnh IMX219 (một hoặc hai camera trong cùng một tiến trình), nén JPEG và phát qua TCP nội bộ, tự chạy khi khởi động; đọc luồng ảnh, chỉ giữ khung hình mới nhất \\
 \texttt{calib\_gel\_grid.py}, \newline\texttt{ghep\_calib.py} & Jetson, Python/\allowbreak OpenCV & Hiệu chuẩn camera bằng lưới điểm đánh dấu của gel, nắn ảnh về mặt gel, phát hiện điểm đánh dấu; ghép file hiệu chuẩn theo cổng camera \\ \midrule
 \multicolumn{3}{l}{\emph{Đo kiểm / hiệu chuẩn}} \\

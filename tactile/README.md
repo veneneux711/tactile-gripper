@@ -44,7 +44,7 @@ Mỗi chương trình nằm trong thư mục riêng; kết quả các lần ch�
 ## Số liệu trong báo cáo
 
 - Calibration (Bảng tab:calibcam, `calib_gel.json`, cũng chép vào `thu_truot/ket_qua/lan_3`, `lan_4`): 158 marker, 0,079 mm (95 % < 0,18, lớn nhất 0,27 mm), chỉ nắn phối cảnh 0,085 mm; RMS 2,98 / 3,27 px; f = 782 px, k1 = 0,062, k2 = -0,059, tz = 35,3 mm; ảnh nắn 800×689. Nắn frame gel nghỉ của lan_4 bằng calib này: 0,080 mm. Kiểm tra trực tiếp 10 s gel đứng yên: 159/160 marker, điểm trượt lớn nhất 0,03.
-- Calibration cảm biến 2 (`calib_gel2.json`, gel đổ riêng, camera NoIR; đo khi ngón này cắm ở CAM 1 = CSI0, cổng 5000 — `ghep_calib.py`/`chay_mode_c.sh` tự ghép file calibration theo ảnh nên cắm cổng nào cũng được): `python3 calib_gel_grid/calib_gel_grid.py --source jetson --thr 0.92 --out calib_gel2.json`. Ngưỡng tìm chấm riêng 0,92 (chấm nhạt: ở tâm chấm độ sáng thấp hơn nền trung vị 21 % so với 42 % ở cảm biến 1; ngưỡng 0,88 chỉ gán 137/169, 0,90 gán 140/169, chưa đủ 85 %). Kết quả: 155 marker, lệch trung bình 0,072 mm, 95 % < 0,135 mm, lớn nhất 0,22 mm; gel đứng yên 13 s (video ghi trực tiếp, chạy lại qua chương trình): 158/158 marker, không báo trượt, điểm trượt lớn nhất 0,33. Bản trước khi thay đèn LED ở `~/đồ án - không dùng/calib_gel2_truoc_thay_led/`. `--thr` lưu vào file calibration (`dot_thr`); mọi chương trình đọc ngưỡng qua `make_detector(calib)`, file không có `dot_thr` dùng 0,82.
+- Calibration cảm biến 2 (`calib_gel2.json`, gel đổ riêng, camera NoIR; đo khi ngón này cắm ở CAM 1 = CSI0, cổng 5000 — `ghep_calib.py`/`chay_mode_c.sh` tự ghép file calibration theo ảnh nên cắm cổng nào cũng được): `python3 calib_gel_grid/calib_gel_grid.py --source jetson --thr 0.92 --out calib_gel2.json`. Ngưỡng tìm chấm riêng 0,92 (chấm nhạt: ở tâm chấm độ sáng thấp hơn nền trung vị 21 % so với 42 % ở cảm biến 1; ngưỡng 0,88 chỉ gán 137/169, 0,90 gán 140/169, chưa đủ 85 %). Kết quả: 155 marker, lệch trung bình 0,072 mm, 95 % < 0,135 mm, lớn nhất 0,22 mm; gel đứng yên 13 s (video ghi trực tiếp, chạy lại qua chương trình): 158/158 marker, không báo trượt, điểm trượt lớn nhất 0,33. Bản trước khi thay đèn LED ở `~/do_an_khong_dung/calib_gel2_truoc_thay_led/`. `--thr` lưu vào file calibration (`dot_thr`); mọi chương trình đọc ngưỡng qua `make_detector(calib)`, file không có `dot_thr` dùng 0,82.
 - Mỗi lần chạy có `--log`, chương trình chép file calibration đang dùng vào thư mục log; `phat_lai_thu_truot.py`, `do_thoi_gian.py` ưu tiên file này.
 - Thời gian xử lý (Bảng tab:thoigianxuly): `python3 thu_truot/do_thoi_gian.py thu_truot/ket_qua/lan_3` (400 frame từ frame 4500, các bước nối tiếp một luồng, không giao diện):
   giải nén 16,1 ms, remap 4,4, xám 0,5, phát hiện + theo dõi 19,2, phát hiện trượt (gồm điều phối) 2,2 ms.
@@ -126,8 +126,9 @@ Phím trong cửa sổ ảnh: `r` tìm lại marker, `s` chốt tham chiếu b�
 Mặc định chương trình không ghi video. Mọi lần chạy có `--log <thư mục>` ghi `terminal.log` (mỗi dòng console kèm thời điểm)
 và `log.csv`; thêm `--record` thì ghi thêm video gốc (`raw.mjpg`, khoảng 1,5 GB/phút) và ảnh cửa sổ (`gui.mjpg` + `gui.ts`, khoảng 2 MB/s).
 Công cụ quay màn hình và ghép video trình chiếu (`quay_man_hinh.sh`, `ghep_video.py`) và các script vẽ hình cho báo cáo
-không nằm trong thư mục mã nguồn này (để ở `~/đồ án - ngoài bản nộp/cong_cu_bao_cao/`). Các công cụ kiểm tra không dùng trong báo cáo
-(`xem_cam.py` xem camera, `do_net.py` lấy nét, `dieu_khien_gripper.py` cửa sổ Serial) để ở `~/đồ án - ngoài bản nộp/cong_cu_khac/`.
+không nằm trong thư mục mã nguồn này (để ở `~/do_an_ngoai_ban_nop/cong_cu_bao_cao/`). Các công cụ kiểm tra không dùng trong báo cáo
+(`xem_cam.py` xem camera, `do_net.py` lấy nét) để ở `~/do_an_ngoai_ban_nop/cong_cu_khac/`.
+Cửa sổ Serial chọn bộ ngón (`M2` tự chạy `chay_mode_c.sh`): `python3 ~/do_an/dieu_khien_gripper.py`.
 
 Lỗi `NvBufSurfaceFromFd Failed`: reboot Jetson (chỉ phiên camera đầu tiên sau khởi động chạy được).
 Video gốc khoảng 1,5 GB/phút.
