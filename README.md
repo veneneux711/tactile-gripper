@@ -17,11 +17,12 @@ Mỗi chương trình nằm trong một thư mục riêng cùng tên; kết qu�
 | Thư mục | Nội dung | Chương trong báo cáo |
 |---|---|---|
 | `bao_cao/` | Báo cáo: `ĐATN_Phạm Văn Bách_K67.pdf`, mã nguồn LaTeX `main.tex` và hình `hinh/` (biên dịch bằng pdfLaTeX) | toàn bộ |
-| `firmware/` | Chương trình Arduino cho OpenRB-150 (xem bảng dưới) | 3, 4 |
-| `tactile/` | Phần mềm tactile sensor trên Jetson: `camera/`, `calib_gel_grid/`, `chay_mode_c/`, `thu_truot/`. Hướng dẫn chi tiết: `tactile/README.md` | 5 |
-| `python/` | Ghi log và xử lý số liệu calibration lực kẹp và đo thông số cơ khí, mỗi script một thư mục (xem bảng dưới) | 4 |
-| `matlab/` | Mô hình lực kẹp theo góc và theo PWM, mặt lực F(PWM, khe hở) | 2, 3 |
-| `slw_part/` | Thiết kế CAD SolidWorks: gripper (`dynamixel_ver_slw/`, lắp ráp `gripper dynamixel 6.SLDASM`) và tactile sensor (`tactile_slw/`, lắp ráp `Assem3.SLDASM`) | 2, 5 |
+| `firmware/` | Chương trình Arduino cho OpenRB-150 (xem bảng dưới) | 4, 6 |
+| `tactile/` | Phần mềm tactile sensor trên Jetson: `camera/`, `calib_gel_grid/`, `chay_mode_c/`, `thu_truot/`. Hướng dẫn chi tiết: `tactile/README.md` | 5, 6 |
+| `python/` | Ghi log và xử lý số liệu calibration lực kẹp và đo thông số cơ khí, mỗi script một thư mục (xem bảng dưới) | 4, 6 |
+| `matlab/` | Mô hình lực kẹp theo góc và theo PWM, mặt lực F(PWM, khe hở) | 2, 6 |
+| `slw_part/` | Thiết kế CAD SolidWorks: gripper (`dynamixel_ver_slw/`, lắp ráp `gripper dynamixel 6.SLDASM`) và tactile sensor (`tactile_slw/`, lắp ráp `Assem3.SLDASM`) | 3 |
+| `archive/` | Số liệu, log, hình và kết quả của các lần đo, chạy thử và phiên bản cũ không dùng trong báo cáo (không gồm video); xem `archive/README.md` | không dùng |
 
 ### firmware/
 
@@ -48,7 +49,8 @@ python/
 ├── log_kiem_chung/         log_kiem_chung.py           + ket_qua/   kiểm chứng lực đặt, lực giữ theo thời gian (với gripper_kiem_chung)
 ├── hieu_chuan_loadcell/    hieu_chuan_loadcell.py      + ket_qua/   hiệu chuẩn cảm biến lực 0–24 N (với HX711_Stream_OpenRB150)
 ├── log_test/               log_test.py                 + ket_qua/   vận tốc, hành trình bằng encoder (với gripper_test)
-└── do_vi_tri/              do_vi_tri.py                + ket_qua/   khe hở má kẹp đo bằng thước cặp, độ lặp vị trí gốc
+├── do_vi_tri/              do_vi_tri.py                + ket_qua/   khe hở má kẹp đo bằng thước cặp, độ lặp vị trí gốc
+└── thu_tai/                ghi_serial.py               + ket_qua/   ghi log Serial có mốc thời gian (thử tải 0,5 kg, độ song song dưới tải; với gripper_grip)
 ```
 
 ```bash
