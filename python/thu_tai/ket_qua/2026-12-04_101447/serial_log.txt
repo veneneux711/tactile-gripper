@@ -84,3 +84,40 @@
 1032.756	<< OK,khe ho = 63.6 mm
 1032.959	>> O
 1035.663	<< OK,khe ho = 84.8 mm
+1534.791	>> G 15
+1534.871	<< # KEP: luc 15.00 N, tien vao o PWM 193
+1549.003	<< # Da tien vao o PWM 193
+1550.105	<< OK,GRIP: be rong vat = 28.1 mm, PWM = 267, Vin = 12.0 V, luc giu ~ 14.98 N
+1573.686	>> R
+1576.160	<< OK,khe ho = 37.9 mm
+1577.691	>> G 15
+1577.767	<< # KEP: luc 15.00 N, tien vao o PWM 245
+1582.577	<< # Da tien vao o PWM 245
+1583.680	<< OK,GRIP: be rong vat = 27.5 mm, PWM = 270, Vin = 12.0 V, luc giu ~ 15.02 N
+1658.140	>> R
+1660.649	<< OK,khe ho = 37.2 mm
+1662.145	>> G 15
+1662.253	<< # KEP: luc 15.00 N, tien vao o PWM 246
+1667.163	<< # Da tien vao o PWM 246
+1667.163	<< ERR,khong co vat (2 ngon cham nhau) -> mo het
+1675.180	<< OK,khe ho = 84.8 mm
+1706.541	>> G 15
+1706.647	<< # KEP: luc 15.00 N, tien vao o PWM 193
+1720.078	<< # Da tien vao o PWM 193
+1721.080	<< OK,GRIP: be rong vat = 34.1 mm, PWM = 252, Vin = 12.0 V, luc giu ~ 15.05 N
+1768.261	>> R
+1770.891	<< OK,khe ho = 43.9 mm
+1772.266	>> G 15
+1772.395	<< # KEP: luc 15.00 N, tien vao o PWM 250
+1777.004	<< # Da tien vao o PWM 250
+1778.006	<< OK,GRIP: be rong vat = 34.1 mm, PWM = 251, Vin = 12.0 V, luc giu ~ 14.98 N
+1898.072	<< # Siet dinh ky lan 1/3
+1898.673	<< # Siet lai (dinh ky): luc giu ~ 14.92 N
+2018.035	<< # Siet dinh ky lan 2/3
+2018.636	<< # Siet lai (dinh ky): luc giu ~ 14.94 N
+2138.002	<< # Siet dinh ky lan 3/3
+2138.704	<< # Siet lai (dinh ky): luc giu ~ 14.96 N
+2226.512	>> R
+2229.098	<< OK,khe ho = 42.6 mm
+2229.517	>> O
+2233.909	<< OK,khe ho = 84.8 mm

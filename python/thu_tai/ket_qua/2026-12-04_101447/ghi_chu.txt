@@ -12,3 +12,12 @@ Nguoi thu dat coc giua hai ngon, do day, roi bo tay cho coc chi con giu bang ma 
   5     53,8        14,97   ~34 s           giu
   Khong luot nao firmware siet lai (khong WARN,FINGER_BACKOFF, chua toi lan siet dinh ky 2 phut).
 Log: serial_log.txt (ghi bang python/thu_tai/ghi_serial.py).
+
+DO SONG SONG DUOI TAI (cung log, tu 1534 s): hai ngon cung, G 15 (PWM 251-270, 14,98-15,05 N).
+Vat: qua can 200 g duong kinh 28 mm, quan khan microfiber (duong kinh 32,6 mm), kep sat mot dau ma kep.
+Khe ho giua hai mat ma kep, mo do trong thuoc cap 0,05 mm, mep tren (dau ngon) / mep duoi (duoi ngon),
+hai diem do cach nhau 35 mm, 3 lan moi vi tri (khong khac nhau qua do phan giai doc):
+  qua can sat duoi ngon: 34 / 31 mm  -> dau ngon mo ra 3 mm
+  qua can sat dau ngon:  32,5 / 30 mm -> duoi ngon bi day vao 2,5 mm
+  ~4-5 do giua hai ma. Vat phu het chieu dai ma (coc): hai mep cung so doc (nguoi do bao).
+Lan kep cuoi giu ~7,5 phut, firmware siet dinh ky du 3 lan (14,92-14,96 N).
