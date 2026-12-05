@@ -1830,14 +1830,16 @@ Hình~\ref{fig:luudotruot} là lưu đồ xử lý mỗi khung hình của chư�
 \paragraph{Lọc EMA và ngưỡng quyết định.} Với hệ số tăng 0,6, điểm trượt đạt 60\% điểm thô ngay ở khung hình đầu tiên có chuyển động; với hệ số giảm 0,15, điểm giảm một nửa sau khoảng 4 khung hình (khoảng 0,14~s), đủ để không tắt cảnh báo giữa hai lần ngón tay nhích. Điểm trượt được chuẩn hoá về $[0, 1]$, trong đó 1 là mọi thành phần đã bão hoà; ngưỡng bật 0,6 được chọn trên tập chọn để nằm trên điểm của các pha giữ yên và dưới điểm cực đại của các pha vặn, kéo (gần 1); ngưỡng tắt 0,3 bằng một nửa ngưỡng bật để tạo vùng trễ. So sánh định lượng ảnh hưởng của từng thành phần (bỏ lần lượt tịnh tiến, xoay, tích luỹ, lọc, bộ chặn ấn trên cùng dữ liệu) chưa được thực hiện.
 
 Bảng~\ref{tab:thamsotactile} tổng hợp các tham số dùng trong các lần thử ở Chương~\ref{sec:thucnghiem}.
-\begin{table}[H]
-\centering
-\caption{Tham số của hệ thống phát hiện trượt ($a$: khoảng cách trung vị giữa hai điểm đánh dấu kề nhau, khoảng 40~pixel trên ảnh nắn)}
-\label{tab:thamsotactile}
-\small
-\begin{tabular}{>{\raggedright}p{2.6cm}>{\raggedright}p{6.2cm}>{\raggedright\arraybackslash}p{4.8cm}}
+{\captionsetup{font=normalsize}\setlength{\LTcapwidth}{\textwidth}\small
+\begin{longtable}{>{\raggedright}p{2.6cm}>{\raggedright}p{6.2cm}>{\raggedright\arraybackslash}p{4.8cm}}
+\caption{Tham số của hệ thống phát hiện trượt ($a$: khoảng cách trung vị giữa hai điểm đánh dấu kề nhau, khoảng 40~pixel trên ảnh nắn)}\label{tab:thamsotactile}\\
 \toprule
 \textbf{Nhóm} & \textbf{Tham số} & \textbf{Giá trị} \\ \midrule
+\endfirsthead
+\multicolumn{3}{l}{\emph{Bảng~\ref{tab:thamsotactile} (tiếp)}} \\
+\toprule
+\textbf{Nhóm} & \textbf{Tham số} & \textbf{Giá trị} \\ \midrule
+\endhead
 Camera & Độ phân giải, tốc độ; chất lượng JPEG & $1640\times 1232$, 30~khung hình/s (khi chạy hai camera ở chế độ \texttt{C}, mỗi ngón được xử lý 16,5~khung hình/s); 90 \\
  & Lọc nhiễu theo thời gian; làm sắc biên & mode 2, mức 1; tắt \\
 Nắn ảnh & Tỷ lệ ảnh nắn & 13,33~pixel/mm (40~pixel/bước) \\
@@ -1859,8 +1861,7 @@ Phát hiện trượt & Thang thời gian $k$ & 1, 5, 12 khung hình \\
  & Mất vật: độ dời so với mốc nghỉ (so với mức lúc kẹp; tuyệt đối); thời gian liên tục & $< 35\%$; $< 0{,}6$~pixel; 0,3~s \\
 Phần mềm nhúng (chế độ C) & Nấc tăng lực; thời gian siết lại & 0,5~N; 0,6~s \\
  & Chưa gắp được vật & khe hở $\le 50\%$ bề rộng khai báo \\ \bottomrule
-\end{tabular}
-\end{table}
+\end{longtable}}
 \section{Điều chỉnh lực kẹp dựa trên phản hồi xúc giác}
 \label{sec:dieuchinhluc}
 \subsection{Nguyên lý}
@@ -1980,15 +1981,17 @@ Chương này trình bày các thực nghiệm theo phương pháp ở Chương~
 \section{Mục tiêu và thiết lập thực nghiệm}
 \label{sec:thietlap}
 Bảng~\ref{tab:cacthunghiem} tóm tắt mục đích, thiết bị, điều kiện và nguồn dữ liệu của từng bài; log thô và tệp xử lý của từng bài được liệt kê ở Phụ lục~\ref{app:mau}. Các phép thử do một người thực hiện trong phòng thí nghiệm, ở nhiệt độ phòng, với nguồn động cơ 12~V.
-\begin{table}[!tbp]
-\centering
-\caption{Các thực nghiệm của đồ án}
-\label{tab:cacthunghiem}
-\footnotesize
+{\captionsetup{font=normalsize}\setlength{\LTcapwidth}{\textwidth}\footnotesize
 \setlength{\tabcolsep}{3pt}
-\begin{tabular}{>{\raggedright}p{2.5cm}>{\raggedright}p{3.0cm}>{\raggedright}p{2.7cm}>{\raggedright}p{3.2cm}>{\raggedright\arraybackslash}p{2.6cm}}
+\begin{longtable}{>{\raggedright}p{2.5cm}>{\raggedright}p{3.0cm}>{\raggedright}p{2.7cm}>{\raggedright}p{3.2cm}>{\raggedright\arraybackslash}p{2.6cm}}
+\caption{Các thực nghiệm của đồ án}\label{tab:cacthunghiem}\\
 \toprule
 \textbf{Bài} & \textbf{Mục đích} & \textbf{Thiết bị} & \textbf{Điều kiện} & \textbf{Quy trình / dữ liệu} \\ \midrule
+\endfirsthead
+\multicolumn{5}{l}{\emph{Bảng~\ref{tab:cacthunghiem} (tiếp)}} \\
+\toprule
+\textbf{Bài} & \textbf{Mục đích} & \textbf{Thiết bị} & \textbf{Điều kiện} & \textbf{Quy trình / dữ liệu} \\ \midrule
+\endhead
 Cơ khí bằng encoder (Mục~\ref{sec:kqcokhi}) & Vận tốc, giới hạn cơ khí, độ lặp vị trí gốc & Encoder XL430, \texttt{gripper\_test} & Ngón cứng, không tải, 12~V; 5 mức PWM $\times$ 3 lần; 5 lần về gốc & Mục~\ref{sec:dokiem}; suy từ encoder \\
 Vị trí má kẹp (Mục~\ref{sec:vitri}) & Sai số vị trí, độ lặp, độ rơ, độ song song không tải; sai lệch vị trí gốc & Thước cặp cơ 0,05~mm, \texttt{gripper\_grip} & Ngón cứng, không tải, 12~V; 5 khe hở 15--85~mm $\times$ 4 lần, hai phía tiếp cận; 5 lần về gốc rồi tới 30~mm & Mục~\ref{sec:vitri}; đo trực tiếp \\
 Hiệu chuẩn cảm biến lực (Mục~\ref{sec:kqhieuchuanlc}) & Hệ số $K$, phi tuyến, độ trễ trên 0--24~N & Bộ cân đi kèm, quả cân và tạ đã cân, \texttt{HX711\_Stream} & Sáu mức 1,96--24,14~N, ba chu kỳ tăng/giảm & Mục~\ref{sec:hieuchuan} \\
@@ -1999,8 +2002,7 @@ Tự hãm, Present Load (Mục~\ref{sec:tuhamkq}, \ref{sec:presentload}) & Lực
 Hiệu chuẩn camera (Mục~\ref{sec:kqcalibcam}) & Nắn ảnh về mặt gel & Ảnh gel không tải & Hai cảm biến, trung bình 15 khung hình & Mục~\ref{sec:calibcam} \\
 Phát hiện trượt độc lập (Mục~\ref{sec:slipthu}) & Phát hiện thao tác vặn, kéo; báo sai khi giữ yên & Cảm biến đặt trên bàn, ngón tay & Hai cảm biến, phím đánh dấu pha; 1--2 lần thử mỗi cảm biến & Log và video gốc; tập kiểm chứng \\
 Chế độ C trên tay gắp (Mục~\ref{sec:modecthu}) & Phản ứng của vòng tăng lực, xử lý mất vật, giới hạn tăng lực; đối chứng lực thấp cố định / lực cao cố định / phản hồi trượt & Tay gắp hai ngón xúc giác & Quả cân 200~g, chai xịt 293~g (309~s); miếng xốp và cốc nhựa (trơn và dán giấy nhám), 5 lượt mỗi phương án; chai nước kẹp lệch tâm 5 lượt, tải 50--350~g & Log của chương trình và phần mềm nhúng \\ \bottomrule
-\end{tabular}
-\end{table}
+\end{longtable}}
 \paragraph{Đo thông số cơ khí bằng encoder.}
 \label{sec:dokiem}
 Ngoài lực kẹp, ba thông số còn lại trong bảng mục tiêu được đo bằng phần mềm nhúng đo kiểm \texttt{gripper\_test.ino} mà không cần cảm biến ngoài: encoder của XL430 cho góc trục động cơ, qua tỷ số truyền $i = 20$ và quan hệ $D = 2L\sin\alpha$ suy ra độ mở $D(t)$ liên tục với độ phân giải khoảng 0,009~mm tại $D = 0$. Phép đo được thực hiện không có vật giữa hai ngón. Encoder nằm ở trục động cơ, trước bộ truyền, nên mọi đại lượng vị trí ở đây là \emph{suy ra từ encoder} theo mô hình động học: chúng không chứa khe hở ăn khớp, khe hở ở chốt và biến dạng của khâu, và không thay thế phép đo trực tiếp vị trí má kẹp bằng thước cặp, đồng hồ so hoặc camera ngoài.
@@ -2169,7 +2171,7 @@ Phép hiệu chuẩn theo quy trình ở Mục~\ref{sec:hieuchuan}. Kết quả 
 
 \textbf{Biến dạng khi ép.} Lần chạy đầu cho thấy khe hở đọc lúc ép nhỏ hơn thực, càng nhỏ khi PWM càng lớn: 15,3 / 10,9 / 8,4 / 7,9~mm ở PWM 66 / 125 / 160 / 164 so với 20,2~mm thực. Quy về vòng động cơ, phần quay quá là 0,139 / 0,263 / 0,333 / 0,347 vòng, khớp đường thẳng $0{,}0006 + 0{,}00209\,\mathrm{PWM}$ với sai lệch không quá 0,003 vòng, tức gần như tỷ lệ với PWM ép, phù hợp với biến dạng đàn hồi tỷ lệ với mô-men. Phần mềm nhúng cộng lại lượng này mỗi khi đọc vị trí lúc ép (Mục~\ref{sec:thuattoanfw}). Ở lần chạy thứ nhất, hệ số được khớp tạm với khe hở 23,2~mm (trước khi xác định đúng chỗ đo), nên khe hở đọc lúc ép là 22,5--23,3~mm, lớn hơn thực 2--3~mm; sai lệch này chỉ làm $1/\cos\alpha$ dùng để tra bảng thay đổi dưới 1\%. Với hệ số đã khớp lại, ở hai lần chạy sau bề rộng đọc lúc ép là 19,9--21,7~mm ở PWM 72--212 tại cả hai độ mở, nhưng ở PWM 280 là 23,3--23,6~mm: trên khoảng PWM 210 biến dạng tăng chậm hơn đường thẳng, nên phần bù thừa khoảng 0,10~vòng. Phần mềm nhúng vì vậy dùng đường gãy: giữ đường thẳng tới PWM 210, phía trên độ dốc giảm còn 0,00067~vòng/PWM. Sau khi sửa, tại $D = 23{,}2$~mm bề rộng đọc lúc ép là 19,9--20,5~mm ở mọi mức lực; lệnh \texttt{W} (tiến vào ở PWM 160) đọc 20,7~mm tại $D = 23{,}2$~mm và 20,5~mm tại $D = 63{,}2$~mm. Hệ số được đo với bộ ngón 3~mm; với bộ ngón 5~mm dùng khi vận hành, sau khi về vị trí gốc (khe hở báo 84,8~mm, thước đọc khoảng 85~mm), kẹp một quả cân rộng 28,1~mm cho bề rộng đọc 27,9 / 28,1 / 29,2~mm ở 2~N (lệnh \texttt{F}) / 5~N / 10~N (lệnh \texttt{G}), mỗi mức một lần, tức lệch $-0{,}2$ đến $+1{,}1$~mm. Lệnh \texttt{G} ở 2~N (PWM 68) không chạm được vật vì động cơ dừng do ma sát nghỉ trước khi chạm, đúng giới hạn đã nêu ở Mục~\ref{sec:chedo}.
 
-\begin{table}[H]
+\begin{table}[tbp]
 \centering
 \caption{Kiểm chứng độc lập lực đặt: lực giữ 1~s sau khi tắt PWM, đo bằng cảm biến lực, năm lượt mỗi mức; ngón cứng, khe hở 20,2~mm, $V_{in} = 12$~V}
 \label{tab:kiemchungluc}
@@ -2191,7 +2193,7 @@ $\max|e|$ (N) & 3,26 & \multicolumn{3}{c}{1,54} & \multicolumn{3}{c}{1,34} \\ \b
 \end{tabular}
 \end{table}
 
-\begin{figure}[H]
+\begin{figure}[tbp]
   \centering
   \includegraphics[width=0.62\textwidth]{kiem_chung_luc.pdf}
   \caption{Lực giữ đo được theo lực đặt trong phép kiểm chứng độc lập}
@@ -2291,7 +2293,7 @@ RMSE (N) & 1,71 & 0,95 & 0,93 & 0,64 & 0,51 & 0,58 \\ \bottomrule
 \subsection{Lực kẹp theo PWM trong vùng tin cậy}
 \label{sec:lucpwm}
 Sau khi xác định vùng tin cậy, bảng hiệu chuẩn được đo lại bằng ba lượt 160--300 với bộ truyền ở trạng thái cuối cùng (sau các lần nhảy răng ở Mục~\ref{sec:truot}). Trong cả 24 điểm động cơ đứng yên hoàn toàn khi ép; kết quả ở Bảng~\ref{tab:calib} và Hình~\ref{fig:lucpwm}.
-\begin{table}[H]
+\begin{table}[tbp]
 \centering
 \caption{Kết quả hiệu chuẩn lần 1 tại độ mở cơ cấu $D = 23{,}2$~mm, $V_{in} \approx 12$~V (trung bình ba lượt)}
 \label{tab:calib}
@@ -2373,7 +2375,7 @@ Kết quả tại $D_3$ ngược với mô hình: ở PWM 160--280, lực tại 
 \multicolumn{8}{p{13.5cm}}{\footnotesize $\cos\alpha$ = 0,979 / 0,926 / 0,885 / 0,833; dự báo từ 23,2~mm nhân 1,058 / 1,106 / 1,175. Độ lệch chuẩn là độ lệch giữa ba lượt (lực khi ép; tại 43,2~mm lấy giá trị lớn hơn của hai lần). $^{\dagger}$Trung bình hai lần đo liên tiếp. $^{*}$Ngoài vùng dùng ($\le 280$).}
 \end{tabular}
 \end{table}
-\begin{figure}[H]
+\begin{figure}[tbp]
   \centering
   \includegraphics[width=0.8\textwidth]{kiem_chung_cos_alpha_lan5.pdf}
   \caption{Lực giữ theo PWM tại bốn độ mở của lần 5}
@@ -2438,7 +2440,7 @@ Từ~\eqref{eq:F} và~\eqref{eq:Tpwm}, mô hình dự đoán lực tỷ lệ tuy
   \eta \approx 21\% \qquad (\text{từng điểm: } 18\text{--}24\%).
 \end{equation}
 Lượt quét hết dải đầu tiên (trước khi xếp lại răng) cho $\eta \approx 17\%$ trên vùng 160--460. Các số ở mục này lấy từ lần hiệu chuẩn 1 tại $D = 23{,}2$~mm, lần dùng để so sánh với mô hình; với bốn bảng lần 5 dùng trong phần mềm nhúng, ước lượng trên toàn dải PWM 60--300 cho $\eta = 15{,}3$--$18{,}6\%$ tuỳ độ mở. Hình~\ref{fig:mohinh} so sánh đường mô hình với $\eta$ ước lượng và các điểm đo.
-\begin{figure}[H]
+\begin{figure}[tbp]
   \centering
   \includegraphics[width=0.8\textwidth]{hinh6_mo_hinh_va_thuc_nghiem.pdf}
   \caption{So sánh mô hình lý thuyết~\eqref{eq:F} (với $\eta$ ước lượng) và kết quả thực nghiệm; điểm đo: 24 điểm của lần hiệu chuẩn 1 tại $D = 23{,}2$~mm (ba lượt), lực tính bằng N}
@@ -2484,9 +2486,9 @@ Cùng một PWM cho lực khác nhau tuỳ độ mở. Bảng~\ref{tab:dailuc} l
 \end{tabular}
 \end{table}
 Trong khoảng đo, lực lớn nhất tăng từ 14,6~N ở khe hở 20~mm lên 16,5~N ở 40~mm rồi giảm còn 15,2~N ở 50~mm; sàn lực của chế độ \texttt{W} và \texttt{G} (PWM 160) tăng từ 6,9~N ở khe hở 20~mm lên khoảng 9,4~N ở 40--50~mm. Bảng tính bằng tệp \texttt{gripper\_force\_range.m} (hình vẽ bằng \texttt{ve\_hinh\_calib\_bao\_cao.py}, cùng bảng và cùng công thức); Hình~\ref{fig:matluc} vẽ toàn bộ mặt lực $F(\mathrm{PWM}, \text{khe hở})$ trong vùng tin cậy, hai biên là $F_{min}$ (PWM 60) và $F_{max}$ (PWM 280). Các chấm đen là điểm đo bằng cảm biến lực tại bốn độ mở hiệu chuẩn. Ở khe hở trên 58,2~mm ($D > 63{,}2$~mm) các giá trị là ngoại suy theo $1/\cos\alpha$; vì quy luật này đã lệch tới khoảng 14\% ở PWM cao và khoảng 40\% ở PWM thấp ngay trong khoảng đo, và tại $D = 63{,}2$~mm lực đo được còn thấp hơn dự báo, các giá trị ngoại suy có thể sai lệch đáng kể (nhiều khả năng là cao hơn thực tế), chỉ mang tính tham khảo.
-\begin{figure}[H]
+\begin{figure}[!htbp]
   \centering
-  \includegraphics[width=0.8\textwidth]{mat_luc_pwm_khe_ho.png}
+  \includegraphics[width=0.68\textwidth]{mat_luc_pwm_khe_ho.png}
   \caption{Mặt lực kẹp theo PWM và khe hở}
 {\par\footnotesize Mặt lực kẹp $F(\mathrm{PWM}, \text{khe hở})$ trong vùng tin cậy (PWM 60--280, khe hở 0--85~mm) theo~\eqref{eq:fhat}; đường đỏ: $F_{min}$, đường xanh: $F_{max}$, chấm đen: các điểm hiệu chuẩn bằng cảm biến lực tại $D = 23{,}2$, $43{,}2$, $53{,}2$ và $63{,}2$~mm. Bề mặt là kết quả tính từ bốn bảng đo (lần 5); ngoài $D = 23{,}2$--$63{,}2$~mm là ngoại suy.\par}
   \label{fig:matluc}
@@ -2794,7 +2796,7 @@ Bề rộng khai báo trong lệnh \texttt{C} chỉ dùng để chọn khe hở 
   \caption{Bố trí phép đối chứng A/B/C: hai ngón xúc giác kẹp miếng xốp polyurethane dạng lưới, quả cân được đặt trong cốc nhựa trên mặt trên miếng xốp}
   \label{fig:doichungabc}
 \end{figure}
-\begin{table}[H]
+\begin{table}[tbp]
 \centering
 \caption{Đối chứng trên miếng xốp với tải tăng dần tới 350~g (năm lượt hợp lệ mỗi phương án)}
 \label{tab:doichungabc}
@@ -2990,7 +2992,7 @@ Sau lượt quét hết dải đầu tiên (Mục~\ref{sec:truot}), bánh vít �
 \section{Các lần hiệu chuẩn tại nhiều độ mở}
 \label{app:coskiem}
 Bảng~\ref{tab:coskiem} và~\ref{tab:d3} là số liệu của các lần hiệu chuẩn trung gian (lần 2--4) được tóm tắt ở Mục~\ref{sec:coskiem}; bảng dùng trong phần mềm nhúng là lần 5.
-\begin{table}[H]
+\begin{table}[tbp]
 \centering
 \caption{Lực giữ sau khi tắt PWM (N, trung bình ba lượt) tại hai độ mở và dự báo theo $1/\cos\alpha$ từ bảng $D_1$ của lần 4}
 \label{tab:coskiem}
@@ -3021,7 +3023,7 @@ Dự báo = cột $D_1$ lần 4 nhân 1,058. Độ lệch $\pm$ là độ lệch
 $^{*}$ Ở PWM 300 động cơ quay trong lúc ép ở mọi lượt, cả ba lần, cả hai độ mở. Khi phần mềm nhúng còn dùng bảng lần 4, giá trị 14,20 tại $D_1$ được nâng lên 14,29 để bảng tăng đơn điệu; PWM 300 nằm ngoài vùng dùng ($\le 280$).
 \end{minipage}
 \end{table}
-\begin{table}[H]
+\begin{table}[tbp]
 \centering
 \caption{Lực giữ sau khi tắt PWM tại $D_3 = 63{,}2$~mm (N, lần 4, trung bình ba lượt) so với dự báo theo $1/\cos\alpha$}
 \label{tab:d3}
