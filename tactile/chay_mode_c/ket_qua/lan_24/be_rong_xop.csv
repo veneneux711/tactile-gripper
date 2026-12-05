@@ -1,0 +1,13 @@
+luot,muc,lenh,pwm,be_rong_encoder_mm,thuoc_cap_mm,ghi_chu
+1,A (1.2 N bang ngon cung),F 1.81 42,63,40.3,36.5,PWM lech 61
+2,A (1.2 N bang ngon cung),F 1.75 42,61,40.1,38.0,
+3,A (1.2 N bang ngon cung),F 1.75 42,61,40.1,37.0,
+4,C sau 1 lan siet (1.7 N bang ngon cung),F 2.16 42,72,40.1,37.0,kep thang o PWM 72 (goc: 61 roi siet len 72)
+5,C sau 1 lan siet (1.7 N bang ngon cung),F 2.16 42,72,40.8,37.2,kep thang o PWM 72
+6,C sau 1 lan siet (1.7 N bang ngon cung),F 2.16 42,72,40.2,37.2,kep thang o PWM 72
+7,C sau 2 lan siet (2.2 N bang ngon cung),F 2.64 42,83,39.9,36.5,kep thang o PWM 83
+8,C sau 2 lan siet (2.2 N bang ngon cung),F 2.64 42,82 (Vin 12.1 V; tuong duong 83 o 12 V),39.9,36.8,kep thang o PWM 83
+9,C sau 2 lan siet (2.2 N bang ngon cung),F 2.64 42,83,39.9,36.6,kep thang o PWM 83
+10,B (6.2 N bang ngon cung),F 4.52 42,122,35.5,33.8,
+11,B (6.2 N bang ngon cung),F 4.52 42,122,35.1,33.1,tien vao tu khe ho 45.3 mm (khong chay toi 47)
+12,B (6.2 N bang ngon cung),F 4.52 42,122,35.1,33.0,
