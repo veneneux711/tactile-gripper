@@ -22,6 +22,7 @@
 \usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric}
 \usepackage{enumitem}
 \usepackage{placeins}
+\renewcommand{\topfraction}{0.9}\renewcommand{\bottomfraction}{0.8}\renewcommand{\textfraction}{0.1}\renewcommand{\floatpagefraction}{0.75}
 \usepackage[unicode]{hyperref}
 \hypersetup{colorlinks=true,linkcolor=black,urlcolor=blue,citecolor=black}
 
@@ -271,7 +272,7 @@ Về phạm vi: cảm biến lực chỉ dùng khi hiệu chuẩn, khi vận hà
 \section*{Đóng góp của đồ án}
 \setcounter{table}{0}\renewcommand{\thetable}{0.\arabic{table}}%
 Bảng~\ref{tab:donggop} tách phần sử dụng giải pháp, thư viện và phần cứng có sẵn khỏi phần sinh viên tự thiết kế, chế tạo và lập trình trong từng phân hệ.
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering
 \caption{Phần có sẵn và phần tự thực hiện theo từng phân hệ}
 \label{tab:donggop}
@@ -310,7 +311,7 @@ Tay gắp là khâu cuối của robot, nơi robot tiếp xúc trực tiếp v�
 \label{sec:tqgripper}
 Tay gắp công nghiệp thường được phân loại theo nguồn dẫn động (khí nén, điện, thuỷ lực, chân không, từ), theo số ngón và theo kiểu chuyển động của ngón. Nếu xét theo cách giữ vật, có thể chia thành tay gắp kẹp vật bằng các ngón (giữ nhờ ma sát hoặc nhờ ôm theo hình dạng vật), tay gắp hút chân không, tay gắp dùng lực từ và tay gắp bám dính. Hình~\ref{fig:phanloai} tóm tắt các cách phân loại này.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
 \centering
 \resizebox{\textwidth}{!}{%
 \begin{tikzpicture}[font=\small,
@@ -348,7 +349,7 @@ Tay gắp công nghiệp thường được phân loại theo nguồn dẫn đ�
 
 Mỗi loại phù hợp với một nhóm vật và nhiệm vụ (Hình~\ref{fig:dadang}). Tay gắp khí nén đơn giản, nhanh, nhưng thường chỉ đóng hoặc mở hết, lực kẹp do áp suất khí quyết định. Tay gắp điện điều khiển được vị trí, vận tốc và lực của ngón nên phù hợp khi vật thay đổi. Tay gắp hút chân không thích hợp với vật có mặt phẳng, kín khí như thùng carton, tấm kính. Tay gắp mềm làm từ vật liệu đàn hồi tự ôm theo hình dạng vật, ít làm hỏng vật nhưng lực giữ nhỏ. Bàn tay robot nhiều ngón thao tác khéo léo hơn nhưng có nhiều bậc tự do, khó điều khiển. Với vật có hai mặt đối diện và cần đặt lực kẹp theo từng vật, tay gắp điện hai ngón là lựa chọn gọn và dễ điều khiển; đây là loại đồ án thực hiện.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
 \centering
 \begin{minipage}[t]{0.32\textwidth}\centering
   \hinhanh{tq_gripper_dien.jpg}{\linewidth}\\[-2pt]{\small (a)}
@@ -376,7 +377,7 @@ Mỗi loại phù hợp với một nhóm vật và nhiệm vụ (Hình~\ref{fig
 \label{sec:tqcocau}
 Với tay gắp cơ khí hai ngón, có hai kiểu chuyển động chính (Hình~\ref{fig:kieungon}): \emph{ngón xoay} (angular), trong đó má kẹp quay quanh một chốt nên góc giữa hai má thay đổi theo độ mở, và \emph{ngón song song} (parallel), trong đó hai má luôn song song. Với ngón xoay, lực kẹp có thành phần đẩy vật ra khỏi hai má khi độ mở thay đổi; kiểu song song cho mặt tiếp xúc ổn định với vật có hai mặt phẳng song song.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
 \centering
 \begin{tikzpicture}[font=\small, line cap=round, line join=round,
   base/.style={fill=black!25, draw=black},
@@ -430,7 +431,7 @@ Với tay gắp cơ khí hai ngón, có hai kiểu chuyển động chính (Hìn
 \end{figure}
 
 Cần tách hai thành phần của phần dẫn động ngón: \emph{cơ cấu tạo chuyển động} quyết định quỹ đạo và phương của má kẹp, còn \emph{bộ truyền} giảm tốc, khuếch đại mô-men từ động cơ. Chuyển động song song có thể tạo bằng má kẹp tịnh tiến trên ray dẫn hướng thẳng (thường kết hợp vít me -- đai ốc hoặc bánh răng -- thanh răng), hoặc bằng cơ cấu bốn khâu hình bình hành, trong đó má kẹp gắn trên thanh truyền tịnh tiến theo một cung tròn. Tay gắp Robotiq 2F-85~\cite{robotiq2f85} dùng cơ cấu khâu bản lề để tạo chuyển động song song. Đồ án chỉ tham khảo nguyên lý và thông số cơ cấu khâu bản lề (linkage) của tay gắp này, không tham khảo bộ truyền bên trong; hình học răng của bộ truyền lấy theo một bộ trục vít -- bánh vít thương mại (Mục~\ref{sec:truyen}); cách bố trí một trục vít dẫn hai bánh vít, vỏ hộp, ngón và toàn bộ điều khiển là do đồ án tự thiết kế (Bảng~\ref{tab:donggop}). Bảng~\ref{tab:sosanhtruyen} so sánh định tính các phương án theo tài liệu thiết kế máy~\cite{shigley}; cột cuối là đánh giá định tính của đồ án về chi phí (số chi tiết phải mua sẵn) và khả năng chế tạo bằng in 3D FDM.
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering
 \caption{So sánh định tính các phương án cơ cấu và bộ truyền cho tay gắp hai ngón song song}
 \label{tab:sosanhtruyen}
@@ -456,7 +457,7 @@ Ray dẫn hướng cần độ thẳng và khe hở nhỏ, khó đạt với chi
 \label{sec:tqluc}
 Tay gắp điện thương mại như Robotiq 2F-85 cho phép người dùng đặt lực và vận tốc kẹp~\cite{robotiq2f85}. Về nguyên tắc, lực kẹp có thể được điều khiển theo hai cách (Hình~\ref{fig:dkluc}): \emph{gián tiếp}, qua mô-men động cơ (dòng điện hoặc độ rộng xung PWM) và mô hình của bộ truyền, hoặc \emph{trực tiếp}, bằng cảm biến lực đặt ở ngón. Cách gián tiếp không cần cảm biến ở ngón nhưng chịu sai số do ma sát và hiệu suất bộ truyền; với bộ truyền tự hãm hiệu suất thấp, sai số này lớn và thay đổi theo tải. Cách trực tiếp chính xác hơn nhưng cần cảm biến lực và đi dây tới ngón.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
 \centering
 \resizebox{\textwidth}{!}{%
 \begin{tikzpicture}[font=\small, >={Stealth[length=2.2mm]},
@@ -490,7 +491,7 @@ Tay gắp điện thương mại như Robotiq 2F-85 cho phép người dùng đ�
 \end{figure}
 
 Bảng~\ref{tab:sosanhdk} so sánh bốn cách đặt lực kẹp thường gặp. Điều khiển theo PWM hoặc theo dòng điện là hai dạng của cách gián tiếp; phản hồi lực trực tiếp dùng cảm biến lực ở ngón; phản hồi trượt không đo lực mà chỉ dùng tín hiệu trượt để điều chỉnh lực đặt~\cite{romeo2020,jameslepora2021}.
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering
 \caption{So sánh các cách đặt lực kẹp}
 \label{tab:sosanhdk}
@@ -511,7 +512,7 @@ Phản hồi trượt & Cảm biến phát hiện trượt (xúc giác, rung, qu
 \label{sec:tqtactile}
 Đặt lực theo bảng chỉ chọn được lực phù hợp khi người dùng đã biết khối lượng và hệ số ma sát của vật. Để tay gắp tự nhận biết lúc lực đã đặt không đủ, cần một cảm biến ở chỗ tiếp xúc. Cảm biến xúc giác đo các đại lượng phát sinh khi tiếp xúc như áp lực, phân bố lực, rung và trượt; các nguyên lý thường gặp gồm điện trở, điện dung, áp điện, từ và quang học. Trong nhóm quang học, cảm biến dựa trên camera dùng một lớp đàn hồi tiếp xúc với vật và một camera quan sát mặt trong của lớp này; độ phân giải không gian cao và dùng được camera phổ thông~\cite{li2025classification}.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
 \centering
 \hinhanh{tq_gelsight.jpg}{0.9\textwidth}
 \caption[Nguyên lý cảm biến GelSight]{Cảm biến GelSight: (a) nguyên lý, gồm lớp đàn hồi có màng phản quang (elastomer), tấm đỡ trong suốt (support plate), các LED chiếu sáng từ nhiều hướng và camera phía dưới; (b) cảm biến dạng để bàn; (c) bố trí LED và camera nhìn từ trên xuống (nguồn:~\cite{gelsight}, CC BY~4.0)}
@@ -520,7 +521,7 @@ Phản hồi trượt & Cảm biến phát hiện trượt (xúc giác, rung, qu
 
 Các cảm biến dựa trên camera được biết đến nhiều gồm GelSight, khởi đầu từ cảm biến ``retrographic'' của Johnson và Adelson~\cite{johnson2009} và được phát triển thành cảm biến cho robot~\cite{gelsight} (Hình~\ref{fig:gelsight}), dùng màng phản quang và chiếu sáng nhiều màu để tái tạo hình dạng bề mặt tiếp xúc; TacTip~\cite{wardcherrier2018} (Hình~\ref{fig:tactip}), dùng các chốt có đầu đánh dấu ở mặt trong của một lớp vỏ mềm in 3D; và DIGIT~\cite{lambeta2020}, một thiết kế nhỏ gọn theo nguyên lý của GelSight, dùng cho thao tác trong lòng bàn tay robot. Họ TacTip cho thấy cùng một nguyên lý có thể làm thành nhiều hình dạng khác nhau và gắn lên tay gắp hai ngón (Hình~\ref{fig:tactip}b). Một nhóm đơn giản hơn dùng các chấm điểm đánh dấu trong lớp đàn hồi và suy ra trường biến dạng từ dịch chuyển của điểm đánh dấu, với các biến thể được tổng hợp trong~\cite{li2023mdm} (marker displacement method). Hình~\ref{fig:sosanhcambien} vẽ lại sơ đồ cấu tạo của bốn loại theo mô tả trong các công trình trên. Đồ án chọn nhóm điểm đánh dấu vì nhiệm vụ chỉ là nhận diện dấu hiệu trượt, việc này cần trường dịch chuyển chứ không cần tái tạo hình dạng, và cảm biến có thể đúc bằng khuôn in 3D (Mục~\ref{sec:tactilehw}).
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
 \centering
 \resizebox{\textwidth}{!}{%
 \begin{tikzpicture}[font=\small, >={Stealth[length=1.6mm]}]
@@ -577,7 +578,7 @@ Các cảm biến dựa trên camera được biết đến nhiều gồm GelSig
 \label{fig:sosanhcambien}
 \end{figure}
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
 \centering
 \hinhanh{tq_tactip.jpg}{0.78\textwidth}\\[-2pt]{\small (a)}\\[4pt]
 \hinhanh{tq_tactip_gripper.jpg}{0.78\textwidth}\\[-2pt]{\small (b)}
@@ -593,7 +594,7 @@ Cần phân biệt bốn hiện tượng~\cite{dong2019}: (1) \emph{biến dạn
 
 Phát hiện được trượt mới là một nửa bài toán; tay gắp còn phải phản ứng kịp để vật không rơi. Cách phổ biến là tăng lực kẹp ngay khi phát hiện trượt. James và Lepora gắn TacTip lên ba ngón của bàn tay Tactile Model O, phát hiện trượt từ vận tốc của các chốt bằng bộ phân loại SVM, và cho bàn tay siết chặt hơn mỗi khi phát hiện trượt~\cite{jameslepora2021}. Với cách này bàn tay nhấc được vật chưa biết khối lượng ngay trong lần gắp đầu: bắt đầu bằng lực nhỏ, khi nhấc lên vật trượt, bàn tay siết thêm cho tới khi vật được nhấc khỏi bàn (Hình~\ref{fig:tmo}).
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
 \centering
 \begin{minipage}[t]{0.32\textwidth}\centering\hinhanh{tq_tmo_a.jpg}{\linewidth}\\[-2pt]{\small (a)}\end{minipage}\hfill
 \begin{minipage}[t]{0.32\textwidth}\centering\hinhanh{tq_tmo_b.jpg}{\linewidth}\\[-2pt]{\small (b)}\end{minipage}\hfill
@@ -604,7 +605,7 @@ Phát hiện được trượt mới là một nửa bài toán; tay gắp còn 
 
 Muthusamy và cộng sự đặt một camera sự kiện (event camera) sau một ngón trong suốt của tay gắp hai ngón trên robot Baxter (Hình~\ref{fig:eventslip}a). Trượt được phát hiện từ các sự kiện thay đổi độ sáng với tần số lấy mẫu 2~kHz, và một bộ điều khiển mờ Mamdani điều chỉnh lực kẹp theo tín hiệu trượt để chặn trượt trước khi vật trượt hẳn (Hình~\ref{fig:eventslip}b)~\cite{muthusamy2020}.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
 \centering
 \begin{minipage}[c]{0.44\textwidth}\centering\hinhanh{tq_event_finger.jpg}{\linewidth}\\[-2pt]{\small (a)}\end{minipage}\hfill
 \begin{minipage}[c]{0.53\textwidth}\centering\hinhanh{tq_event_sodo.jpg}{\linewidth}\\[-2pt]{\small (b)}\end{minipage}
@@ -618,7 +619,7 @@ Hai nghiên cứu trên có chung một ý: bắt đầu kẹp với lực nhỏ
 \label{sec:dinhhuong}
 Từ các phân tích trên, đồ án chọn tay gắp điện hai ngón song song dùng cơ cấu hình bình hành và bộ truyền trục vít -- bánh vít tự hãm, đặt lực kẹp gián tiếp theo bảng hiệu chuẩn đo bằng cảm biến lực, và dùng cảm biến xúc giác dựa trên camera để tăng lực khi vật trượt. Cơ sở của từng lựa chọn: (1) cơ cấu hình bình hành giữ hai má kẹp song song và dễ chế tạo bằng in 3D (Mục~\ref{sec:tqcocau}); (2) bộ truyền tự hãm giữ được lực khi ngắt điện, nên động cơ chỉ cần ép trong thời gian ngắn rồi tắt; (3) động cơ không có cảm biến dòng điện và hiệu suất bộ truyền in 3D khó biết trước, nên lực được lấy từ phép đo thay vì từ mô hình (Mục~\ref{sec:tqluc}); (4) cảm biến xúc giác dùng điểm đánh dấu tự chế tạo được với chi phí thấp và cho trường dịch chuyển trên vùng tiếp xúc, đủ để nhận diện dấu hiệu trượt (Mục~\ref{sec:tqtactile}, \ref{sec:tqtruot}). Hình~\ref{fig:tongthe} cho thấy các thành phần ghép với nhau và mục trình bày từng phần.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
 \centering
 \resizebox{\textwidth}{!}{%
 \begin{tikzpicture}[font=\small, >={Stealth[length=2.2mm]},
@@ -665,7 +666,7 @@ Chương~\ref{sec:tongquan} đã chọn hướng tay gắp hai ngón song song d
 \subsection{Yêu cầu kỹ thuật}
 \label{sec:thongso}
 Bảng~\ref{tab:yeucau} liệt kê các yêu cầu kỹ thuật, cơ sở chọn và cách kiểm chứng. Các chỉ tiêu ở phần trên được đặt trước khi thiết kế; các chỉ tiêu ở phần dưới (sai số lực, độ trễ phát hiện trượt) được xác lập sau khi chế tạo, khi đã có quy trình đo, nên được ghi là tiêu chí bổ sung.
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering
 \caption{Yêu cầu kỹ thuật của tay gắp}
 \label{tab:yeucau}
@@ -699,7 +700,7 @@ Từ so sánh ở Bảng~\ref{tab:sosanhtruyen} và~\ref{tab:sosanhdk}, các ph�
 
 \section{Cơ cấu kẹp song song}
 \label{sec:mohinh}
-\begin{figure}[H]
+\begin{figure}[!htbp]
   \centering
   \hinhanh{co_cau_song_song.png}{\textwidth}
   \caption{Mô hình hoá cơ cấu kẹp song song}
@@ -719,7 +720,7 @@ Mỗi ngón kẹp là một cơ cấu bốn khâu bản lề dạng hình bình 
 \end{equation}
 Khi khâu dẫn $OA$ quay một góc $\alpha$, khâu bị dẫn $BC$ quay cùng góc $\alpha$; thanh truyền $AB$ (nơi gắn má kẹp) chuyển động tịnh tiến theo quỹ đạo tròn bán kính $L$ mà không đổi hướng. Nhờ đó hai má kẹp giữ phương song song trong suốt hành trình; đây là kết quả của động học lý tưởng (khâu cứng, khớp không khe hở); độ song song đo dưới tải lệch tâm được trình bày ở Mục~\ref{sec:songsongtai}. Hình~\ref{fig:nhieudomo} vẽ một ngón ở ba góc khâu dẫn: hai điểm $A$, $B$ quay theo hai cung tròn bán kính $L$ quanh $O$ và $C$, nên má kẹp vừa dịch theo phương $x$ vừa dịch theo phương $y$.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
   \centering
   \hinhanh{co_cau_nhieu_do_mo.pdf}{0.9\textwidth}
   \caption{Một ngón kẹp ở ba góc khâu dẫn}
@@ -741,7 +742,7 @@ với $d$ là \emph{khe hở thực} giữa hai mặt ngón. Với bộ ngón c�
 
 Hình~\ref{fig:domo}a cho thấy quan hệ $D(\alpha)$ gần tuyến tính ở góc nhỏ rồi cong dần: càng gần giới hạn cơ khí ($D = 113{,}0$~mm, $\alpha \approx 81^\circ$, Mục~\ref{sec:kqcokhi}) thì mỗi độ quay của khâu dẫn càng làm độ mở thay đổi ít. Hệ số $1/\cos\alpha$, xuất hiện trong công thức lực ở Mục~\ref{sec:tinhtoan}, tăng từ 1 ở khe hở 0 lên khoảng 1,6 ở khe hở 85~mm (Hình~\ref{fig:domo}b). Đây là một lý do hành trình làm việc được giới hạn ở $D_{max} = 90$~mm: mở xa hơn thì lực và độ phân giải vị trí đổi nhanh theo độ mở.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
   \centering
   \hinhanh{do_mo_va_he_so_luc.pdf}{\textwidth}
   \caption{Độ mở và hệ số lực theo góc khâu dẫn}
@@ -757,7 +758,7 @@ Hình~\ref{fig:domo}a cho thấy quan hệ $D(\alpha)$ gần tuyến tính ở g
 Trên toàn hành trình làm việc ($D_0 \to 90$~mm), $\Delta y = 21{,}9$~mm với bộ ngón cứng và 20,6~mm với bộ ngón xúc giác. Khi kẹp, chuyển vị này ảnh hưởng tới vật theo hai cách. Thứ nhất, điểm tiếp xúc trên má kẹp phụ thuộc bề rộng vật, nên chiều cao kẹp thay đổi theo vật. Thứ hai, khi má đã chạm vật mà vẫn đóng thêm một đoạn $\delta x$ (ép lún lớp silicone của ngón xúc giác, hoặc vật mềm), má kẹp đồng thời dịch theo phương $y$ một đoạn $\delta x\tan\alpha$; tại bốn độ mở hiệu chuẩn $D = 23{,}2$; $43{,}2$; $53{,}2$; $63{,}2$~mm, $\tan\alpha = 0{,}21$; $0{,}41$; $0{,}53$; $0{,}66$, tức mỗi 1~mm siết thêm làm má kẹp dịch 0,2--0,7~mm theo phương tiếp tuyến với mặt vật. Với ngón xúc giác, chuyển vị này làm lớp gel bị cắt và điểm đánh dấu dịch chuyển theo phương $y$ trong lúc siết; đây là một lý do chương trình phát hiện trượt không xét trượt trong lúc phần mềm nhúng siết lại và chờ gel ổn định sau đó (Mục~\ref{sec:slipsession}). Vì hai ngón dẫn động bởi cùng một trục vít và đối xứng, hai má dịch theo $y$ như nhau, nên vật được kẹp đối xứng có xu hướng dịch theo cả hai má thay vì trượt trên một má.
 \subsection{Vận tốc}
 \label{sec:vantoc}
-\begin{figure}[H]
+\begin{figure}[!htbp]
   \centering
   \hinhanh{phan_tich_van_toc.png}{0.6\textwidth}
   \caption{Sơ đồ véc-tơ vận tốc của một ngón (hướng vẽ như Hình~\ref{fig:cocau})}
@@ -781,7 +782,7 @@ Mục này xác định mô-men cần tại khâu dẫn để má kẹp tác d�
 \textbf{Giả thiết:} cơ cấu ở trạng thái cân bằng tĩnh; bỏ qua trọng lượng các khâu, ma sát ở các khớp bản lề và biến dạng của khâu; lực kẹp $F$ là phản lực của vật lên \emph{một} má kẹp, phương ngang (phương đóng/mở); tải hai ngón đối xứng. $F$ tính bằng N, $L$ đổi sang mét khi tính mô-men (N\,m). Mô-men cần tại khâu dẫn không phụ thuộc vị trí điểm kẹp trên má (kiểm tra bằng công ảo ở mục dưới), nên lực kẹp được quy về đặt tại khớp $B$ và tác dụng lên khâu $BC$ ($F_{grip}$ trong Hình~\ref{fig:luc}). Khi đó thanh truyền $AB$ chỉ chịu lực tại hai chốt $A$, $B$ nên là khâu hai lực: lực giữa $AB$ với khâu dẫn $OA$ và với khâu $BC$ hướng dọc $AB$.
 \paragraph{Cân bằng mô-men các khâu.}
 Trong Hình~\ref{fig:luc}, $l_1 = BC = L$; $\alpha_1$ là góc của $BC$ (cũng là của $OA$, vì $OA \parallel BC$) so với phương thẳng đứng; $\alpha_2$ là góc giữa $BC$ và đường vuông góc hạ từ $C$ xuống đường $AB$.
-\begin{figure}[H]
+\begin{figure}[!htbp]
   \centering
   \hinhanh{phan_tich_luc.png}{0.6\textwidth}
   \caption{Sơ đồ phân tích lực trên một ngón (hướng vẽ như Hình~\ref{fig:cocau})}
@@ -817,14 +818,14 @@ cùng kết quả với cân bằng mô-men ở trên, và cho thấy $T_j$ khô
 \subsection{Bộ truyền trục vít -- bánh vít}
 Hình~\ref{fig:truyendong} là sơ đồ bộ truyền: một trục vít một mối nối trực tiếp với trục động cơ, ăn khớp với hai bánh vít 20 răng đặt đối xứng hai bên; mỗi bánh vít in liền với khâu dẫn $OA$ của một ngón. Khi trục vít quay, hai bánh vít quay ngược chiều nhau nên hai ngón đóng hoặc mở đối xứng.
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \hinhanh{truc_vit_banh_vit_so_do.pdf}{0.85\textwidth}
   \caption{Sơ đồ bộ truyền: trục vít một mối ($Z_1 = 1$) dẫn hai bánh vít 20 răng ($Z_2 = 20$), mỗi bánh vít in liền với khâu dẫn của một ngón; hai bánh vít quay ngược chiều nhau}
   \label{fig:truyendong}
 \end{figure}
 Thông số hình học của bộ truyền được lấy theo bộ trục vít -- bánh vít thương mại Michaud Chailly A1-673-20 / A1-674-20 (tỷ số 20:1, khoảng cách trục 25~mm)~\cite{michaudA167}, giữ nguyên kích thước nhưng in 3D bằng PET-CF thay cho vật liệu gốc (bánh vít đồng thau CuZn40Al2, trục vít thép 11SMnPb30 thấm cacbon, mài). Bảng~\ref{tab:banhrang} liệt kê các thông số.
-\begin{table}[H]
+\begin{table}[!ht]
 \centering
 \caption{Thông số bộ truyền trục vít -- bánh vít (theo mẫu Michaud Chailly A1-673-20 / A1-674-20)}
 \label{tab:banhrang}
@@ -870,7 +871,7 @@ Gọi $\lambda$ là góc nâng của ren trục vít và $\varphi = \arctan\mu$ 
 \end{equation}
 Trong mô hình này, tại giới hạn tự hãm $\lambda = \varphi$ thì $\eta_w = (1-\tan^2\varphi)/2 < 50\%$, nên bộ truyền tự hãm có hiệu suất thuận dưới 50\%. Đây là hệ quả của mô hình giản lược; không phải mọi bộ truyền trục vít đều có hiệu suất dưới 50\%, bộ truyền nhiều mối, góc nâng lớn có hiệu suất cao hơn nhưng không tự hãm. Hình~\ref{fig:tuham}a trải phẳng một vòng ren thành mặt nghiêng góc $\lambda$: khi lực từ bánh vít đẩy ngược lên ren, hợp lực của phản lực pháp tuyến $N$ và lực ma sát $\mu N$ lệch khỏi pháp tuyến một góc tối đa $\varphi$; nếu $\lambda \le \varphi$ thì ma sát đủ giữ. Hình~\ref{fig:tuham}b vẽ $\eta_w$ theo $\lambda$ ở ba hệ số ma sát.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
   \centering
   \hinhanh{tu_ham.pdf}{\textwidth}
   \caption{Lực trên mặt ren và hiệu suất trục vít theo góc nâng ren}
@@ -907,7 +908,7 @@ Mục~\ref{sec:coskiem} kiểm tra hệ thức này bằng thực nghiệm; ph�
 
 Hình~\ref{fig:lucly} vẽ~\eqref{eq:F} theo khe hở của bộ ngón cứng ở bốn mức PWM. Khi thiết kế, hiệu suất của bộ truyền in 3D chưa biết; giá trị $\eta = 20{,}7\%$ dùng trong hình là thông số \emph{nhận dạng} sau khi chế tạo, ước lượng bằng cách khớp~\eqref{eq:F} với chính dữ liệu hiệu chuẩn (Mục~\ref{sec:hieusuat}). Hình này vì vậy chỉ minh hoạ xu hướng của mô hình, không phải kiểm chứng độc lập của mô hình. Theo mô hình, PWM 280 cho khoảng 17,6~N tại khe hở 18,2~mm và 28~N ở khe hở 85~mm; PWM 100\% cho trên 55~N. Đường PWM 100\% chỉ là giới hạn theo mô-men động cơ: bộ truyền PET-CF thực tế bão hoà và nhảy răng ở 17--23~N (Mục~\ref{sec:truot}).
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
   \centering
   \hinhanh{luc_ly_thuyet_theo_khe_ho.pdf}{0.85\textwidth}
   \caption{Lực kẹp mỗi ngón theo mô hình, bộ ngón cứng}
@@ -917,7 +918,7 @@ Hình~\ref{fig:lucly} vẽ~\eqref{eq:F} theo khe hở của bộ ngón cứng �
 \subsection{Lựa chọn động cơ}
 \label{sec:kiemtradongco}
 Từ~\eqref{eq:F}, mô-men động cơ cần để có lực $F = 20$~N mỗi ngón là $T_{motor} = 2FL\cos\alpha/(i\eta)$. Bảng~\ref{tab:momen} tính tại năm độ mở với hiệu suất ước lượng từ hiệu chuẩn 15--23\% (Mục~\ref{sec:hieusuat}) và hệ số dự phòng 1,5; cột cuối quy mô-men về giá trị PWM theo xấp xỉ~\eqref{eq:Tpwm}.
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering
 \caption{Mô-men động cơ cần cho $F = 20$~N mỗi ngón ($i = 20$, $L = 0{,}05715$~m, $V_{in} = 12$~V); kết quả tính}
 \label{tab:momen}
@@ -958,7 +959,7 @@ Các nhận định định tính: răng nhựa in FDM yếu nhất tại chân 
 Thiết kế cơ khí được thực hiện trên phần mềm CAD để kiểm tra va chạm, hành trình đóng/mở và bố trí lắp ráp. Hình~\ref{fig:cad} là mô hình 3D tổng thể, gồm cụm trục vít -- bánh vít nối với động cơ XL430.
 \begin{figure}[htbp]
   \centering
-  \resizebox{\textwidth}{!}{\begin{tikzpicture}[font=\small, lab/.style={fill=white, draw=black, rounded corners=1pt, inner sep=2pt, font=\footnotesize}]
+  \resizebox{0.78\textwidth}{!}{\begin{tikzpicture}[font=\small, lab/.style={fill=white, draw=black, rounded corners=1pt, inner sep=2pt, font=\footnotesize}]
     \node[anchor=south west, inner sep=0] (img) at (0,0) {\includegraphics[width=0.48\textwidth]{cad_tong_the.png}};
     \begin{scope}[x={(img.south east)}, y={(img.north west)}]
       \draw[thick] (0.39,0.84) -- (-0.12,0.88) node[lab, anchor=east] {(1) Má kẹp};
@@ -992,7 +993,7 @@ Hình~\ref{fig:banvelap} là bản vẽ lắp xuất từ mô hình CAD, gồm h
 {\par\footnotesize Hai má kẹp; hai thanh truyền $AB$; hai cặp khâu bị dẫn $BC$; hai khâu dẫn $OA$ in liền bánh vít (hai bên); trục vít và khớp nối; đế và vỏ hộp truyền động (hiển thị trong suốt).\par}
   \label{fig:phanra}
 \end{figure}
-\begin{figure}[htbp]
+\begin{figure}[p]
   \centering
   \begin{minipage}{\textwidth}\centering
     \includegraphics[width=0.62\textwidth]{ban_ve_banh_vit.png}\\ \small (a) Khâu dẫn $OA$ in liền bánh vít 20 răng: bán kính đỉnh răng 17,2~mm, chân răng 14,2~mm, chiều dày 12~mm; lỗ ổ bi $\varnothing 6$~mm
@@ -1012,9 +1013,9 @@ Hình~\ref{fig:banvelap} là bản vẽ lắp xuất từ mô hình CAD, gồm h
 \subsection{Vật liệu và chế tạo}
 \label{sec:chetao}
 Trục vít và hai bánh vít, mỗi bánh vít in liền với khâu dẫn của một ngón (Hình~\ref{fig:trucvit}), được in 3D bằng PET-CF, nhựa PET pha sợi carbon ngắn. Các khâu còn lại của cơ cấu hình bình hành và khung vỏ được in bằng PLA Basic và PETG Basic (tuỳ chi tiết). Trục vít được đỡ bằng ổ bi ở cả hai đầu, các ổ đặt trên cùng một khối vỏ cứng với trục bánh vít để giữ khoảng cách trục; vỏ hộp được in dày và gia cố. Các chi tiết cơ khí được in bằng công nghệ FDM; khuôn đúc gel của cảm biến xúc giác được in bằng resin (Mục~\ref{sec:chetaogel}).
-\FloatBarrier
 Các chi tiết PLA và PETG được in trên máy Bambu Lab A1 với cấu hình 0,20~mm Standard của Bambu Studio: chiều cao lớp 0,20~mm, mật độ điền đầy 35\% kiểu lưới (Grid), hướng điền đầy $45^\circ$, độ chồng điền đầy -- thành 15\%; số lớp thành để theo cấu hình mặc định, hướng đặt in từng chi tiết không được ghi lại. Trục vít và bánh vít bằng PET-CF lấy theo thông số của Bambu Lab PET-CF~\cite{bambupetcf}: thông số in khuyến nghị gồm nhiệt độ đầu in 260--290~$^\circ$C, bàn in 80--100~$^\circ$C, tốc độ dưới 100~mm/s, sấy nhựa 80~$^\circ$C trong 8--12~giờ trước khi in; độ bền uốn của vật liệu dùng ở Mục~\ref{sec:taitruyen}.
-\begin{figure}[H]
+\FloatBarrier
+\begin{figure}[!htbp]
   \centering
   \resizebox{\textwidth}{!}{\begin{tikzpicture}[lab/.style={fill=white, draw=black, text=black, rounded corners=1pt, inner sep=2pt, font=\footnotesize}]
     \node[anchor=south west, inner sep=0] (img) at (0,0) {\includegraphics[width=0.72\textwidth]{truc_vit_banh_vit.jpg}};
@@ -1040,7 +1041,7 @@ Trình tự lắp: (1) lắp ổ bi vào các lỗ khớp của khâu dẫn -- b
 Cảm biến thuộc nhóm Simple Marker-Based trong cách phân loại cảm biến xúc giác dựa trên camera của~\cite{li2025classification}: một lớp silicone đàn hồi trên bề mặt có các chấm điểm đánh dấu tối màu, phía sau là camera quan sát lớp silicone (Hình~\ref{fig:tactile}). Khi má kẹp tiếp xúc với vật, lớp silicone biến dạng và kéo theo các điểm đánh dấu. Theo dõi dịch chuyển của điểm đánh dấu trên ảnh (marker displacement method~\cite{li2023mdm}) cho phép suy ra trường biến dạng bề mặt tiếp xúc.
 
 Đồ án chọn cảm biến dùng điểm đánh dấu vì chỉ cần trường dịch chuyển để nhận diện trượt (Mục~\ref{sec:tqtactile}); lực kẹp không đo bằng cảm biến xúc giác mà suy ra từ lệnh PWM theo bảng hiệu chuẩn, và cảm biến này chưa được hiệu chuẩn lực nên không được dùng như cảm biến đo lực.
-\begin{figure}[H]
+\begin{figure}[!htbp]
   \centering
   \begin{minipage}{0.32\textwidth}\centering
     \hinhanh{slip_an.png}{\linewidth}\\ \small (a) Ấn ngón tay vào gel
@@ -1055,7 +1056,7 @@ Cảm biến thuộc nhóm Simple Marker-Based trong cách phân loại cảm bi
 {\par\footnotesize Véc-tơ dịch chuyển (phóng đại 4 lần) từ vị trí lúc gel chưa chạm tới vị trí hiện tại; xanh: ổn định, đỏ: chương trình báo trượt.\par}
   \label{fig:tactile}
 \end{figure}
-\begin{figure}[H]
+\begin{figure}[!htbp]
 \centering
 \resizebox{0.92\textwidth}{!}{%
 \begin{tikzpicture}[font=\small, >={Stealth[length=2mm]}]
@@ -1095,7 +1096,7 @@ Cảm biến thuộc nhóm Simple Marker-Based trong cách phân loại cảm bi
 \end{figure}
 \subsection{Cấu tạo và thông số}
 Cảm biến gồm bốn chi tiết lắp chồng lên nhau, kể từ mặt tiếp xúc vào trong: gel có điểm đánh dấu, cửa sổ acrylic, nắp và hộp (Hình~\ref{fig:camcad}); camera và đèn chiếu sáng nằm trong hộp (Hình~\ref{fig:cautaotactile}).
-\begin{figure}[H]
+\begin{figure}[!htbp]
   \centering
   \hinhanh{cam_bien_cad.png}{0.85\textwidth}
   \caption{Mô hình 3D cảm biến xúc giác ở dạng tách rời}
@@ -1109,14 +1110,14 @@ Cảm biến gồm bốn chi tiết lắp chồng lên nhau, kể từ mặt ti�
   \item \textbf{Đèn LED COB} trong hốc quanh miệng hộp, lấy nguồn 5~V từ Jetson, chiếu sáng mặt trong của gel qua cửa sổ acrylic (Hình~\ref{fig:hopcambien}). Bộ phát hiện điểm đánh dấu dùng độ tối tương đối so với nền tại chỗ (Mục~\ref{sec:xulyanh}).
   \item \textbf{Module camera IMX219}, đặt cách gel 27~mm, nối với Jetson Orin NX qua cổng CSI.
 \end{itemize}
-\begin{figure}[H]
+\begin{figure}[!htbp]
   \centering
   \hinhanh{hop_cam_bien_camera_led.jpg}{0.75\textwidth}
   \caption{Hộp cảm biến khi chưa lắp gel: module camera IMX219 gắn ở đáy hộp; ở hộp bên phải dải LED COB đang sáng trong hốc quanh miệng hộp, cáp CSI và dây nguồn LED đi ra bên cạnh}
   \label{fig:hopcambien}
 \end{figure}
 Bảng~\ref{tab:thongsocambien} tổng hợp thông số của cảm biến và cơ sở chọn. Bước lưới 3~mm và lưới $13\times 13$ (vùng điểm đánh dấu $36\times 36$~mm) được chọn để toàn bộ lưới nằm trong vùng camera nhìn thấy tại mặt gel (khoảng $60\times 52$~mm ở khoảng cách 27~mm) mà vẫn còn lề, đồng thời mỗi điểm đánh dấu trên ảnh nắn có đường kính khoảng 10~pixel, đủ để bộ phát hiện chấm tối tìm tâm dưới pixel. Lớp Solaris Shore 15A đủ mềm để biến dạng khi kẹp vật nhẹ nhưng không rách khi tì vào cửa sổ acrylic.
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering
 \caption{Thông số của cảm biến xúc giác}
 \label{tab:thongsocambien}
@@ -1149,7 +1150,7 @@ Gel được đúc từ silicone platinum hai thành phần của Smooth-On, g�
   \item \textbf{Lớp nền trắng:} Dragon Skin 10 Medium pha pigment trắng Silc Pig, được pha loãng bằng dung môi Novocs. Sau khi lớp gel đã được dán vào cửa sổ acrylic và nắp, mặt có điểm đánh dấu được nhúng nhanh vào hỗn hợp này rồi nhấc ra ngay và để khô, tạo một lớp trắng rất mỏng phủ kín mặt này. Lớp phủ càng mỏng thì điểm đánh dấu càng nằm sát mặt tiếp xúc với vật. Nhìn từ camera qua lớp Solaris trong suốt, điểm đánh dấu đen nằm trên nền trắng; đây là ảnh điểm đánh dấu tối trên nền sáng mà bộ phát hiện điểm đánh dấu xử lý (Mục~\ref{sec:xulyanh}).
   \item \textbf{Lớp phủ đen ngoài cùng:} lớp trắng mỏng vẫn để lọt một phần ánh sáng bên ngoài vào trong cảm biến, vì pigment trắng tạo màu chủ yếu bằng cách tán xạ ánh sáng chứ không hấp thụ, nên một lớp mỏng chưa che kín được. Vì vậy bước nhúng được lặp lại với Dragon Skin 10 Medium pha pigment đen Silc Pig, cũng pha loãng bằng Novocs, để tạo một lớp đen rất mỏng trên lớp trắng; lớp đen hấp thụ ánh sáng bên ngoài và là mặt tiếp xúc với vật.
 \end{enumerate}
-\begin{figure}[H]
+\begin{figure}[!htbp]
   \centering
   \begin{minipage}{0.55\textwidth}\centering
     \hinhanh{khuon_gel.png}{\linewidth}\\ \small (a) Khuôn đúc lớp Solaris
@@ -1162,7 +1163,7 @@ Gel được đúc từ silicone platinum hai thành phần của Smooth-On, g�
 \end{figure}
 
 Hình~\ref{fig:gelthat} là khuôn và lớp Solaris ngay sau khi tháo khuôn, chưa xử lý, và gel hoàn thiện đã lắp trong nắp.
-\begin{figure}[H]
+\begin{figure}[!htbp]
   \centering
   \begin{minipage}{0.32\textwidth}\centering
     \hinhanh{khuon_va_gel_sau_khi_do.jpg}{\linewidth}\\ \small (a) Khuôn và lớp Solaris
@@ -1272,7 +1273,7 @@ Tay gắp dùng hai cảm biến xúc giác giống nhau, mỗi cảm biến tha
 \subsection{Sản phẩm hoàn chỉnh và danh mục linh kiện}
 \label{sec:sanpham}
 Hình~\ref{fig:gripperthat} là tay gắp sau khi lắp với hai ngón cứng. Khối lượng ở cấu hình này, kể cả bo điều khiển OpenRB-150 và không kể Jetson (đặt ngoài tay gắp), đo bằng cân điện tử, là 222~g, trong đó hai má kẹp cứng nặng 20~g. Hai ngón xúc giác (gồm hộp cảm biến, gel, cửa sổ acrylic, camera, đèn LED và một phần cáp CSI, dây nguồn LED nằm trên cân) cân được 86,5~g (Hình~\ref{fig:gripperthat}c), nên ở cấu hình hai ngón xúc giác tay gắp nặng $222 - 20 + 86{,}5 = 288{,}5$~g (tính từ hai lần cân, không cân trực tiếp).
-\begin{figure}[H]
+\begin{figure}[!htbp]
   \centering
   \begin{minipage}[b]{0.42\textwidth}\centering
   \begin{tikzpicture}[lab/.style={fill=white, draw=black, text=black, rounded corners=1pt, inner sep=1.5pt, font=\scriptsize}]
@@ -1298,7 +1299,7 @@ Hình~\ref{fig:gripperthat} là tay gắp sau khi lắp với hai ngón cứng. 
   \label{fig:gripperthat}
 \end{figure}
 Bảng~\ref{tab:bom} liệt kê linh kiện và vật liệu của hệ thống. Cột giá chỉ ghi các linh kiện chính có số liệu: động cơ XL430-W250 và bo OpenRB-150 mua chung một bộ giá 1.500.000~đồng, camera IMX219 giá 367.000~đồng mỗi chiếc (734.000~đồng cho hai cảm biến); tổng các mục có giá là 2.234.000~đồng. Các mục còn lại (vật liệu in, silicone, ổ bi, LED, nguồn, cáp) không có số liệu giá đầy đủ nên không ghi, và Jetson Orin NX là thiết bị xử lý dùng chung, không tính vào chi phí tay gắp.
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering
 \caption{Danh mục linh kiện và vật liệu (BOM) cho một tay gắp và hai cảm biến xúc giác}
 \label{tab:bom}
@@ -1344,7 +1345,7 @@ Tay gắp có hai cấu hình má kẹp, dùng chung cơ cấu, động cơ và 
 
 Ở cả hai cấu hình, cảm biến lực chỉ dùng khi hiệu chuẩn, không có trên tay gắp khi vận hành; vì vậy không cấu hình nào là điều khiển lực vòng kín. Cần phân biệt ba đại lượng lực: \emph{lực yêu cầu} $F^{*}$ do người dùng nhập (hoặc do chế độ C tăng dần); \emph{lực ép} $F_{ep}$ khi động cơ đang được cấp PWM; và \emph{lực giữ} $F_{giu}$ mà bộ truyền tự hãm còn giữ sau khi tắt PWM. Bảng hiệu chuẩn lưu lực giữ đo 1~s sau khi tắt PWM, nên phần mềm nhúng chọn PWM sao cho lực giữ dự kiến bằng $F^{*}$; ở vùng PWM sử dụng, lực giữ bằng 98--100\% lực ép (Mục~\ref{sec:tuhamkq}).
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
 \centering
 \resizebox{\textwidth}{!}{%
 \begin{tikzpicture}[
@@ -1537,7 +1538,7 @@ với $r$ là giá trị thô (raw) của HX711 và $r_0$ là giá trị tare kh
 \subsection{Bố trí đo}
 Cảm biến lực được gắn cố định vào một ngón; ngón còn lại ấn vào đầu tự do của cảm biến lực. Với ngón gốc, độ mở cơ cấu khi chạm cảm biến lực là $D = 23{,}2$~mm. Theo định luật III Newton, hai ngón tác dụng lên cảm biến lực hai lực bằng nhau, ngược chiều, nên giá trị cảm biến lực đọc được chính là lực kẹp của mỗi ngón $F$ (không nhân đôi). Khi hiệu chuẩn bằng quả cân, tải đặt ở đầu tự do của thanh theo phương thẳng đứng; khi đo lực kẹp, ngón ép vào đầu tự do theo phương ngang. Điểm đặt lực ở hai trường hợp không được định vị bằng chi tiết dẫn hướng, nên sai số do cánh tay đòn và lực ngang chưa được đánh giá. Hình~\ref{fig:botri} là bố trí đo tại $D = 23{,}2$~mm.
 Hình~\ref{fig:ketnoicalib} là sơ đồ kết nối khi hiệu chuẩn: HX711 đọc cảm biến lực và nối vào hai chân số của OpenRB-150, máy tính nhận dữ liệu qua USB.
-\begin{figure}[H]
+\begin{figure}[!htbp]
 \centering
 \resizebox{0.9\textwidth}{!}{%
 \begin{tikzpicture}[font=\small, >={Stealth[length=2mm]},
@@ -1560,7 +1561,7 @@ Hình~\ref{fig:ketnoicalib} là sơ đồ kết nối khi hiệu chuẩn: HX711 
 \caption{Sơ đồ kết nối khi hiệu chuẩn lực kẹp}
 \label{fig:ketnoicalib}
 \end{figure}
-\begin{figure}[H]
+\begin{figure}[!htbp]
   \centering
   \hinhanh{bo_tri_loadcell.jpg}{0.7\textwidth}
   \caption{Bố trí hiệu chuẩn lực kẹp tại $D = 23{,}2$~mm}
@@ -1569,7 +1570,7 @@ Hình~\ref{fig:ketnoicalib} là sơ đồ kết nối khi hiệu chuẩn: HX711 
 \end{figure}
 
 Để kiểm tra quy luật $1/\cos\alpha$, phép hiệu chuẩn được lặp lại ở một độ mở thứ hai: một ngón được in mới dài thêm 20~mm để tì vào cảm biến lực. Khi ngón này chạm cảm biến lực, độ mở cơ cấu là $D = 42{,}3$~mm; điểm tì của cảm biến lực cách mặt má mà cảm biến lực tựa vào 19~mm (Hình~\ref{fig:botri2}).
-\begin{figure}[H]
+\begin{figure}[!htbp]
   \centering
   \hinhanh{bo_tri_loadcell_42_3.jpg}{0.7\textwidth}
   \caption{Bố trí hiệu chuẩn tại $D = 42{,}3$~mm: cảm biến lực gắn trên giá đỡ của một ngón, ngón đối diện được in dài thêm 20~mm để tì vào cảm biến lực}
@@ -1658,7 +1659,7 @@ Thang ngắn ($k = 1$) bắt trượt nhanh; thang dài ($k = 12$) bắt trượ
 \subsection{Cơ học tiếp xúc}
 \label{sec:cohoc}
 Hình~\ref{fig:cohoctiepxuc} minh hoạ một vật được ép vào gel bởi lực pháp tuyến $F_n$ và chịu lực tiếp tuyến $F_t$ tăng dần. (a) Khi $F_t$ còn nhỏ, toàn vùng tiếp xúc bám: mặt gel đi theo vật, lớp gel bị cắt, điểm đánh dấu dịch theo phương $F_t$ một đoạn hữu hạn rồi đứng yên khi $F_t$ thôi tăng. (b) Khi $F_t$ tăng gần $\mu F_n$, vùng mép tiếp xúc bắt đầu trượt trong khi vùng giữa còn bám (trượt cục bộ~\cite{dong2019}); trường dịch chuyển không còn đều trong vùng tiếp xúc. (c) Khi $F_t > \mu F_n$, toàn vùng trượt; điểm đánh dấu dưới vật không theo vật nữa mà dừng ở một biến dạng cắt giới hạn, trong khi vật tiếp tục chuyển động. Camera trong cảm biến chỉ thấy điểm đánh dấu, không thấy vật, nên trong cả ba trường hợp nó thấy các điểm đánh dấu trong vùng tiếp xúc dịch chuyển cùng hướng; khác biệt nằm ở chỗ ở (a) chuyển động dừng lại khi tải ngừng tăng, còn ở (b) và lúc chuyển sang (c) gel bị kéo đi theo vật. Khi trượt toàn phần đã diễn ra đều, điểm đánh dấu gần như đứng yên ở biến dạng cắt giới hạn, nên chương trình chủ yếu bắt được giai đoạn chuyển tiếp hoặc các chu kỳ bám -- trượt; trượt đều kéo dài có thể không được báo tiếp, như trường hợp chai xoay khoảng 90° ở lực thấp (Mục~\ref{sec:modecthu}). Thuật toán ở Mục~\ref{sec:slipalgo} báo khi chuyển động đồng hướng của vùng tiếp xúc vượt ngưỡng và còn tiếp diễn theo thời gian; nó không tách được (a) với (b) và (c) khi lực tiếp tuyến tăng nhanh. Vì vậy tín hiệu của chương trình được gọi là \emph{dấu hiệu trượt}; với vòng điều khiển, báo sớm ở giai đoạn (a)--(b) vẫn có ích vì lực được tăng trước khi trượt toàn phần.
-\begin{figure}[H]
+\begin{figure}[!htbp]
 \centering
 \resizebox{0.95\textwidth}{!}{%
 \begin{tikzpicture}[font=\small, >={Stealth[length=2mm]}]
@@ -1741,7 +1742,7 @@ Thuật toán báo trạng thái \emph{đang trượt}: khi vật ngừng chuy�
 Khi người vận hành gõ lệnh kẹp \texttt{C}, hai ngón còn đang mở; khung hình kế tiếp của mỗi ngón được lưu làm mốc nghỉ, ứng với gel chưa chạm vật. Lúc chốt tham chiếu, chương trình ghi lại mức biến dạng do vật gây ra, tính bằng phân vị 90 của độ dời điểm đánh dấu so với mốc nghỉ. Trong lúc giữ vật, trừ khi đang siết, độ dời này được tính lại ở mỗi khung hình; nếu ở mọi ngón nó nhỏ hơn 35\% mức lúc chốt tham chiếu và nhỏ hơn 0,6~pixel liên tục trong 0,3~s thì gel đã trở về gần trạng thái chưa chạm vật, tức vật đã rời ngón, và chương trình gửi lệnh \texttt{O} (Bảng~\ref{tab:serialtactile}). Điều kiện chỉ dựa vào trạng thái của gel nên bắt được cả khi vật rời ngón mà không kèm một lần báo trượt nào. Khi thử trên tay gắp với một quả cân 200~g, vật bị rút dần cho tới khi rơi khỏi ngón (Mục~\ref{sec:modecthu}): chương trình báo trượt năm lần, lực tăng từ 2,0 lên 4,5~N, rồi gửi lệnh \texttt{O} 2,1~s sau lần siết cuối, lúc độ dời ở hai ngón còn 0,25 và 0,12~pixel so với 1,56 và 1,00~pixel lúc kẹp.
 \paragraph{Trạng thái phối hợp.}
 Phần điều phối (\texttt{SlipSession}) quyết định khi nào chốt tham chiếu, khi nào xét trượt và khi nào bỏ qua, dựa trên các dòng của phần mềm nhúng ở Bảng~\ref{tab:serialtactile}. Trạng thái hiện tại được hiển thị trên giao diện và ghi vào log (Bảng~\ref{tab:trangthaitactile}).
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering
 \caption{Các trạng thái của chương trình phát hiện trượt}
 \label{tab:trangthaitactile}
@@ -1763,7 +1764,7 @@ Khung hình tham chiếu chỉ được chốt một lần cho mỗi lần giữ
 
 
 Hình~\ref{fig:luudotruot} là lưu đồ xử lý mỗi khung hình của chương trình phát hiện trượt, gồm cả phần điều phối với phần mềm nhúng ở Mục~\ref{sec:slipsession}.
-\begin{figure}[H]
+\begin{figure}[!htbp]
 \centering
 \resizebox{!}{0.8\textheight}{%
 \begin{tikzpicture}[font=\small, >={Stealth[length=2mm]}, node distance=0.55cm,
@@ -1874,7 +1875,7 @@ Mỗi báo trượt làm lực đặt tăng một nấc $\Delta F^{*} = 0{,}5$~N
 Chế độ này không siết lại theo chu kỳ thời gian: mỗi lần siết, chương trình xử lý ảnh phải bỏ qua khoảng 1,1~s rồi đặt lại mốc tích luỹ (Mục~\ref{sec:thuattoantruot}), nên với chu kỳ 5~s cảm biến bị mù khoảng 22\% thời gian giữ vật và trượt chậm dễ bị bỏ sót. Từ biến vẫn được bù: khi lực giữ giảm tới mức vật bắt đầu trượt thì cảm biến báo và phần mềm nhúng siết lại. Hai ngón có thể báo trượt gần như cùng lúc vì cùng một lần vật trượt; chương trình chỉ gửi một \texttt{T} nếu hai lần báo cách nhau dưới 0,5~s. Khi mất liên lạc với Jetson, không có lệnh \texttt{T} nào tới và tay gắp giữ nguyên lực hiện tại nhờ tự hãm.
 
 \subsection{Máy trạng thái}
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering
 \caption{Máy trạng thái của chế độ C phía phần mềm nhúng}
 \label{tab:maytrangthai}
@@ -1915,7 +1916,7 @@ Mọi dòng gửi xuống phần mềm nhúng, kể cả lệnh \texttt{T} do ch
 \paragraph{Cấu hình hai ngón xúc giác.}
 Khi chạy với tham số \texttt{-{}-camera2}, chương trình xử lý hai camera: mỗi ngón có luồng ảnh riêng (cổng TCP 5000 và 5001), tệp hiệu chuẩn riêng (\texttt{calib\_gel.json}, \texttt{calib\_gel2.json}; tệp lệnh khởi động \texttt{chay\_mode\_c.sh} so ảnh hiện tại của mỗi cổng với ảnh lúc hiệu chuẩn để ghép đúng tệp cho từng camera, nên cắm cảm biến vào cổng CSI nào cũng được), bộ theo dõi điểm đánh dấu, bộ phát hiện trượt và phần điều phối riêng. Hai ngón được xử lý song song trên hai luồng. Mỗi dòng phần mềm nhúng gửi lên được chuyển cho cả hai phần điều phối, nên hai ngón cùng chốt tham chiếu, cùng ngừng xét trượt khi siết và cùng đặt lại mốc tích luỹ. Khi một trong hai ngón chuyển sang trạng thái trượt, chương trình gửi \texttt{T}; nếu ngón kia cũng báo trượt trong vòng 0,5~s thì không gửi thêm, vì hai lần báo này thường cùng một lần vật trượt, và phần mềm nhúng đã bắt đầu siết sau 38--121~ms (Mục~\ref{sec:modecthu}). Phím \texttt{s} và \texttt{r} tác động lên cả hai ngón; giao diện ghép ảnh hai ngón cạnh nhau, và mỗi ngón ghi một tệp log riêng.
 Hình~\ref{fig:luongdulieu} tóm tắt luồng dữ liệu từ camera tới phần mềm nhúng.
-\begin{figure}[H]
+\begin{figure}[!htbp]
 \centering
 \resizebox{\textwidth}{!}{%
 \begin{tikzpicture}[font=\small, >={Stealth[length=2mm]},
@@ -1948,7 +1949,7 @@ Hình~\ref{fig:luongdulieu} tóm tắt luồng dữ liệu từ camera tới ph�
 \subsection{Giao tiếp}
 \label{sec:giaotiep}
 Ở chế độ \texttt{C}, phần mềm nhúng và chương trình phát hiện trượt trao đổi các dòng văn bản qua Serial (Bảng~\ref{tab:serialtactile}). Các dòng này chỉ được gửi ở chế độ \texttt{C}, nên khi dùng ba chế độ còn lại chương trình xử lý ảnh không chốt tham chiếu và không gửi lệnh tăng lực.
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering
 \caption{Giao tiếp Serial giữa phần mềm nhúng và chương trình phát hiện trượt ở chế độ \texttt{C}}
 \label{tab:serialtactile}
@@ -2020,7 +2021,7 @@ Lệnh \texttt{T} chạy cả ba phép đo liên tiếp; chương trình \texttt
 Các phép đo bằng encoder (Mục~\ref{sec:dokiem}) được thực hiện với má kẹp cứng, không có vật giữa hai ngón, $V_{in} = 12{,}0$~V. Các thời gian ``hết hành trình'' dưới đây được đo trên đoạn khe hở 80 $\to$ 3~mm khi đóng và 3 $\to$ 79~mm khi mở. Vận tốc ở mục này là \emph{tốc độ thay đổi khe hở} $\dot d$, bằng hai lần vận tốc một má~\eqref{eq:vantoc}, suy từ encoder ở trục động cơ.
 
 \textbf{Vận tốc đóng/mở.} Bảng~\ref{tab:vantoc} và Hình~\ref{fig:vantoc} trình bày kết quả tại năm mức PWM, mỗi mức ba lần, đo sau khi bù sai lệch vị trí gốc (Mục~\ref{sec:vitri}); độ lệch chuẩn thời gian giữa các lần không quá 0,07~s nên không ghi riêng. Vận tốc tăng gần tuyến tính theo PWM, và đóng với mở gần như nhanh bằng nhau.
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering
 \caption{Vận tốc và thời gian đóng/mở theo PWM (trung bình ba lần); tốc độ thay đổi khe hở, suy từ encoder, ngón cứng, không tải, $V_{in} = 12$~V}
 \label{tab:vantoc}
@@ -2038,7 +2039,7 @@ Các phép đo bằng encoder (Mục~\ref{sec:dokiem}) được thực hiện v�
 885 & 100,0 & 2,66 & 33,8 & 38,1 & 2,59 & 34,8 & 62,0 \\ \bottomrule
 \end{tabular}
 \end{table}
-\begin{figure}[H]
+\begin{figure}[!htbp]
   \centering
   \begin{minipage}{0.49\textwidth}\centering
     \includegraphics[width=\linewidth]{hinh_v2_v_D.pdf}\\ \small (a) Vận tốc đóng theo độ mở
@@ -2068,7 +2069,7 @@ trong đó hệ số tự do âm biểu thị ma sát động của trục vít.
 
 \textbf{Sai lệch vị trí gốc.} Lần đo đầu cho thấy khe hở thực nhỏ hơn khe hở phần mềm nhúng báo, và chênh lệch giảm dần khi mở rộng (Bảng~\ref{tab:vitri}): ở lệnh 10~mm hai mặt ngón đã chạm nhau. Đi tới 30~mm từ hai phía đều cho 20~mm, nên nguyên nhân không phải độ rơ. Chênh lệch khớp với một góc lệch cố định ở khâu dẫn: khi về vị trí gốc, động cơ ép hai ngón vào nhau ở PWM 120 tới khi đứng yên, lúc đó bộ truyền, các khâu và ngón đã biến dạng nên trục động cơ quay quá điểm hai mặt ngón vừa chạm nhau, và bộ truyền tự hãm giữ nguyên phần quay quá này. Vì $d = 2L\sin\alpha - D_0$, cùng một góc lệch cho sai lệch khe hở lớn nhất khi $\alpha$ nhỏ. Khớp mô hình $d = 2L\sin(\alpha_{enc} - \delta) - D_0$ (giữ $D_0 = 5$~mm) với sáu điểm đo cho $\delta = 5{,}1^\circ$, tức 0,285 vòng động cơ, phần dư RMS 0,8~mm. Mô hình hai tham số ($\delta$ và $D_0$) cho phần dư RMS 0,5~mm với $D_0 \approx 0$; với độ phân giải đọc của lần đo này hai mô hình không phân biệt được, và cả hai cho khe hở gần như nhau trên hành trình 15--85~mm. Phần mềm nhúng được sửa để lùi vị trí gốc 0,285 vòng (Mục~\ref{sec:thuattoanfw}), rồi đo lại đầy đủ.
 
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering
 \caption{Khe hở thực đo bằng thước cặp so với khe hở lệnh, bộ ngón cứng, không tải}
 \label{tab:vitri}
@@ -2099,7 +2100,7 @@ Phép đo dùng hai ngón cứng, chế độ \texttt{G} với lực đặt 15~N
 \label{sec:ketqua}
 \label{sec:truot}
 Giới hạn của bộ truyền quyết định vùng PWM dùng được cho mọi phép đo lực ở Mục~\ref{sec:dgluc}. Hình~\ref{fig:toandai} là lực và vận tốc động cơ trong lúc ép trên toàn dải PWM (lượt quét hết dải, PWM 160--700, tự dừng khi nhảy răng).
-\begin{figure}[H]
+\begin{figure}[!htbp]
   \centering
   \includegraphics[width=0.85\textwidth]{toan_dai_base_moi.pdf}
   \caption{Lực kẹp (trên) và vận tốc động cơ khi ép (dưới) trên toàn dải PWM}
@@ -2108,7 +2109,7 @@ Giới hạn của bộ truyền quyết định vùng PWM dùng được cho m�
 \end{figure}
 Tới PWM 260 (29\%), động cơ đứng yên hoàn toàn khi ép và Present Load xấp xỉ PWM\%, cơ cấu cân bằng tĩnh. Từ PWM 280 đến 460 (32--52\%), động cơ quay chậm 2,5--9,6~vòng/phút trong lúc ép và Present Load thấp hơn PWM\%: động cơ tiếp tục quay ở vận tốc thấp dù má kẹp đã bị cảm biến lực chặn, tức trong bộ truyền có biến dạng hoặc dịch chuyển tương đối dưới tải (chưa xác định riêng phần nào), nhưng lực vẫn tăng và lực giữ sau khi tắt PWM vẫn bằng lực ép. Ở PWM 500--580 (56--66\%) lực bão hoà quanh 23~N; tăng PWM thêm không làm lực tăng, phần mô-men thêm vào tiêu tán vào biến dạng và trượt nhẹ của răng. Tới PWM 620 (70\%) thì nhảy răng: vận tốc vọt lên 36~vòng/phút, lực giữ sụp từ 22 xuống 8,8~N, encoder nhảy khoảng 600 xung; nhìn trực tiếp thấy ren trục vít trượt qua răng bánh vít, kèm tiếng ``cạch''. Hiện tượng lặp lại ở 660--700 với bước nhảy 1000--1700 xung, sau đó phần mềm nhúng tự dừng lượt đo. Vận tốc 36~vòng/phút được đo trong 0,4~s cuối lúc ép, khi ngón đã bị cảm biến lực chặn và lực ép vẫn khoảng 21~N: trong cửa sổ đo trục vít quay khoảng 0,24~vòng mà ngón không thể tiến thêm, tức ren trục vít đang trượt qua răng bánh vít. Vị trí encoder trong log là vị trí lúc đo lực ở mỗi mức PWM, không phải tổng góc trục vít quay khi trượt, nên độ dịch vị trí chạm (0,14--0,41~vòng) không bằng đúng một bước răng (4096 xung, một vòng trục vít).
 Sau lượt này bánh vít được tháo ra xếp lại cho đều và quét thêm hai lượt (diễn biến từng lượt ở Phụ lục~\ref{app:gioihan}). Bảng~\ref{tab:gioihan} tổng hợp giới hạn của bộ truyền qua ba lần quét.
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering
 \caption{Giới hạn của bộ truyền trục vít -- bánh vít PET-CF qua các lần quét}
 \label{tab:gioihan}
@@ -2140,7 +2141,7 @@ Phép hiệu chuẩn theo quy trình ở Mục~\ref{sec:hieuchuan}. Kết quả 
   \item Độ lặp giữa các lần cùng mức: độ lệch chuẩn 0,13--0,56~g.
   \item Nhiễu điểm 0 trong một đoạn không tải: 40~count, tức 0,20~g (0,002~N); điểm 0 trôi $-4{,}3$~g trong 27 phút, nên lực luôn được đo sau khi tare.
 \end{itemize}
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering
 \caption{Hiệu chuẩn cảm biến lực: khối lượng đo ở từng mức tải}
 {\par\footnotesize Khối lượng đo theo hệ số mới $K = 201{,}10$~count/g ở từng mức (sáu lần đo mỗi mức: ba chu kỳ, chiều tăng và chiều giảm; mức lớn nhất ba lần).\par}
@@ -2157,7 +2158,7 @@ Phép hiệu chuẩn theo quy trình ở Mục~\ref{sec:hieuchuan}. Kết quả 
 2461,7 & 24,141 & 3 & 2462,58 & $+0{,}88$ & 0,28 \\ \bottomrule
 \end{tabular}
 \end{table}
-\begin{figure}[H]
+\begin{figure}[!htbp]
   \centering
   \includegraphics[width=0.9\textwidth]{hieu_chuan_loadcell.pdf}
   \caption{Hiệu chuẩn cảm biến lực: lực đo so với lực chuẩn và phần dư}
@@ -2211,7 +2212,7 @@ $\max|e|$ (N) & 3,26 & \multicolumn{3}{c}{1,54} & \multicolumn{3}{c}{1,34} \\ \b
 Ở lần chạy tại $D = 63{,}2$~mm, phần mềm nhúng còn dùng phần bù biến dạng theo đường thẳng, nên ở 15~N bề rộng đọc là 23,3~mm và bảng được tra tại $D = 66{,}3$~mm (ngoại suy theo $1/\cos\alpha$, chênh khoảng 3\%); sai số ở mức này vẫn chỉ $-1\%$. Kết luận: sau khi hiệu chuẩn lại, điều khiển lực vòng hở đặt lực với RMSE khoảng 0,6~N tại các độ mở có bảng, và hơi thiếu lực một cách có hệ thống; sai số lớn nhất (12--18\%) rơi vào vùng kick start và đoạn bảng tăng vọt quanh ngưỡng ma sát nghỉ. Sai số giữa hai độ mở có bảng (phần nội suy) của bảng ngón cứng chưa được kiểm chứng; với ngón xúc giác, phần nội suy được kiểm tra ở cuối mục này.
 
 \textbf{Với ngón xúc giác.} Để kiểm tra bảng lực (đo bằng ngón cứng) khi kẹp bằng ngón xúc giác, phép thử được chạy lại với một ngón cứng (bộ 3~mm) gắn cảm biến lực và ngón đối diện là cảm biến xúc giác thứ hai, tức đúng cách mặt gel ấn vào vật ở chế độ \texttt{C}. Phép thử được làm tại ba độ mở: chồng cảm biến lực và gá dày 22,1~mm (đo bằng thước) cho độ mở cơ cấu khi chạm khoảng 37~mm, nằm giữa hai bảng 23,2 và 43,2~mm; thêm miếng đệm 10~mm hoặc 20~mm cho khoảng 47~mm (giữa 43,2 và 53,2~mm) và 57~mm (giữa 53,2 và 63,2~mm). Với ngón xúc giác, bề rộng đọc lúc ép giảm dần theo lực (tại độ mở 37~mm, từ 23,4--23,7~mm ở 2~N xuống 11,1~mm ở 15~N). Mặt gel chỉ lún khoảng 1~mm, nên phần giảm này chủ yếu là biến dạng đàn hồi của bộ truyền và các khâu, cùng hiện tượng đã đo và bù cho bộ ngón cứng ở trên. Vì vậy phép thử dùng ngưỡng kẹp hụt 30\% thay cho 50\% (lệnh \texttt{Q}, chỉ có trong phần mềm nhúng đo kiểm). Kết quả năm lượt mỗi độ mở ở Bảng~\ref{tab:kiemchungxucgiac}.
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering
 \caption{Kiểm chứng lực đặt khi kẹp bằng ngón xúc giác (bảng lần 5)}
 {\par\footnotesize Kiểm chứng lực đặt khi kẹp bằng ngón xúc giác (một ngón cứng gắn cảm biến lực, một ngón xúc giác): lực giữ 1~s sau khi tắt PWM (trung bình năm lượt, trong ngoặc: sai số so với lực đặt), bảng lần 5.\par}
@@ -2235,7 +2236,7 @@ SD giữa năm lượt (N) & \multicolumn{2}{c}{0,09--0,32} & \multicolumn{2}{c}
 Với ngón xúc giác, kết quả phụ thuộc rõ vào độ mở. Tại 47 và 57~mm, RMSE là 0,95 và 0,93~N; các mức 8--10~N đúng trong khoảng 7\%, nhưng 12~N tại 47~mm cao hơn lực đặt 14\%. Tại 37~mm, lực thấp hơn lực đặt 25--32\% ở 5--10~N, RMSE 1,71~N, và ở cùng PWM còn thấp hơn cả bảng 23,2~mm (ví dụ 6,0 so với 6,7~N ở PWM 160), nên phần thiếu không chỉ do nội suy giữa hai bảng. Riêng mức 5~N (PWM 112--116, vùng kick start) thiếu 27--32\% ở cả ba độ mở, nhiều hơn rõ so với ngón cứng ($-8$ và $-18\%$). Độ lặp ở cả ba độ mở vẫn tốt (0,09--0,41~N). Phép thử chưa tách được các nguyên nhân: cả ba độ mở đều nằm giữa hai bảng (phần nội suy chưa kiểm chứng, và đoạn 23,2--43,2~mm là đoạn hai bảng lệch nhau nhiều nhất ở PWM 120--180, Mục~\ref{sec:coskiem}), độ mở phần mềm nhúng dùng để tra bảng lệch khoảng 4--5~mm so với thực (chỉ làm $1/\cos\alpha$ đổi khoảng 1--2\%), và mặt gel mềm thay đổi va chạm lúc chạm vật ở vùng kick start. Kết luận: bảng ngón cứng không áp dụng nguyên được cho ngón xúc giác, nên ngón xúc giác được hiệu chuẩn riêng như dưới đây.
 
 \textbf{Bảng lực riêng cho ngón xúc giác.} Ngón xúc giác được hiệu chuẩn bằng đúng quy trình ở Mục~\ref{sec:quytrinh} (13 mức PWM, ba lượt), với cấu hình như phép kiểm chứng trên: một ngón cứng gắn cảm biến lực và một ngón xúc giác, tại ba độ mở cơ cấu 37,1; 47,1 và 57,1~mm (Bảng~\ref{tab:banglucxucgiac}). So với bảng ngón cứng nội suy về cùng độ mở, lực ở PWM 120 thấp hơn 25--32\% (ở PWM 140 thấp hơn 10--30\%), còn từ PWM 160--180 trở lên hai loại ngón chênh nhau trong khoảng $\pm 6\%$ ở 47 và 57~mm. Phần mềm nhúng dùng ba bảng này cho bộ ngón xúc giác (M2), nội suy theo độ mở như với ngón cứng; phần bù biến dạng khi ép được áp dụng cho cả hai bộ ngón.
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering
 \caption{Bảng lực giữ của ngón xúc giác (N, trung bình ba lượt; một ngón cứng gắn cảm biến lực, một ngón xúc giác)}
 \label{tab:banglucxucgiac}
@@ -2251,7 +2252,7 @@ Với ngón xúc giác, kết quả phụ thuộc rõ vào độ mở. Tại 47 
 \end{tabular}
 \end{table}
 Phép kiểm chứng được chạy lại với bảng mới tại cả ba độ mở (Bảng~\ref{tab:kiemchungxucgiacmoi}). RMSE giảm từ 1,71 / 0,95 / 0,93~N xuống 0,64 / 0,51 / 0,58~N tại 37 / 47 / 57~mm, bằng mức của ngón cứng; mức 5~N, trước thiếu 27--32\%, nay đúng trong khoảng 1\% tại 37 và 47~mm, còn tại 57~mm cao hơn 18\% (PWM 125, giữa hai mức 120 và 140 mà bảng tăng vọt từ 4,2 lên 6,9~N). Mức 15~N vượt lực lớn nhất của bảng tại 37 và 57~mm nên phần mềm nhúng kẹp ở PWM 280. Bề rộng phần mềm nhúng đọc lúc ép lệch độ dày thực của chồng cảm biến lực 0,3--2,3~mm. Bảng được đo với một ngón cứng và một ngón xúc giác; chế độ \texttt{C} dùng hai ngón xúc giác, nên lực thực ở chế độ này có thể còn khác bảng.
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering
 \caption{Kiểm chứng lực đặt với ngón xúc giác: bảng ngón cứng so với bảng ngón xúc giác (lực giữ, trung bình năm lượt, trong ngoặc: sai số)}
 \label{tab:kiemchungxucgiacmoi}
@@ -2272,7 +2273,7 @@ RMSE (N) & 1,71 & 0,95 & 0,93 & 0,64 & 0,51 & 0,58 \\ \bottomrule
 \end{table}
 
 \textbf{Kiểm chứng phần nội suy.} Các phép thử trên đều đặt cảm biến lực đúng tại độ mở có bảng. Để kiểm tra lực ở độ mở nằm giữa hai bảng, phép thử được chạy lại với bảng ngón xúc giác, cùng cấu hình, sau khi thêm miếng đệm làm chồng cảm biến lực dày 27,1~mm (đo bằng thước), cho độ mở cơ cấu khi chạm khoảng 42~mm, gần giữa hai bảng 37,1 và 47,1~mm ($w \approx 0{,}5$ trong~\eqref{eq:fhat}); sáu mức lực, năm lượt mỗi mức (Bảng~\ref{tab:noisuy}). Trên 30 điểm, sai số lực giữ có sai số trung bình $-0{,}58$~N, MAE 0,97~N, RMSE 1,07~N (0,97~N nếu bỏ mức 15~N vượt bảng), lớn nhất 1,87~N, tức khoảng gấp đôi RMSE tại chính các độ mở có bảng (0,51--0,64~N). Độ lặp giữa các lượt vẫn nhỏ (độ lệch chuẩn 0,05--0,46~N), nên phần sai số tăng thêm chủ yếu là sai số hệ thống của phép nội suy: ở 8--15~N lực thấp hơn lực đặt 3--10\%, còn ở vùng lực nhỏ sai số lớn (5~N cao hơn 24\%, 2~N thấp hơn 38\%) vì tại đây hai bảng thay đổi khác nhau theo PWM (bảng 47,1~mm tăng vọt quanh PWM 120--140) nên trung bình có trọng số của chúng không bám được lực thật. Kết quả này chỉ áp dụng cho ngón xúc giác ở một độ mở; phần nội suy của bảng ngón cứng chưa được kiểm chứng.
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering
 \caption{Kiểm chứng lực đặt ở độ mở giữa hai bảng (ngón xúc giác, chồng cảm biến lực 27,1~mm, độ mở cơ cấu khoảng 42~mm, bảng 37,1 và 47,1~mm; năm lượt mỗi mức)}
 \label{tab:noisuy}
@@ -2293,7 +2294,7 @@ RMSE (N) & 1,71 & 0,95 & 0,93 & 0,64 & 0,51 & 0,58 \\ \bottomrule
 \subsection{Lực kẹp theo PWM trong vùng tin cậy}
 \label{sec:lucpwm}
 Sau khi xác định vùng tin cậy, bảng hiệu chuẩn được đo lại bằng ba lượt 160--300 với bộ truyền ở trạng thái cuối cùng (sau các lần nhảy răng ở Mục~\ref{sec:truot}). Trong cả 24 điểm động cơ đứng yên hoàn toàn khi ép; kết quả ở Bảng~\ref{tab:calib} và Hình~\ref{fig:lucpwm}.
-\begin{table}[tbp]
+\begin{table}[!ht]
 \centering
 \caption{Kết quả hiệu chuẩn lần 1 tại độ mở cơ cấu $D = 23{,}2$~mm, $V_{in} \approx 12$~V (trung bình ba lượt)}
 \label{tab:calib}
@@ -2312,7 +2313,7 @@ Sau khi xác định vùng tin cậy, bảng hiệu chuẩn được đo lại b
 \end{tabular}
 \end{table}
 
-\begin{figure}[htbp]
+\begin{figure}[!ht]
   \centering
   \includegraphics[width=0.8\textwidth]{hinh1_luc_theo_pwm.pdf}
   \caption{Lực kẹp theo PWM trong vùng tin cậy}
@@ -2329,7 +2330,7 @@ Dải điều chỉnh của bảng này khá hẹp (tỷ số lực lớn nhất
 \subsection{Hiệu chuẩn tại nhiều độ mở và quy luật \texorpdfstring{$1/\cos\alpha$}{1/cos(alpha)}}
 \label{sec:coskiem}
 Bảng được đo lại ở nhiều độ mở cơ cấu, mỗi độ mở ba lượt theo đúng quy trình trên, trong bốn lần: lần 2 ở PWM 160--300 và lần 3 ở PWM 60--300 (các mức dưới 160 tiến vào bằng kick start), cùng dùng $D_1 = 23{,}2$~mm với ngón gốc và $D_2 = 42{,}3$~mm với ngón dài thêm 20~mm; lần 4 ở PWM 60--300, dùng $D_1 = 23{,}2$~mm, $D_2 = 43{,}2$~mm (ngón dài thêm 20~mm) và thêm $D_3 = 63{,}2$~mm; lần 5 đo lại bốn độ mở sau phép kiểm chứng độc lập (trình bày ở cuối mục này). Theo~\eqref{eq:F}, cùng một PWM thì lực tại $D_2$ phải bằng lực tại $D_1$ nhân với $\cos\alpha(D_1)/\cos\alpha(D_2)$, bằng $0{,}979/0{,}929 = 1{,}054$ ở lần 2, 3 và $0{,}979/0{,}926 = 1{,}058$ ở lần 4.
-\begin{figure}[H]
+\begin{figure}[!htbp]
   \centering
   \includegraphics[width=0.8\textwidth]{kiem_chung_cos_alpha.pdf}
   \caption{Lực giữ theo PWM tại các độ mở của lần 3, 4 và dự báo theo $1/\cos\alpha$}
@@ -2349,7 +2350,7 @@ Kết quả tại $D_3$ ngược với mô hình: ở PWM 160--280, lực tại 
 Độ lặp tại $D_3$ vẫn tốt (độ lệch giữa ba lượt 0,09--0,38~N, lực giữ bằng 99,2\% lực khi ép). Hiệu suất ước lượng trên toàn dải đo (PWM 60--300) giảm còn $\eta \approx 15{,}7\%$, so với 17,9\% tại $D_1$ và 19,8\% tại $D_2$ (cùng cách tính). Diễn biến từng lượt tại $D_3$ ở Phụ lục~\ref{app:coskiem}.
 
 \paragraph{Hiệu chuẩn lại (lần 5).} Phép kiểm chứng độc lập với bảng lần 4 (Mục~\ref{sec:kiemchungluc}) cho lực thấp hơn bảng tới khoảng một phần ba ở giữa dải, nên bảng được đo lại bằng đúng quy trình trên, với bộ ngón và cách gá cảm biến lực dùng khi kiểm chứng (bộ ngón có $D_0 = 3$~mm, khe hở tới đầu cảm biến lực 20,2~mm). Lần 5 đo bốn độ mở: 23,2~mm (ngón gốc), 43,2~mm, 53,2~mm và 63,2~mm (ngón dài thêm 20, 30 và 40~mm); tại 43,2~mm đo hai lần liên tiếp để kiểm tra độ lặp giữa hai lần hiệu chuẩn. Nhiệt độ động cơ trong cả năm đợt đo của lần 5 là 42--45~$^\circ$C. Kết quả ở Bảng~\ref{tab:lan5} và Hình~\ref{fig:lan5}.
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering
 \caption{Lực giữ sau khi tắt PWM ở lần 5 (N, trung bình ba lượt $\pm$ độ lệch chuẩn) và hệ số $k_c$ so với dự báo theo $1/\cos\alpha$ từ bảng 23,2~mm của lần 5}
 \label{tab:lan5}
@@ -2400,7 +2401,7 @@ Mô hình~\eqref{eq:F} đúng cho cơ cấu hình bình hành lý tưởng: kh�
   \label{eq:kcorr}
 \end{equation}
 trong đó $F_1$ là bảng đo tại $D_1 = 23{,}2$~mm và $k_c$ là hệ số hiệu chỉnh, bằng tỷ số giữa lực đo được và lực mô hình dự báo. Với $k_c = 1$, \eqref{eq:kcorr} trở về quy luật $1/\cos\alpha$.
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering
 \caption{Hệ số hiệu chỉnh $k_c$ theo độ mở và lần hiệu chuẩn}
 {\par\footnotesize Hệ số hiệu chỉnh $k_c$ đo được tại $D_2$ ($42{,}3$~mm ở lần 2, 3; $43{,}2$~mm ở lần 4), tại $D_3 = 63{,}2$~mm và tại ba độ mở của lần 5 (từ Bảng~\ref{tab:coskiem}, \ref{tab:d3} và~\ref{tab:lan5}; ở mỗi lần, $F_1$ là bảng 23,2~mm của chính lần đó).\par}
@@ -2449,7 +2450,7 @@ Lượt quét hết dải đầu tiên (trước khi xếp lại răng) cho $\et
 Mô hình tuyến tính chỉ khớp với thực nghiệm ở đoạn 160--240; từ 260 trở lên lực đo thấp hơn mô hình ngày càng nhiều vì bộ truyền tiến tới bão hoà, nên hiệu suất ``từng điểm'' giảm dần theo PWM (24\% ở 160, 18\% ở 300). Giới hạn lực vì vậy đến từ độ bền răng: nếu răng không biến dạng và trượt, mô hình với $\eta = 21\%$ dự đoán tới 56~N ở PWM 100\%, nhưng thực tế lực bão hoà ở 17--23~N. Hiệu suất ước lượng 15--23\% (tuỳ lần đo, dải PWM và độ mở, Mục~\ref{sec:coskiem} và Phụ lục~\ref{app:chitiet}) vẫn thấp so với bộ truyền trục vít kim loại có bôi trơn, do ma sát giữa hai bề mặt nhựa in 3D (PET-CF) không bôi trơn.
 \subsection{Present Load và lực kẹp}
 \label{sec:presentload}
-\begin{figure}[H]
+\begin{figure}[!htbp]
   \centering
   \begin{minipage}{0.49\textwidth}\centering
     \includegraphics[width=\linewidth]{hinh3_luc_theo_load.pdf}\\ \small (a) Lực kẹp theo Present Load
@@ -2464,7 +2465,7 @@ Mô hình tuyến tính chỉ khớp với thực nghiệm ở đoạn 160--240;
 Khi động cơ đứng yên ép vào vật, Present Load bám sát PWM\% (hệ số bậc nhất 0,96; Hình~\ref{fig:load}b), cho thấy thanh ghi này phản ánh mô-men đặt vào động cơ. Với bốn bảng lần 5, hệ số này là 0,98--1,07. Quan hệ lực kẹp theo Present Load (lần 1) đạt $R^2 = 0{,}965$, $RMSE = 0{,}42$~N (Hình~\ref{fig:load}a), tương đương quan hệ theo PWM ($R^2 = 0{,}966$). Vì khi động cơ đứng yên Present Load chỉ phản ánh lại PWM đang đặt, nó không mang thêm thông tin về lực thực; đây là một trong các lý do chọn điều khiển vòng hở theo PWM (Mục~\ref{sec:vongho}).
 \subsection{Dải lực kẹp theo độ mở}
 Cùng một PWM cho lực khác nhau tuỳ độ mở. Bảng~\ref{tab:dailuc} là dải lực \emph{tính} theo~\eqref{eq:fhat} từ bốn bảng đo của lần 5 với PWM 60--280; chỉ các giá trị tại đúng bốn độ mở hiệu chuẩn là số đo, các giá trị khác là nội suy hoặc ngoại suy. Các bảng được đo với ngón cứng. Với ngón xúc giác, lớp silicone làm thay đổi độ cứng tiếp xúc và có thể từ biến, nên lực thực có thể khác bảng; kiểm chứng với một ngón xúc giác tại ba độ mở cho RMSE 0,93--1,71~N, lực ở 5~N thấp hơn lực đặt 27--32\% ở cả ba độ mở và tới 25--27\% ở 8--10~N tại 37~mm (Mục~\ref{sec:kiemchungluc}), nên bộ ngón xúc giác được hiệu chuẩn và có bảng riêng (Mục~\ref{sec:kiemchungluc}); các thử nghiệm chế độ C ở Mục~\ref{sec:modecthu} với quả cân, chai xịt và miếng xốp được làm trước khi có bảng này nên dùng lực đặt theo bảng ngón cứng, còn các thử nghiệm với cốc nhựa (trơn và dán giấy nhám) và chai kẹp lệch tâm dùng bảng ngón xúc giác.
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering
 \caption{Dải lực kẹp được theo khe hở giữa hai má cứng, tính theo~\eqref{eq:fhat} với $D = $ khe hở $+ 5$~mm (với hai má xúc giác, $D = $ khe hở $+ 24$~mm)}
 \label{tab:dailuc}
@@ -2497,7 +2498,7 @@ Lực nhỏ nhất (1,1--1,2~N trong khoảng đo) đạt được bằng cách 
 \subsection{Độ lặp, độ chính xác và độ ổn định của lực đặt}
 \label{sec:onDinh}
 Các kết quả lực ở các mục trên đo ba đặc tính khác nhau và không gộp được thành một chỉ số chung: \emph{độ lặp lại trong cùng đợt đo} (tản mát giữa các lượt khi bảng không đổi), \emph{sai số lực đặt} (lực đo so với lực đặt, ngay sau hiệu chuẩn) và \emph{sự thay đổi bảng lực giữa các đợt} (quan hệ giữa lệnh điều khiển và lực kẹp thay đổi theo thời gian). Bảng~\ref{tab:bachitieu} tách chúng theo loại ngón và điều kiện đo.
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering
 \caption[Độ lặp, độ chính xác và độ ổn định của lực đặt]{Độ lặp, độ chính xác và độ ổn định của lực đặt, theo loại ngón và điều kiện}
 \label{tab:bachitieu}
@@ -2521,7 +2522,7 @@ Thay đổi bảng lực giữa các đợt hiệu chuẩn & bảng lần 5 th�
 \label{sec:dgtuham}
 \subsection{Khả năng tự hãm}
 \label{sec:tuhamkq}
-\begin{figure}[H]
+\begin{figure}[!htbp]
   \centering
   \includegraphics[width=0.8\textwidth]{hinh2_luc_ep_va_luc_giu.pdf}
   \caption{Lực khi đang ép và lực bộ truyền tự hãm giữ lại sau khi tắt PWM; lần hiệu chuẩn 1, $D = 23{,}2$~mm, ba lượt, lực giữ đo 1~s sau khi tắt PWM}
@@ -2530,7 +2531,7 @@ Thay đổi bảng lực giữa các đợt hiệu chuẩn & bảng lần 5 th�
 Sau khi tắt PWM, lực giữ (Hình~\ref{fig:lucgiu}) bằng trung bình 98,9\% lực khi ép (98,0--99,9\%) trong vùng tin cậy ở lần 1; ở lần 5, tỷ lệ trung bình là 99,6--100,5\% ở bốn độ mở (PWM 60--300); tức bộ truyền giữ gần như toàn bộ lực kẹp khi không cấp điện cho động cơ. Ngay cả ở vùng động cơ đã tiếp tục quay khi ép (PWM 280--580 trong lượt quét hết dải của lần 1, Mục~\ref{sec:truot}) lực giữ vẫn bằng lực ép; chỉ khi nhảy răng thật sự lực giữ mới sụp. Khi giữ vật động cơ không cần cấp PWM, nên không nóng lên và không báo quá tải.
 
 \textbf{Lực giữ theo thời gian.} Giữ 98--99\% lực sau 1~s chưa chứng minh giữ lâu dài, nên lực giữ được đo liên tục trong 10 phút bằng lệnh \texttt{Y} của phần mềm nhúng đo kiểm (\texttt{gripper\_kiem\_chung.ino}): tare cảm biến lực, kẹp bằng đúng thủ tục của lệnh \texttt{F} (bảng lần 5, $D = 23{,}2$~mm, ngón cứng), tắt chế độ siết lại, rồi đọc lực mỗi giây. Ba mức 5, 10 và 14~N được chạy nối tiếp, lặp ba lượt (Bảng~\ref{tab:lucgiutheothoigian}).
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering
 \caption{Lực giữ theo thời gian sau khi kẹp, không siết lại}
 {\par\footnotesize $F(t)/F(0)$ với $F(0)$ là lần đọc đầu tiên (0,4~s sau khi bắt đầu giữ). Ngón cứng: $D = 23{,}2$~mm, mức 10 và 14~N là trung bình $\pm$ độ lệch chuẩn ba lượt, mức 5~N từng lượt; ngón xúc giác: một ngón cứng gắn cảm biến lực và một ngón xúc giác; tại 37~mm trung bình $\pm$ độ lệch chuẩn ($F(0)$ ghi khoảng; lực đặt theo bảng ngón cứng hoặc bảng riêng của ngón xúc giác), tại 47 và 57~mm lực đặt theo bảng ngón cứng.\par}
@@ -2589,7 +2590,7 @@ Với lực giữ 6,7--14,4~N (PWM 160--280 tại $D = 23{,}2$~mm, lần 5), h�
 \subsection{Hiệu chuẩn camera}
 \label{sec:kqcalibcam}
 Kết quả hiệu chuẩn ở Bảng~\ref{tab:calibcam} và Hình~\ref{fig:calibgel}. Các video thử nghiệm ở Mục~\ref{sec:slipthu} được nắn bằng hiệu chuẩn này; nắn một khung hình gel không chịu tải của các video đó cho độ lệch trung bình 0,080~mm (95\% dưới 0,19~mm), gần bằng kết quả kiểm tra ở bảng. Mỗi lần chạy có ghi log, chương trình lưu tệp hiệu chuẩn đang dùng vào thư mục log. Ở cấu hình hai ngón xúc giác, mỗi cảm biến có một tệp hiệu chuẩn riêng; với cảm biến thứ hai, 155 điểm đánh dấu được dùng, độ lệch so với lưới đều trung bình 0,072~mm, 95\% dưới 0,14~mm.
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering
 \caption{Kết quả hiệu chuẩn camera}
 \label{tab:calibcam}
@@ -2609,7 +2610,7 @@ Trung bình / 95\% / lớn nhất, có sửa méo & 0,079 / 0,18 / 0,27 \\
 Trung bình / 95\% / lớn nhất, chỉ nắn phối cảnh & 0,085 / 0,21 / 0,36 \\ \bottomrule
 \end{tabular}
 \end{table}
-\begin{figure}[H]
+\begin{figure}[!htbp]
   \centering
   \begin{minipage}{0.34\textwidth}\centering
     \hinhanh{calib_anh_goc.jpg}{\linewidth}\\ \small (a) Ảnh gốc
@@ -2625,7 +2626,7 @@ Sửa méo ống kính giảm sai số chiếu lại khoảng 9\%, giảm độ 
 
 Hiệu chuẩn một ảnh trên một mặt phẳng nằm gần như vuông góc với trục camera không tách được tiêu cự và khoảng cách: phóng đại gần hơn và tiêu cự ngắn hơn cho ảnh gần như nhau, phần chênh lệch được bù bởi $k_1, k_2$. Vì vậy $f$ và $t_z$ trong Bảng~\ref{tab:calibcam} không nên dùng để suy ra kích thước nào khác. Chương trình chỉ dùng ánh xạ từ mặt gel sang ảnh, và ánh xạ này được kiểm tra trực tiếp ở bước 6, nên ảnh nắn vẫn dùng được. Ngoài ra, thuật toán phát hiện trượt chỉ dùng hiệu vị trí điểm đánh dấu so với tham chiếu trên cùng ảnh nắn, nên sai số nắn, vốn chủ yếu là độ lệch cố định của từng điểm đánh dấu, phần lớn bị triệt tiêu.
 
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering
 \caption{Thời gian xử lý một khung hình trên Jetson Orin NX (trung vị / phân vị 95, 400 khung hình)}
 \label{tab:thoigianxuly}
@@ -2644,7 +2645,7 @@ Tổng vòng chính & $\approx 27$ & chưa gồm vẽ giao diện \\ \bottomrule
 \subsection{Đặc tính theo chức năng phát hiện trượt}
 \label{sec:dactinhcambien}
 Bảng~\ref{tab:dactinh} tổng hợp các đặc tính xác định được từ thiết kế, hiệu chuẩn và log của các lần thử. Mức nhiễu lấy từ các pha giữ yên của lần thử kiểm chứng (cảm biến thứ nhất, 3266 khung hình) và của hai lần thử trên cảm biến thứ hai (2956 khung hình); đại lượng là độ lớn tịnh tiến của vùng tiếp xúc ở thang thời gian có điểm cao nhất, góc xoay trong cửa sổ và dịch chuyển tích luỹ, đúng như thuật toán dùng. Bảng tách bốn nhóm: thông số thiết kế, thông số ảnh từ hiệu chuẩn camera, tham số của thuật toán và đặc tính đo được từ log. Bước 3~mm là bước lấy mẫu không gian của trường dịch chuyển; 0,075~mm/pixel là tỷ lệ của ảnh nắn, không phải độ phân giải đo chuyển vị; ngưỡng 2~pixel và giới hạn theo dõi 1,35~mm mỗi khung hình là tham số đặt cho thuật toán, không phải dải đo của cảm biến. Sai lệch 0,079 và 0,072~mm là phần dư khi khớp mô hình camera với chính lưới điểm đánh dấu dùng để hiệu chuẩn, không phải độ chính xác chuyển vị kiểm chứng độc lập. Các đặc tính cần phép đo với chuyển vị chuẩn (độ nhạy, dải đo, độ phân giải thực, độ lặp, hysteresis khi tăng/giảm chuyển vị, độ trôi khi giữ cố định, độ bền) chưa được đo; cảm biến cũng chưa được hiệu chuẩn lực nên không dùng để đo lực.
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering
 \caption{Đặc tính của cảm biến xúc giác, theo nhóm thông số}
 \label{tab:dactinh}
@@ -2685,7 +2686,7 @@ Cảm biến được thử nghiệm độc lập, đặt cố định trên bà
 Tham số của thuật toán được chọn trên video gốc của một lần thử trước đó với cùng quy trình (tập chọn, Mục~\ref{sec:cosothamso}); lần thử kiểm chứng chạy trực tiếp với thuật toán và tham số đã chọn, không chỉnh gì thêm. Bảng~\ref{tab:slipthu} và Hình~\ref{fig:sliptest} lấy từ log của lần chạy này. Diễn biến của lần thử dùng làm tập chọn được ghi ở Phụ lục~\ref{app:lichsu}.
 
 Hình~\ref{fig:tactile} lấy từ lần thử kiểm chứng; véc-tơ vẽ từ vị trí điểm đánh dấu lúc gel chưa chạm, còn trạng thái là của chương trình với tham chiếu chốt sau khi ấn. Khi ấn (Hình~\ref{fig:tactile}a), gel dán chặt vào cửa sổ acrylic nên điểm đánh dấu chỉ dịch chuyển nhỏ, trung vị khoảng 2~pixel (0,15~mm). Khi giữ yên (Hình~\ref{fig:tactile}b), trường dịch chuyển gần như không đổi so với lúc ấn, điểm trượt 0,16. Khi vặn (Hình~\ref{fig:tactile}c), các điểm đánh dấu dưới ngón tay xoay quanh tâm vùng tiếp xúc, còn điểm đánh dấu ở xa gần như đứng yên; trạng thái chuyển sang SLIPPING.
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering
 \caption{Kết quả thử phát hiện trượt trên cảm biến theo từng pha thao tác}
 \label{tab:slipthu}
@@ -2701,7 +2702,7 @@ Nhấc tay (3 đoạn) & không báo \\
 \multicolumn{2}{p{12.6cm}}{\footnotesize Thời gian báo tính từ lúc bấm phím đánh dấu pha, gồm cả thời gian người thử bắt đầu thao tác.}
 \end{tabular}
 \end{table}
-\begin{figure}[H]
+\begin{figure}[!htbp]
   \centering
   \includegraphics[width=\textwidth]{truot_thu_nghiem.pdf}
   \caption{Điểm trượt, dịch chuyển và góc xoay của lần thử kiểm chứng}
@@ -2713,7 +2714,7 @@ Nhấc tay (3 đoạn) & không báo \\
 Có hai lần báo trong các đoạn giữ yên. Lần thứ nhất xảy ra trong lúc ấn mạnh thêm: giữa hai khoảng \texttt{PRESSING} có khoảng 0,15~s hệ số giãn nở tạm xuống dưới ngưỡng 0,004 trong khi gel vẫn dịch ngang, dịch chuyển tích luỹ đạt 2,2~pixel nên chương trình báo trượt, và khung hình ngay sau đó đã trở lại \texttt{PRESSING}. Lần thứ hai xảy ra 0,74~s sau khi bấm phím kết thúc pha vặn, khi góc xoay trong cửa sổ vẫn còn khoảng $0{,}4^\circ$; đây là phần cuối của lần vặn, ngón tay chưa dừng hẳn. Trên tay gắp, lực pháp tuyến thay đổi do phần mềm nhúng siết lại đã được bỏ qua nhờ \texttt{SQZ,START}/\texttt{SQZ,END}, nên trường hợp thứ nhất chủ yếu xảy ra khi lực ép đổi vì nguyên nhân bên ngoài.
 
 Cảm biến thứ hai (gel đổ riêng, ngưỡng tìm chấm riêng, Mục~\ref{sec:xulyanh}) được thử với cùng chương trình và cùng mọi tham số phát hiện trượt, chạy trực tiếp. Lần thử đầy đủ theo đúng quy trình trên; ở vòng đầu, đoạn giữ yên trước khi vặn không được bấm phím đánh dấu pha nên không tính vào bảng, và trong đoạn này chương trình không báo lần nào. Do lần vặn ở vòng cuối của lần thử này không được phát hiện, một lần thử chỉ gồm ba lần vặn xen giữa các đoạn giữ yên được làm thêm. Kết quả ở Bảng~\ref{tab:slipthu2}.
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering
 \caption{Kết quả thử phát hiện trượt trên cảm biến thứ hai (chạy trực tiếp)}
 \label{tab:slipthu2}
@@ -2731,7 +2732,7 @@ Nhấc tay & không báo & không báo \\
 Ở lần vặn không được phát hiện, góc xoay lớn nhất trong cửa sổ chỉ $0{,}16^\circ$ và điểm trượt cao nhất 0,58, ngay dưới ngưỡng bật; các lần vặn được phát hiện có góc xoay $1{,}3$--$3{,}1^\circ$. Số liệu không phân biệt được lần này ngón tay đã thật sự làm gel xoay hay chưa. Ở lần thử vặn, một lần báo khi giữ yên xảy ra khi góc xoay trong cửa sổ tăng lên khoảng $0{,}5^\circ$ trong 0,3~s; lần còn lại xảy ra đúng lúc bắt đầu một lần ấn, khung hình ngay sau đó chương trình chuyển sang \texttt{PRESSING}, giống trường hợp đã gặp ở cảm biến thứ nhất.
 
 \paragraph{Chỉ số theo sự kiện.} Bảng~\ref{tab:chisotruot} tính các chỉ số theo sự kiện với định nghĩa sau. Một \emph{sự kiện trượt} là một pha vặn hoặc kéo được đánh dấu bằng phím. Một sự kiện là TP nếu có ít nhất một lần báo nằm trong pha đó (nhiều lần báo trong cùng một pha chỉ tính một TP); là FN nếu không có lần báo nào. Một lần báo nằm trong pha giữ yên là FP. Pha nhấc tay không có lần báo nào nên không ảnh hưởng. Không có định nghĩa TN theo sự kiện, nên báo sai được chuẩn hoá theo thời gian giữ yên (số lần mỗi phút). Thống kê theo khung hình không được dùng.
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering
 \caption{Chỉ số phát hiện theo sự kiện của các lần thử bằng ngón tay (tập kiểm chứng)}
 \label{tab:chisotruot}
@@ -2762,7 +2763,7 @@ Các kết quả trên chỉ gồm vài lần thử bằng ngón tay, trên hai 
 \subsection{Thử chế độ \texttt{C} trên tay gắp với hai ngón xúc giác}
 \label{sec:modecthu}
 Hai cảm biến xúc giác được lắp làm hai má kẹp (bộ má 2, lệnh \texttt{M2}, Mục~\ref{sec:thuattoanfw}), chương trình xử lý song song hai camera và nối với phần mềm nhúng qua Serial. Người vận hành gõ lệnh \texttt{C <N> <mm>}, đặt vật vào giữa hai ngón rồi tác động lên vật bằng tay: kéo, vặn hoặc rút dần cho tới khi vật rời ngón. Vật thử là một quả cân 200~g và một chai xịt nặng 293~g, đường kính khoảng 50~mm. Điều kiện: lực đặt ban đầu 2--4~N theo bảng ngón cứng, nguồn 12~V, tác động bằng tay không đo lực, không có camera ngoài. Các vấn đề phát hiện ở các lần chạy thử trước đã được sửa (Phụ lục~\ref{app:lichsu}). Bảng~\ref{tab:modecthu} là các lần kẹp của lần thử với phiên bản cuối của chương trình và phần mềm nhúng.
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering
 \caption{Các lần kẹp ở chế độ \texttt{C} với hai ngón xúc giác (một lần thử liên tục, 309~s)}
 \label{tab:modecthu}
@@ -2790,7 +2791,7 @@ Lần thử này cũng cho thấy giới hạn của cách tăng lực theo sự
 Bề rộng khai báo trong lệnh \texttt{C} chỉ dùng để chọn khe hở chạy nhanh trước khi kẹp (bề rộng khai báo cộng 5~mm) và ngưỡng dừng sớm, không dùng để tính lực. Bề rộng thực của miếng xốp là 39~mm; giá trị khai báo 42~mm được chọn để ngón vẫn mở đủ rộng trước khi tiến vào, vì lúc thử, với bộ ngón xúc giác, khe hở phần mềm nhúng báo lớn hơn thước khoảng 5~mm: khe hở chạy nhanh 47~mm theo phần mềm nhúng ứng với khoảng 42~mm thực, vẫn lớn hơn bề rộng xốp. Lực trong phép thử là lực đặt theo bảng ngón cứng; lực thực với ngón xúc giác có thể lệch tới khoảng 30\% (Mục~\ref{sec:kiemchungluc}). Phép thử chỉ xác nhận hai giới hạn hoạt động đúng, chưa đánh giá việc giữ vật.
 
 \paragraph{Đối chứng lực cố định và phản hồi trượt.} Để so sánh phản hồi trượt với lực cố định trên cùng một vật, cùng thao tác, miếng xốp được kẹp theo ba phương án, đều chạy trong chế độ \texttt{C} để điều kiện kẹp (không siết lại định kỳ, chương trình xử lý ảnh ghi tín hiệu trượt) như nhau: \textbf{A} lực thấp cố định (\texttt{C 1.2 42 1.2}: 1,2~N, lực tối đa cũng 1,2~N nên báo trượt không làm tăng lực), \textbf{B} lực cao cố định (\texttt{C 6.2 42 6.2}: 6,2~N, bằng lực lớn nhất phương án C đạt được sau 10 nấc) và \textbf{C} lực thấp kèm phản hồi trượt (\texttt{C 1.2 42}: bắt đầu 1,2~N, mỗi lần báo trượt tăng 0,5~N). Mức 1,2~N gần lực nhỏ nhất bảng cho phép ở độ mở này; các lực là lực đặt theo bảng ngón cứng. Tải được tạo bằng cách đặt lần lượt quả cân 50~g, thêm 100~g và thêm 200~g (tổng 350~g, khoảng 3,4~N) vào một cốc nhựa nhẹ đặt trên mặt trên miếng xốp, cách nhau khoảng 5~s, rồi giữ 10~s (Hình~\ref{fig:doichungabc}); miếng xốp nặng 1,3~g. Ba phương án chạy xen kẽ A, B, C; người thử ghi mốc tải lúc thấy xốp tụt và lúc nhấc tải ra, các lần báo trượt lúc nhấc tải không được tính. Mỗi phương án có năm lượt hợp lệ (Bảng~\ref{tab:doichungabc}).
-\begin{figure}[H]
+\begin{figure}[!htbp]
   \centering
   \includegraphics[width=0.5\textwidth]{doi_chung_abc.jpg}
   \caption{Bố trí phép đối chứng A/B/C: hai ngón xúc giác kẹp miếng xốp polyurethane dạng lưới, quả cân được đặt trong cốc nhựa trên mặt trên miếng xốp}
@@ -2816,7 +2817,7 @@ Bề rộng xốp khi giữ ở lực đặt cuối (thước cặp)\textsupersc
 Với lực cố định thấp (A), xốp tụt ở cả năm lượt và rơi khỏi tay gắp ở hai lượt; khi rơi, chương trình nhận ra mất vật và mở hết ngón. Với phản hồi trượt (C), xốp tụt một lần khi tải lên 350~g ở cả năm lượt, phần mềm nhúng siết lên 1,7~N (một lượt 2,2~N) và sau đó xốp được giữ đến hết thời gian chờ mà không báo trượt thêm. Với lực cố định cao (B), xốp vẫn tụt ở 350~g trong ba lượt và không tụt ở hai lượt; nguyên nhân khác biệt giữa các lượt (vị trí đặt xốp, hoặc lực thực của ngón xúc giác thấp hơn lực đặt, Mục~\ref{sec:kiemchungluc}) chưa được tách. Như vậy trên vật và thao tác này, phản hồi trượt không ngăn được lần tụt đầu tiên (xốp tụt ở cả năm lượt trước khi lực được tăng) nhưng hạn chế trượt tiếp diễn: sau lần siết, xốp được giữ tới hết thời gian chờ với lực đặt cuối 1,7~N ở bốn lượt và 2,2~N ở một lượt, so với 6,2~N của phương án B; lực thấp cố định giữ được tới cuối ở ba lượt. Các lực này là lực đặt theo bảng ngón cứng, không phải lực thực. Ở lực đặt cuối của phương án C, miếng xốp bị nén 1,8--2,5~mm (5--6\% bề rộng tự do 39~mm), so với 5,2--6,0~mm (13--15\%) ở phương án B; mức nén ở phương án C gần với lực thấp cố định (1,0--2,0~mm). Phép thử chỉ dùng một vật, năm lượt mỗi phương án, tải đặt bằng tay và thời điểm tụt do người thử quan sát; lực thực trên vật chưa được đo.
 
 \paragraph{Đối chứng trên cốc nhựa.} Phép đối chứng được lặp lại với một vật cứng, trơn và nặng hơn: một cốc in 3D bằng PETG, tiết diện vuông bo góc rộng 40~mm, cao 42~mm, nặng 8,2~g, thành mỏng, bóp bằng tay thấy méo (Hình~\ref{fig:cocpetg}). Phần mềm nhúng dùng bảng lực riêng của ngón xúc giác; bề rộng khai báo bằng bề rộng thật (40~mm). Bề rộng cốc dưới ngón khi kẹp là 34,9--37,7~mm, ứng với độ mở cơ cấu khoảng 59--62~mm, ngoài khoảng 37,1--57,1~mm của bảng, nên lực đặt là ngoại suy theo $1/\cos\alpha$ từ bảng 57,1~mm. Tải và trình tự đặt tải giống thử nghiệm với xốp (50~g, thêm 100~g, thêm 200~g, đặt nhẹ vào trong cốc, chờ 5--10~s giữa hai lần). Lực của ba phương án được chọn theo vật: \texttt{C 4 40 4} (A, 4~N cố định), \texttt{C 8 40 8} (B, 8~N cố định) và \texttt{C 4 40 8} (C, bắt đầu 4~N, tăng 0,5~N mỗi lần báo trượt, trần 8~N). Ba phương án được chạy xen kẽ A, B, C, năm vòng (Bảng~\ref{tab:doichungcoc}). Sau mỗi lượt, bề rộng cốc dưới ngón được đo bằng thước cặp khi tay gắp còn giữ.
-\begin{figure}[H]
+\begin{figure}[!htbp]
 \centering
 \begin{minipage}[t]{0.32\textwidth}\centering
   \hinhanh{coc_petg_thuoc_cap.jpg}{\linewidth}\\[-2pt]{\small (a)}
@@ -2830,7 +2831,7 @@ Với lực cố định thấp (A), xốp tụt ở cả năm lượt và rơi 
 \caption{Cốc PETG dùng trong phép đối chứng: (a) bề rộng 40~mm đo bằng thước cặp; (b) thành cốc mỏng, bóp bằng hai ngón tay thì méo; (c) cốc dán giấy nhám độ hạt 2000}
 \label{fig:cocpetg}
 \end{figure}
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering
 \caption{Đối chứng trên cốc nhựa PETG 40~mm với tải tăng tới 350~g (năm lượt mỗi phương án). Số trong ngoặc ở C: số lần báo trượt}
 \label{tab:doichungcoc}
@@ -2858,7 +2859,7 @@ So với xốp, cốc cần lực cao hơn (khoảng 4,5~N so với 1,7--2,2~N).
 
 \paragraph{Đối chiếu với camera ngoài.} Sáu video quay chậm trên cũng là một tham chiếu độc lập với chương trình: chuyển động của cốc so với ngón được xác định trên video, không dựa vào cảm biến xúc giác hay người thử bấm phím. Ở cả sáu lần cốc trượt quan sát được trên video (ba lần tụt khi thả quả cân, ba lần xoay khi vặn), chương trình đều báo trượt, và lần báo đầu tiên của mỗi lượt đến sau khi video thấy cốc bắt đầu dịch; khi vặn, lúc đèn sáng cốc đã dịch 1,2--3,5~mm so với ngón. Vì cả sáu lần báo đều đến sau khi vật đã bắt đầu dịch chuyển, kết quả này là phát hiện trượt đã xảy ra, không phải phát hiện trượt sớm (trước khi vật dịch chuyển). Thời điểm phần mềm nhúng bắt đầu siết cũng khác thời điểm lực tăng đủ để giữ vật: ở các lượt trên, vật được giữ sau một đến hai lần siết, nhưng thời điểm lực thực đủ lớn chưa được đo. Phép đối chiếu này chỉ gồm các lần trượt thật trên một vật, không có các tình huống gel bị cắt khi vật còn bám (kéo nhẹ chưa trượt, đổi lực pháp tuyến), nên chưa đánh giá được tỷ lệ báo sai và chưa phân biệt được còn bám, trượt cục bộ và trượt toàn phần bằng camera ngoài.
 \paragraph{Biến dạng của vật.} Bề rộng cốc khi chưa kẹp là 40~mm. Với cốc, bề rộng dưới ngón được đo bằng thước cặp ngay sau khi kẹp, lúc tay gắp còn giữ và chưa đặt tải; ở phép thử này phần mềm nhúng đã bù biến dạng khi ép, và bề rộng tính từ encoder lệch số đo thước cặp không quá 0,4~mm (Bảng~\ref{tab:biendang}).
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering
 \caption{Bề rộng và độ méo của cốc PETG 40~mm khi kẹp}
 \label{tab:biendang}
@@ -2884,7 +2885,7 @@ Bảng~\ref{tab:danhgia} đối chiếu kết quả với yêu cầu ở Bảng~
 
 {\captionsetup{font=normalsize}\setlength{\LTcapwidth}{\textwidth}\footnotesize
 \setlength{\tabcolsep}{3pt}
-\begin{longtable}{>{\raggedright}p{2.3cm}>{\raggedright}p{1.7cm}>{\raggedright}p{6.6cm}>{\centering}p{0.8cm}>{\raggedright\arraybackslash}p{2.4cm}}
+\begin{longtable}{>{\raggedright}p{2.2cm}>{\raggedright}p{1.5cm}>{\raggedright}p{6.9cm}>{\centering}p{0.7cm}>{\raggedright\arraybackslash}p{2.9cm}}
 \caption{Kết quả so với yêu cầu kỹ thuật (Đ: đo trực tiếp; E: suy từ encoder; T: tính toán; C: chưa kiểm chứng)}\label{tab:danhgia}\\
 \toprule
 \textbf{Chỉ tiêu} & \textbf{Yêu cầu} & \textbf{Kết quả} & \textbf{Loại} & \textbf{Đánh giá} \\ \midrule
@@ -3065,7 +3066,7 @@ $^{*}$ Ở PWM 300 động cơ quay trong lúc ép ở mọi lượt, cả ba l�
 \section{Phiên bản trước của cảm biến}
 \label{sec:bantruoc}
 Phiên bản đầu tiên của cảm biến (Hình~\ref{fig:cambien}) dùng một camera nội soi USB đặt cách gel 6~cm, chiếu sáng bằng đèn LED của chính camera, và một tấm gel có 35 điểm đánh dấu xếp thành lưới $5\times 7$; ảnh được xử lý trên máy tính. Theo nhà bán, camera có đường kính đầu 7~mm, độ phân giải $640\times 480$ ở 30~khung hình/s, góc nhìn $70^\circ$ và tầm lấy nét 3--6~cm, nên gel nằm ở giới hạn trên của tầm lấy nét. Vùng gel được xác định bằng hình chữ nhật xoay nhỏ nhất bao các điểm đánh dấu rồi chiếu phối cảnh về hình chữ nhật thẳng.
-\begin{figure}[H]
+\begin{figure}[!htbp]
   \centering
   \begin{minipage}{0.3\textwidth}\centering
     \includegraphics[height=6.5cm]{cam_bien_tactile.jpg}\\ \small (a) Phiên bản trước
@@ -3078,7 +3079,7 @@ Phiên bản đầu tiên của cảm biến (Hình~\ref{fig:cambien}) dùng m�
   \label{fig:cambien}
 \end{figure}
 Phiên bản này được dùng cho các thử nghiệm ban đầu: đúc thử gel silicone và quan sát gel biến dạng rồi trở lại khi ấn, vặn và kéo bằng ngón tay, đồng thời viết và chạy thử các bước đầu của chương trình (phát hiện và theo dõi điểm đánh dấu, tính tịnh tiến, góc xoay và dịch chuyển tích luỹ) trên một vùng điểm đánh dấu nhỏ. Hình~\ref{fig:bantruoc} là giao diện chương trình khi chạy thử trên phiên bản này.
-\begin{figure}[H]
+\begin{figure}[!htbp]
   \centering
   \begin{minipage}{0.32\textwidth}\centering
     \includegraphics[width=\linewidth]{ban_truoc_an.png}\\ \small (a) Ấn
